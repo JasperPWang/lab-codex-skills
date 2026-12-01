@@ -1,6 +1,6 @@
 ---
 name: ai-research-workflow
-description: Orchestrates project-centered research, including observed-phenomenon diagnosis, research problem discovery, required related-work checks before method design, baseline reproduction, datasets, evaluation, and experiment handoff. Use when a user observes a research failure/phenomenon and wants to understand or improve it, explores a research problem, organizes a project, or coordinates literature and experiments.
+description: Orchestrates project-centered research, including observed-phenomenon diagnosis, research problem discovery, required related-work checks for method and experiment design, baseline reproduction, datasets, evaluation, and experiment handoff. Use when a user observes a research failure/phenomenon and wants to understand or improve it, explores a research problem, designs a research method or experiment, organizes a project, or coordinates literature and experiments.
 ---
 
 # AI Research Workflow
@@ -17,6 +17,12 @@ When a user reports a research phenomenon, failure case, unexpected result, or d
 If the cause remains uncertain, proceed with a diagnostic check/experiment that separates explanations. Do not substitute an architectural proposal or an improvement MVE for cause analysis and literature investigation. A short evidence-based diagnosis is sufficient; no full survey, paper translation, or repeated user approval is required. Explicit requests to defer investigation may be handled as provisional brainstorming, with assumptions and unresolved literature clearly identified rather than treated as established findings.
 
 Treat cause analysis, related work, and diagnostic evidence as an iterative loop. Locating a failing module is not yet a mechanism explanation. Each recommended algorithm change must identify its hypothesis, evidence, predicted effect, and falsifier. Keep research priorities human-led; external autonomous-research systems are references, not an automatic stage machine or authorization to expand experiments.
+
+## Related-Work Evidence for Design
+
+For every research method proposal and experiment design, including ideas not prompted by a failure, apply the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
+
+**Cite related work in the conversation when proposing or revising a research method.** Put clickable links to the directly relevant papers and verified official repositories next to the design choices they informed. For a short reply, a compact `参考依据` block is fine if each source is explicitly mapped to a choice. Say what is borrowed or adapted and what is our own hypothesis. Include these citations in the chat even when the full design is saved elsewhere; a link to the design document alone does not suffice. If targeted follow-up search leaves a key choice without a verified source, state the gap in the chat and mark the choice as provisional where it depends on that evidence.
 
 ## Project-Centered Workflow
 
