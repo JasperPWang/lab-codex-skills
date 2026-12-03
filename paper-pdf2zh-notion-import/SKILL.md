@@ -1,6 +1,6 @@
 ---
 name: paper-pdf2zh-notion-import
-description: Import a paper's original and pdf2zh Chinese PDFs into Notion as a correctly nested child-page package, then repair the Chinese manuscript against the deep-dive standard. Use when the user gives an arXiv PDF URL or paper title and asks to pdf2zh, import the Chinese paper into Notion, or place translated paper PDFs in a Notion page.
+description: Import a paper's original and pdf2zh Chinese PDFs into Notion, or repair an already imported Chinese manuscript through source verification and live Notion read-back. Use for a new paper import or a request to fix or finish an existing pdf2zh paper page.
 ---
 
 # Paper PDF2ZH to Notion Import
@@ -116,6 +116,13 @@ Do not paste the PDF into the body of the destination page. Do not use a browser
 
 The imported Chinese page is only a draft. Perform two distinct repair rounds, with a fresh read-back between them.
 
+#### Default repair scope and stopping rule
+
+- A request such as “修复这篇导入稿” means repair the entire Chinese manuscript on the identified Notion page through acceptance in the current task. Examples of defects are leads, not a limit on coverage. Honor an explicit narrower scope, audit-only request, or pause; do not regenerate the PDF or edit unrelated pages.
+- Track pending, verified, and blocked source IDs in the task checkpoint. After each safe batch, read back its blocks, update the checkpoint, and take the next pending batch without waiting for “继续”. A progress update, a clean sample, or the end of Round 1 is not a handoff.
+- Two rounds are the minimum, not a stopping condition. If the independent audit finds a defect, repair the affected blocks, fetch their current contents and neighbors again, and re-run the failed checks and full-scope reconciliation on the final page state. Deliver only when every applicable check in step 6 passes for the requested scope, with any user-accepted exceptions named explicitly.
+- If one passage is blocked, record its source/block IDs, evidence, and attempted remedies; finish every independent safe item before reporting what is still blocked. If page identity, permissions, or write integrity is in doubt, stop affected writes immediately. Never bypass the write safeguards below to reach acceptance.
+
 During structure repair, restore the [run-in heading convention](../paper-deep-dive/SKILL.md#imported-pdf-translation-repair-path) for short paragraph labels flattened into body text by the import.
 
 Apply the same skill's reader-edition back-matter rule: omit standalone acknowledgments and contributor biographies, including biography-only images and links. Record these as intentional omissions in the completeness audit; verify the adjacent retained sections after removal.
@@ -123,6 +130,13 @@ Apply the same skill's reader-edition back-matter rule: omit standalone acknowle
 **Write-back safety requirement.** Never use the raw serialized text returned by a Notion connector as page content. If a connector response wraps the page in JSON, parse the outer JSON first, then extract only the content between the actual `<content>` markers. Before any write, verify that the extracted string starts with the page's paper content rather than connector metadata or another app's accessibility tree.
 
 **Hard no-whole-page-rebuild rule.** An already imported PDF page is a structured document, not a Markdown reconstruction target. Unless the user explicitly authorizes destructive replacement, never use `replace_content`, whole-page Markdown replacement, or a full-page delete-and-recreate operation. Default to native block edits or targeted replacements by known block ID/span. Before each repair batch, save a recovery snapshot of page properties and the complete block tree, including block types, images, equations, tables, captions, links, and text. Keep each batch small and re-fetch immediately after writing. If block counts, heading levels, image/equation/table counts, captions, or untouched block IDs change unexpectedly, stop and report the mismatch; do not continue writing. If the available tool can only perform a whole-page replacement, stop and report the blocker instead of using it.
+
+#### Table images in the imported manuscript
+
+- For every table, including simple and supplementary tables, use a clear crop from the matching original paper or supplement PDF as the reader-facing table. First compare any existing screenshot with the printed table: if it is correct, complete, and legible, reuse its Notion image block; update only its caption or placement if needed. Otherwise crop the original PDF, not the translated PDF, an OCR reconstruction, or a newly typeset table.
+- Keep the table number, row and column headers, values, symbols, emphasis, and footnote markers faithful to the source; do not translate or redraw the cells. Exclude surrounding prose and separately printed titles/notes from new crops. Attach the original table number and the complete Chinese translation of its title and notes once in the native image caption, not again as body paragraphs. For a continued table, include every part in order.
+- Build an additional editable table only if the user explicitly requests one. The absence of a native table is not a defect. After verifying the image, remove only confirmed import debris such as a duplicate pipe-table fragment; do not delete a user-maintained table or annotations to enforce the display default.
+- In the final live read-back, inspect the actual image and caption for each source table at its mapped passage. Check every edge, all rows and columns, legibility at reading size, and caption/footnote correspondence against the original. If a verified image cannot be obtained, record the affected table as unresolved rather than silently substituting an editable table.
 
 #### Round 1: structural and source-fidelity repair
 
@@ -133,7 +147,7 @@ Compare the imported page with the original PDF and official HTML/LaTeX. Repair:
 - heading hierarchy and source order;
 - broken paragraph joins, duplicate headers/footers, and conversion residue;
 - all figures, figure images, complete translated captions, and figure placement;
-- all tables, table titles/notes, cell boundaries, and missing table images; keep every table **cell** (including headers) in the original English—never leave pdf2zh-translated cell text;
+- all tables and their titles/notes, following the [table image rule](#table-images-in-the-imported-manuscript); verify cell boundaries against the original image, not by reconstructing rows in Notion;
 - inline and display formulas, equation numbers, symbols, superscripts, subscripts, and tags;
 - references and body citations, with citation labels as plain `[n]` chrome and only `n` as the link text when linked;
 - appendices, supplementary sections, algorithms, and reference lists;
@@ -149,7 +163,7 @@ Apply the [figure framing gate](../paper-deep-dive/SKILL.md#manuscript-fidelity-
 
 #### Round 2: independent audit and correction
 
-Read the repaired page again as a separate QA pass. Do not assume Round 1 fixed everything. Sample:
+Audit the whole requested scope against the source map and fresh Notion blocks. In addition to that reconciliation, make targeted checks at these locations:
 
 - the opening pages and abstract;
 - at least one formula-heavy middle section;
@@ -187,7 +201,7 @@ Before delivery, verify all of the following in Notion:
 - destination page contains the intended Chinese PDF child page directly under it;
 - child page titles use paper titles, not temporary filenames;
 - Chinese page has complete source-order content, not only a summary or selected sections;
-- for every figure and table, re-read the actual neighboring Notion blocks: confirm the visual is at its mapped passage, its number matches the text, and its caption and notes remain attached without interrupting a paragraph or equation; verify tables and protected screenshots are still present and readable;
+- for every figure and table, re-read the actual neighboring Notion blocks: confirm the visual is at its mapped passage, its number matches the text, and its caption and notes remain attached without interrupting a paragraph or equation; for every table verify the delivered image and Chinese caption against the original PDF as described above;
 - inline formulas render as inline formulas; display formulas are centered/native where supported and preserve numbering;
 - body citations use plain outer brackets and digit-only link text (Blocks API / `fix-notion-citation-rich-text.py --check-only` must pass; do not trust Markdown export alone);
 - references are numbered paragraphs, not accidental bullet lists;
@@ -202,7 +216,7 @@ Before delivery, verify all of the following in Notion:
 - every source natural paragraph has been reconciled to the target page, with zero unexplained split, fused, duplicated, omitted, or reordered paragraphs;
 - completion was not inferred from Chinese sentence heuristics, block-count preservation, or PDF text extraction alone.
 
-If any item fails, report the package as incomplete and continue repairing. Do not call the initial PDF import the final result.
+If any applicable item fails, keep the task open and follow the default repair stopping rule above. Do not call the initial PDF import the final result.
 
 ### 7. Clean up local artifacts
 
@@ -220,7 +234,7 @@ Only after Notion import and the second repair/read-back pass succeed:
 - If an import is still processing, wait and poll until `Import complete` or an explicit error.
 - If the wrong page was selected as import location, stop and correct the location before uploading the next file.
 - If a paper title, arXiv version, or Chinese translation cannot be verified, stop before renaming or delivery.
-- If a paper is too difficult to repair in one task, leave the draft clearly marked as incomplete and list the unresolved source-grounded issues; never present a partial page as compliant.
+- Length, difficulty, or the number of batches is not a blocker. End short of acceptance only on an explicit user stop or when no further authorized, safe work is possible. In that case report **incomplete**, the verified scope, remaining source/block IDs (or the inaccessible scope), what was tried, and the specific input, access, or service recovery needed to resume. Retain the checkpoint; do not claim two-round acceptance or run success-only cleanup.
 
 ## Compact Completion Report
 
@@ -229,6 +243,6 @@ The final response should state:
 - source paper and arXiv version;
 - Notion destination and direct Chinese child-page link;
 - English source PDF path used for verification, when retained locally;
-- confirmation that the Chinese page passed two repair rounds;
+- for successful repairs, the verified scope, source-map coverage, final live read-back result, and unresolved count; label a scoped repair as such rather than certifying the whole page;
 - local pdf2zh/MinerU cleanup status;
 - any remaining verified limitations.

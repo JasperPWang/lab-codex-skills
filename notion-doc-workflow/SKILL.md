@@ -130,8 +130,8 @@ For the `pdf2zh-next` imported-page repair path, the existing Chinese manuscript
 - keep author email addresses as non-link text; because Notion auto-links bare email addresses, use inline code or another visible non-link representation when the user requests plain text;
 - keep author emails as ordinary visible text; do not intentionally add Markdown/`mailto:` links or code formatting. Notion may auto-link a bare email during rendering;
 - for the opening resource block of a deep-dive Chinese manuscript only, omit a standalone `来源` label and make each link's visible text equal to its URL; do not apply this rule to English manuscripts or general Notion documents;
-- keep table cells in English, translate only table titles/notes, and preserve an original screenshot when an imported table is visually unreliable;
-- audit imported tables for garbled cells, broken row/column boundaries, duplicated pipe-table remnants, fused captions, and repeated table data. Keep one authoritative native table, repair it against the official PDF/HTML, and use an official table screenshot when the editable extraction cannot be trusted;
+- apply the [PDF2zh table image rule](../paper-pdf2zh-notion-import/SKILL.md#table-images-in-the-imported-manuscript) to every table: reuse a verified, legible screenshot or crop the matching original PDF. Keep cells unchanged and put the Chinese title and notes in the native image caption. Do not reconstruct an editable table unless explicitly requested;
+- verify the actual image and caption on read-back before removing confirmed duplicate import fragments or fused caption text. Preserve user edits;
 - in References, allow the cited paper title to be translated, but keep authors, venue, year, pages, identifiers, URLs, and other metadata in the source language; restore one reference per paragraph and the shared body-citation PDF URL map.
 
 After repair, fetch the page again and verify title, links, headings, formulas, captions, tables, references, and citation URLs. Do not report the import as a completed deep dive until this read-back passes.
