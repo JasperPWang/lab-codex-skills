@@ -20,6 +20,10 @@ Use this skill when the user provides any of the following:
 
 The default target is the Notion page explicitly supplied by the user. If no target is supplied, stop and ask for the target page before uploading anything.
 
+## Local-First Repair Execution
+
+For this user's pdf2zh repairs, minimize hosted-model usage: use deterministic local scripts for source extraction, structural checks, protected content, and Notion operations; use the user's A800 **Qwen3.5-27B BF16** for source-grounded prose repair and semantic review. Read [Local-First Repair](references/local-first-repair.md) before dispatching repair work. Return compact coverage/error reports to the coordinating conversation instead of repeatedly loading full papers and block dumps. This changes execution placement, not the deep-dive acceptance standard. Do not silently fall back to a hosted LLM when the local model is unavailable.
+
 ## Canonical Notion Hierarchy
 
 Import directly into the exact Notion page supplied by the user:
@@ -50,7 +54,7 @@ Do not use `D4RT.pdf`, `D4RT.zh.mono.pdf`, `paper.pdf`, `translated.pdf`, `Babel
 1. Resolve the paper from the supplied arXiv URL, identifier, or title.
 2. Download the latest arXiv PDF and save all `pdf2zh` outputs directly under `/Users/wangpu/Downloads/`. Use a task-specific subdirectory such as `/Users/wangpu/Downloads/<task-slug>/` to avoid collisions. Do not save paper conversion outputs under the vault or `.tools/tmp/`.
 3. Record the verified English title, Chinese title, authors, arXiv ID/version, and source URL.
-4. Resolve and archive the official arXiv HTML and LaTeX source when available. They are the semantic and structural authority for the repair, not optional spot-check material. Use the rendered PDF as the authority for visual order, page completeness, figure/table placement, and layout only. Treat `pdf2zh`, OCR, MinerU, and the imported Notion blocks strictly as a draft to be reconciled against those official sources.
+4. Resolve and archive the official arXiv HTML and LaTeX source when available. They are the semantic and structural authority for the repair, not optional spot-check material. Use the rendered PDF to verify visual content, numbering, page completeness, and printed layout. For placement in Notion, follow the [manuscript fidelity rule for figures and tables](../paper-deep-dive/SKILL.md#manuscript-fidelity-requirements): record the owning section and explanatory paragraph in the source map, not just the PDF page. Treat `pdf2zh`, OCR, MinerU, and the imported Notion blocks strictly as a draft to be reconciled against those official sources.
 5. Before editing, build a source map that inventories every source section, subsection, natural paragraph, display equation, inline formula span, figure/caption, table/title/note, algorithm, footnote, appendix/supplement item, citation, and reference. Assign stable source IDs and map each existing Notion block to one or more source IDs. Record missing, duplicated, split, fused, reordered, or corrupted blocks explicitly.
 6. If official HTML and LaTeX disagree with extracted PDF text, prefer LaTeX for logical structure, paragraph boundaries, formulas, citations, labels, and captions; use official HTML as the rendered semantic cross-check; use the PDF to resolve visual placement and completeness. Never infer a source paragraph boundary from Chinese punctuation or adjacent Notion blocks when HTML/LaTeX is available.
 7. If neither usable HTML nor LaTeX is available after search, record the searches and use the official PDF as the authority; MinerU may provide a fallback extraction scaffold. Apply this test separately to supplements, checking the arXiv LaTeX package for appendix/supplement content. In that fallback path, derive and visually verify the source map from the official PDF, and use fresh PDF/source-map checks in both repair rounds instead of requiring nonexistent HTML/LaTeX. Missing HTML alone does not justify MinerU.
@@ -112,6 +116,10 @@ Do not paste the PDF into the body of the destination page. Do not use a browser
 
 The imported Chinese page is only a draft. Perform two distinct repair rounds, with a fresh read-back between them.
 
+During structure repair, restore the [run-in heading convention](../paper-deep-dive/SKILL.md#imported-pdf-translation-repair-path) for short paragraph labels flattened into body text by the import.
+
+Apply the same skill's reader-edition back-matter rule: omit standalone acknowledgments and contributor biographies, including biography-only images and links. Record these as intentional omissions in the completeness audit; verify the adjacent retained sections after removal.
+
 **Write-back safety requirement.** Never use the raw serialized text returned by a Notion connector as page content. If a connector response wraps the page in JSON, parse the outer JSON first, then extract only the content between the actual `<content>` markers. Before any write, verify that the extracted string starts with the page's paper content rather than connector metadata or another app's accessibility tree.
 
 **Hard no-whole-page-rebuild rule.** An already imported PDF page is a structured document, not a Markdown reconstruction target. Unless the user explicitly authorizes destructive replacement, never use `replace_content`, whole-page Markdown replacement, or a full-page delete-and-recreate operation. Default to native block edits or targeted replacements by known block ID/span. Before each repair batch, save a recovery snapshot of page properties and the complete block tree, including block types, images, equations, tables, captions, links, and text. Keep each batch small and re-fetch immediately after writing. If block counts, heading levels, image/equation/table counts, captions, or untouched block IDs change unexpectedly, stop and report the mismatch; do not continue writing. If the available tool can only perform a whole-page replacement, stop and report the blocker instead of using it.
@@ -136,6 +144,8 @@ Compare the imported page with the original PDF and official HTML/LaTeX. Repair:
 **Mandatory full-content reconciliation.** Apply the same source map to headings, prose, inline and display math, figures/captions, tables/titles/notes, algorithms, footnotes, appendices/supplements, citations, and References. A repair that validates only block counts or selected formulas is incomplete. For every source ID, record exactly one of: mapped and verified; intentionally excluded by the user; or unresolved with an explicit reason.
 
 Use HTML/LaTeX to correct formulas, captions, references, and structure; use the PDF to verify visual placement and page completeness. Preserve images already present unless the source comparison proves they are wrong or missing. Never remove an image just to simplify formatting.
+
+Apply the [figure framing gate](../paper-deep-dive/SKILL.md#manuscript-fidelity-requirements) before accepting imported or replacement images. In particular, compare the delivered canvas with the printed PDF figure; a reachable official image can still include margins or panels that the paper cropped away. Verify the image itself after write-back, not just the block and caption.
 
 #### Round 2: independent audit and correction
 
@@ -177,8 +187,7 @@ Before delivery, verify all of the following in Notion:
 - destination page contains the intended Chinese PDF child page directly under it;
 - child page titles use paper titles, not temporary filenames;
 - Chinese page has complete source-order content, not only a summary or selected sections;
-- figures and captions are present and in the correct relative positions;
-- tables are present and readable;
+- for every figure and table, re-read the actual neighboring Notion blocks: confirm the visual is at its mapped passage, its number matches the text, and its caption and notes remain attached without interrupting a paragraph or equation; verify tables and protected screenshots are still present and readable;
 - inline formulas render as inline formulas; display formulas are centered/native where supported and preserve numbering;
 - body citations use plain outer brackets and digit-only link text (Blocks API / `fix-notion-citation-rich-text.py --check-only` must pass; do not trust Markdown export alone);
 - references are numbered paragraphs, not accidental bullet lists;

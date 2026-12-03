@@ -19,6 +19,8 @@ Paper Card and Paper Abstract Card are distinct deliverables. A Paper Card is th
 
 Neither card is a full deep dive, PDF-to-Markdown manuscript, complete paper translation, or substitute for `paper-deep-dive`. If the user asks to 深读 / detailed-read / dive into one paper, use `paper-deep-dive` and create the requested card type only as one component of that larger package.
 
+When the user asks for a literature poster, use [group-meeting-poster](../group-meeting-poster/SKILL.md) for that artifact; do not turn the poster into a third card type or generate one for every card.
+
 Use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) for platform selection, hierarchy, image/caption representation, and post-write verification. After the platform is resolved, also use the matching adapter: [`feishu-doc-workflow`](../feishu-doc-workflow/SKILL.md) for Feishu/Lark, [`notion-doc-workflow`](../notion-doc-workflow/SKILL.md) for Notion, or [`obsidian-doc-workflow`](../obsidian-doc-workflow/SKILL.md) for Obsidian/vault Markdown.
 
 For any reader-facing Chinese prose in the card, also use [`chinese-technical-writing`](../chinese-technical-writing/SKILL.md). This card skill adds paper-card-specific structure; the broader Chinese-first terminology standard lives there.
