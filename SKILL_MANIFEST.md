@@ -45,6 +45,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `research-doc-workflow`
 - `research-viewer`: project-level experiment viewers, server-local assets, evidence contracts, and reusable onboarding.
 - `survey-builder`
+- `video-en-to-zh`: English-speaking YouTube / SlidesLive → local Chinese dubbing, Bilibili publication, and verified EN/ZH subtitle tracks (runtime on GPU hosts with `VideoEng2Ch`).
 
 ## Vendored Or Downloaded Skills
 

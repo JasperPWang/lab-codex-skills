@@ -1,0 +1,6 @@
+interface:
+  display_name: Video EN to ZH
+  short_description: Local dubbing, Bilibili upload and bilingual subtitle checks
+  default_prompt: Use $video-en-to-zh to process this video link with the saved local-model
+    workflow, publish both audio versions, and verify all English and Chinese subtitle
+    tracks.

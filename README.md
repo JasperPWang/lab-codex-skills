@@ -177,6 +177,7 @@ Use short daily prompts. The agent should select the skill stack and only ask wh
 | Grant / proposal | `帮我搭这个基金/博士课题 proposal` | `grant-writer` |
 | Daily review | `帮我做今天的科研经营复盘` | `daily-research-review` |
 | Weekly summary | `帮我写/规范化这周的周总结或 GPT Weekly Pick` | `weekly-research-summary`, `research-doc-workflow`, `notion-doc-workflow` |
+| English video → Chinese dubbing | `帮我对这个视频做英转中` / YouTube·SlidesLive 链接 | `video-en-to-zh`（在已部署 `VideoEng2Ch` 的 GPU 机执行） |
 
 ## Downloaded Skills Worth Using
 
