@@ -32,11 +32,19 @@ At project kickoff, create `related_work/README.md` in the research project root
 
 Keep the project as the main entry. Map existing pages/files first; add missing responsibilities without moving or duplicating established records. Experiment reports remain under `experiment-report-writing` (Notion by default), source-data protection under `research-dev-standards`, paper cards under `paper-card-delivery`, and full surveys under `survey-builder`. A compact project-related-work matrix does not require a full survey or a full deep dive for every paper.
 
+The project's task-organized Notion Related Work page can seed the local index; it is not a prerequisite or a mirror. Keep verified local additions even if Notion lags. Use the project's separate Notion `Integrations` document for question-driven discussions across tasks, not as a second paper inventory. See [Notion 与本地索引](references/project-workflow.md#notion-与本地索引).
+
 When collecting or organizing local Related Work materials, apply the user-approved Related Work organization standard v1.0 (2026-10-18) in [`project-workflow.md`](references/project-workflow.md#本地文献目录与文件命名): full category names, year-prefixed full-title paper folders, full-title PDF filenames, and both the original paper-source archive and its untouched extraction under `source/`. This is the default for new intake and requested material completion, not authorization to rename existing collections or backfill the historical library automatically.
 
 For every paper intake, actively search official paper/project pages, submission attachments, and available arXiv versions for supplementary material and appendices. Save available supplements alongside the paper and record whether they were acquired, embedded, not found after checking, or blocked. An unchecked or inaccessible supplement is not evidence of absence; do not call the source package complete with that check unresolved. See the supplementary-material section in the same reference.
 
 Also verify official implementation availability and release scope. When actual code is available, download it under the paper's `code/<repository-name>/` (or link an existing matching snapshot), separately from LaTeX `source/`. Record the official URL, license status, actual commit/tag, local path, and acquisition status. Preserve the canonical `w.o. code` / empty repository / implemented repository distinction, noting partial releases and access failures separately. Collection does not authorize installation, execution, or automatic weight/dataset downloads; see the code-acquisition rules in the same reference.
+
+## 默认 PPT 模板
+
+新建 PPT 时，默认从 Mac 上的 `~/Documents/PPT/Academic Template.potx` 创建可编辑的 `.pptx`，另存为本次汇报，不覆盖模板，也不用缩进试调副本。沿用母版的字体和列表层级（有序、无序缩进一致），不使用内置 `Comparison` 版式。用户指定其他模板时按指定模板；编辑已有演示稿时保留其设计，除非明确要求换模板。若当前机器取不到原模板，先定位可访问的同一份模板或请用户提供，不用仿制版冒充。
+
+实验改进组会汇报默认做 PPT，按[实验汇报的五页结构](../group-meeting-poster/SKILL.md#实验改进组会汇报)组织。只有明确要 Poster 时才制作海报；从 PPT 导出 PDF 不改变汇报类型。
 
 ## 实验可视化入口
 

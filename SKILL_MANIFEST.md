@@ -30,7 +30,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `daily-research-review`
 - `weekly-research-summary`
 - `experiment-report-writing`
-- `group-meeting-poster`: experiment posters, single-paper presentations, and literature posters organized by page theme for group meetings.
+- `group-meeting-poster`: experiment-improvement group meetings as editable Academic Template slides by default; experiment and literature posters on explicit request.
 - `feishu-doc-workflow`
 - `notion-doc-workflow`
 - `obsidian-doc-workflow`
