@@ -22,7 +22,7 @@ The default target is the Notion page explicitly supplied by the user. If no tar
 
 ## Local-First Repair Execution
 
-For this user's pdf2zh repairs, minimize hosted-model usage: use deterministic local scripts for source extraction, structural checks, protected content, and Notion operations; use the user's A800 **Qwen3.5-27B BF16** for source-grounded prose repair and semantic review. Read [Local-First Repair](references/local-first-repair.md) before dispatching repair work. Return compact coverage/error reports to the coordinating conversation instead of repeatedly loading full papers and block dumps. This changes execution placement, not the deep-dive acceptance standard. Do not silently fall back to a hosted LLM when the local model is unavailable.
+For this user's pdf2zh repairs, minimize hosted-model usage: use deterministic local scripts for source extraction, structural checks, protected content, and Notion operations; prefer the user's A800 **Qwen3.5-27B BF16** for source-grounded prose repair and semantic review; if there is insufficient free A800 VRAM, the user's verified 3090 Qwen service is the local fallback. Read [Local-First Repair](references/local-first-repair.md) before dispatching repair work. Return compact coverage/error reports to the coordinating conversation instead of repeatedly loading full papers and block dumps. This changes execution placement, not the deep-dive acceptance standard. Do not silently fall back to a hosted LLM when the local model is unavailable.
 
 ## Canonical Notion Hierarchy
 

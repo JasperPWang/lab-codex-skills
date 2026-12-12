@@ -19,7 +19,7 @@ The completion standard is product-level, not effort-level. A good summary or a 
 
 ## Canonical Platform Delivery Gate
 
-For repairs of existing pdf2zh/imported Chinese manuscripts, follow the user's [local-first execution policy](../paper-pdf2zh-notion-import/references/local-first-repair.md): deterministic scripts plus A800 Qwen3.5-27B BF16 handle bulk work; the hosted conversation receives compact audits and only unresolved evidence. Do not turn a full manuscript repair into a hosted-model rewrite by default. All source-fidelity and completion gates below still apply.
+For repairs of existing pdf2zh/imported Chinese manuscripts, follow the user's [local-first execution policy](../paper-pdf2zh-notion-import/references/local-first-repair.md): deterministic scripts and the verified local model handle bulk work (prefer A800; if its free VRAM is insufficient, try the user's 3090 Qwen service); the hosted conversation receives compact audits and only unresolved evidence. Do not turn a full manuscript repair into a hosted-model rewrite by default. All source-fidelity and completion gates below still apply.
 
 Also use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) and [`notion-doc-workflow`](../notion-doc-workflow/SKILL.md) for new deep dives. Notion is the canonical durable target because Feishu storage is limited. Keep one Markdown-first manuscript and close-reading structure; only Notion hierarchy, native equations/captions, uploads, editable trees, citation chrome, and write verification need platform adaptation. Do not create or maintain a parallel Feishu deep-dive copy unless the user explicitly requests a legacy repair or migration.
 

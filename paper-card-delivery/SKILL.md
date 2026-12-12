@@ -114,6 +114,8 @@ Dataset: ... | <Simulation: simulator only if actually used> | <open-source back
 - 启发：
 ```
 
+For Notion, the blank lines around the image in this template separate blocks; they are not part of the caption. Never append a line terminator after the alt text when emitting the native caption. Apply the [native caption gate](../notion-doc-workflow/SKILL.md#native-caption-gate) to each image, including images inside columns.
+
 Format-only example. This is synthetic and not a real paper; do not copy its facts into a real card:
 
 ```markdown

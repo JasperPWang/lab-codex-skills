@@ -88,6 +88,12 @@ Reader-facing Notion pages must not contain:
 - Absolute machine paths, `.tools/tmp/`, MinerU scratch directories, `EW_IMG_…`, or `![[wikilink-image]]` vault embeds
 - Paper-card metadata split into four separate Notion paragraphs
 
+## Native Caption Gate
+
+For new Paper Cards and Feishu migrations, normalize only the completed `image.caption` array, after converting links, equations and annotations and before serializing the native image block. Use [clean_caption](scripts/notion_caption_edges.py) or pipe one array through `python3 scripts/notion_caption_edges.py --clean` from this skill directory. Remove CR/LF blank lines only at the outer edges across runs; do not trim each run or flatten to plain text. Do not apply this to metadata or body paragraphs. A cleaned but empty required caption still fails source-completeness checks.
+
+For Markdown-based creation, keep the block separator outside the caption. For either write path, check each new/migrated image on native read-back (including paginated/nested column children): pass its unmodified caption array to the same CLI **without** `--clean`. Exit 0 means clean edges, 1 means an outer break, 2 means invalid input. Require zero edge failures as well as source fidelity; a trimmed comparison or a Markdown preview is not evidence.
+
 ## Paper Cards on Notion
 
 Content and field rules: [`paper-card-delivery`](../paper-card-delivery/SKILL.md). This skill only maps them to Notion:

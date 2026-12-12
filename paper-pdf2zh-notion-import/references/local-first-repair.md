@@ -19,7 +19,7 @@ Official HTML/LaTeX remains the paragraph and equation authority for the correct
 
 Read-only inspection on 2026-11-16 found:
 
-- SSH alias: `A800`; resolve the deployment directory from the private host configuration (`<A800_QWEN_DEPLOYMENT_DIR>`).
+- SSH alias: `A800`; deployment directory: `/KONGdehui/wangpu/projects/VideoEng2Ch-qwen35`.
 - `server.py` serves `qwen3.5:27b-bf16` through a Transformers-based Ollama-protocol adapter, not the unrelated Ollama daemon on port 11434.
 - Server loopback address: `http://127.0.0.1:11437`; endpoints include `GET /health`, `GET /api/tags`, and `POST /api/chat`.
 - Configured context cap: 8192 tokens including input and requested output; output cap: 4096 tokens. Server rejects overflow rather than silently truncating.
@@ -48,7 +48,8 @@ This is an execution policy using existing source/Notion tooling and the verifie
 
 - Default to one local inference request at a time for this serialized service. Do not launch hosted subagents to read the same full papers as a substitute for local processing.
 - Retry a failed local batch at most twice with a concrete correction, such as a smaller batch or a schema error message. If it still fails, checkpoint the affected IDs and reason, then continue independent safe batches and checks. This retry cap is per failed batch, not a cap on successful batches or a handoff between rounds. Report outstanding blockers under the [repair stopping rule](../SKILL.md#default-repair-scope-and-stopping-rule); do not loop or silently switch models/providers.
-- If A800 or the model is unavailable, continue deterministic work that remains meaningful, then report the blocker. A bulk hosted rewrite requires explicit approval; small genuinely unresolved passages may be reviewed in the coordinating conversation.
+- When the A800 lacks sufficient free VRAM, try the user's 3090 Qwen service before hosted inference. The user is deploying it; its model ID, endpoint and limits are not yet confirmed. At first use verify them, check readiness and run the source-grounded calibration below before sending a batch. Do not assume the A800 settings apply, start or reconfigure the deployment, or evict another job. Record the actual model used.
+- If no eligible local model is available, continue deterministic work that remains meaningful, then report the blocker. A bulk hosted rewrite requires explicit approval; small genuinely unresolved passages may be reviewed in the coordinating conversation.
 - Keep normal progress output compact: completed/pending chunks, coverage counts, failing IDs, and short error evidence. Use targeted file reads instead of full-text dumps. Avoid polling idle jobs at high frequency.
 - Report local inference requests/tokens/time where provided and the scope of hosted exception review. Do not promise a percentage reduction or zero quota use: coordination still uses hosted tokens, and actual savings require measurement.
 

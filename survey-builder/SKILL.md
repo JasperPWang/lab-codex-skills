@@ -66,6 +66,16 @@ Required outputs by default:
 6. Research entry-points tree: opportunity -> problem framing -> literature gap -> core hypothesis -> technical route -> data / benchmark -> evaluation signal -> risk / boundary -> next experiment.
 7. Recommended reading path and research opportunity grounded in an unresolved mechanism or evidence gap.
 
+## 领域进展总览图：工作与数据集双时间线
+
+当综述需要回答“有哪些工作和数据集、各类别从何时出现、此后怎样发展”时，默认采用这张模板图：[用户选定的原图](assets/timeline/works-and-datasets-fig1.png)，来源为 Sui 等人的 [A Survey on Human Interaction Motion Generation, Fig. 1](https://arxiv.org/pdf/2503.12763#page=2)。复用的是表达结构，不是原图的计数、四个类别或具体配色。
+
+- **左侧画研究工作，右侧画数据集。** 横轴按年，纵轴分别写明工作数和数据集数。每年用堆叠柱同时呈现总量和类别构成。两侧沿用同一分类定义、颜色映射和图例顺序；若年份覆盖范围不同，明确标出，不按柱子的位置假定同年。
+- **柱子做统计，标注讲实例。** 从可核查的条目表汇总（类型、稳定标识、年份及依据、类别、来源）；先声明收录范围、截止日期与去重规则。混合类别单独定义或指定主类，避免同一条目在同一面板重复计数。只搜集了代表作时，标为“已收录样本”，不声称是全领域总数；资料缺失不画成零。
+- **只给代表性节点配名称和小图。** 标签或细引线对应准确的年份、类别与条目，记录插图来源，确保缩小后仍可读。两个面板同年同色只表示同时期同类别，不证明某项工作使用了某个数据集；数量增长也不等于性能提升。
+
+这张图是领域综述的开场总览，不替代文献树或机制分析；只讨论一个具体问题的 Integrations 专题，不必为套用模板而补画双时间线。
+
 ## GitHub Awesome / Resource Repository Search
 
 For literature surveys and research-map work, always consider whether the field has useful curated GitHub repositories such as `awesome-<topic>`, `awesome <topic>`, survey/code-list repositories, benchmark leaderboards, dataset lists, or lab-maintained resource pages. These repositories are discovery and organization sources, not replacements for official papers.
