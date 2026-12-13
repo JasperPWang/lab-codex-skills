@@ -183,7 +183,7 @@ def inspiration_reuse_issues(entries: list[tuple[str, str]]) -> list[dict[str, o
             issues.append({
                 "title": title,
                 "code": "inspiration_repeated_tail",
-                "message": f"`启发` reuses the same {INSPIRATION_TAIL_LENGTH}-character ending across {len(titles)} cards; replace the shared template with paper-specific reasoning.",
+                "message": f"`启发` reuses the same {INSPIRATION_TAIL_LENGTH}-character ending across {len(titles)} cards; replace the shared template with this paper's research intuition.",
             })
 
     near_duplicate_titles: set[str] = set()
@@ -203,7 +203,7 @@ def inspiration_reuse_issues(entries: list[tuple[str, str]]) -> list[dict[str, o
                 issues.append({
                     "title": title,
                     "code": "inspiration_near_duplicate",
-                    "message": f"`启发` is {ratio:.0%} similar to `{other}`; rewrite it from this paper's own mechanism, limitation, or open question.",
+                    "message": f"`启发` is {ratio:.0%} similar to `{other}`; rewrite it as the research intuition behind this paper's own innovation.",
                 })
 
     return issues
