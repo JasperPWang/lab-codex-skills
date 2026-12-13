@@ -32,8 +32,16 @@ description: >-
 ## 强制流水线（不可跳步）
 
 ```text
-intake → pages/script → TTS(Qwen3 ICL@4090) → compose(硬切1080p)
-  → qa_before_publish --strict（多智能体）→ publish/replace → 挂软字幕
+intake → pages/script
+  → qa_stage.py --stage pre_tts          （讲稿/音色不过，禁止开 TTS）
+  → TTS 前几页
+  → qa_stage.py --stage spot             （读并听第 1–3 页，不过就停，不要录完全集）
+  → TTS 剩余页
+  → compose
+  → qa_stage.py --stage sample           （首、中、尾页必须有音，且与当前讲稿一致）
+  → qa_before_publish --strict
+  → 读抽查稿、听抽查音、看抽查帧
+  → publish/replace
 ```
 
 ```bash
@@ -90,18 +98,25 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 2. 生成页图：`python3 $ROOT/pipeline/build_c_slides_rac.py --job $ROOT/jobs/C_neural-vsf`
 3. Visual QA：`qa_style: rac`（白底、无深色顶栏、无黑底白字底栏、无虚线总结框）
 
-## 检查清单（每次发片前）
+## 检查清单
+
+制作中停两次，发片前再停一次。`publish` / `replace` 会拒绝没有 `output/qa_production.json` 的成片。
 
 ```
-□ qa_fleet.py：该 job 的 script_ok 且 voice_ok（否则先改稿/换音色，不要开 TTS）
-□ script 页数 == pages/*.png == audio/*.wav
-□ 抽 3 页讲稿：中文讲解，无「这一页讲 / 细节对照讲义 / 公式乱码」
-□ voice.json 参考句是讲课，不是提问/串场
-□ 抽 3 页目视（风格/乱码/裁切）
-□ 听 3 段句首（无 burst→静音→正片）
-□ qa_before_publish.py --strict → ok（schema v2）
-□ cover.jpg 存在且非灰图
-□ publish/replace 成功后确认软字幕挂上
+制作前
+□ qa_stage.py --stage pre_tts
+□ 抽读 3 页讲稿，对照该页幻灯：讲的是这一页的内容，不是 OCR，也不是套话
+
+做了前几页之后
+□ qa_stage.py --stage spot
+□ 听这几页句首。时长失控、念公式、音色不像讲课 → 停掉重做，不要继续后面的页
+
+发片前
+□ qa_stage.py --stage sample（第 1 页、中间页、最后一页）
+□ 看这三帧；听这三段
+□ qa_before_publish.py --strict → ok
+□ cover.jpg 是当前第一页，不是旧封面
+□ 发出后确认软字幕挂上
 ```
 
 ## 相关本地 skill

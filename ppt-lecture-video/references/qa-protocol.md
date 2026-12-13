@@ -17,6 +17,16 @@ python3 pipeline/qa_before_publish.py --job jobs/<id> --strict
 
 整库：`python3 pipeline/qa_fleet.py --jobs jobs --strict` → `jobs/_fleet_qa.json`。
 
+制作过程中的停点（缺一不可发片）：
+
+| 时机 | 命令 | 不过则 |
+|---|---|---|
+| 开 TTS 之前 | `qa_stage.py --stage pre_tts` | 不加载模型。TTS 脚本自己也会再查一次 |
+| 前几页录完 | `qa_stage.py --stage spot` | 停掉队列，改讲稿或音色后再录 |
+| 合成之后、上传之前 | `qa_stage.py --stage sample`，再 `qa_before_publish.py --strict` | `require_qa_pass` 拒绝上传 |
+
+`sample` 固定查第 1 页、中间页和最后一页，而且必须对应当前 `script.json`。讲稿改过之后，旧的抽查记录作废。
+
 ## 人工多智能体（建议）
 
 1. ScriptReviewer — 讲稿是讲解而不是念幻灯 OCR  
