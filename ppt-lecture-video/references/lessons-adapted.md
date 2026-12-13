@@ -7,4 +7,6 @@
 5. **软字幕用原稿**：时间可对齐音频，文字用 `script.json`，勿用 ASR 乱码当字幕。  
 6. **封面必有**：无 cover = 未发片。  
 7. **子代理**：任务开头写「先读 ppt-lecture-video/SKILL.md」。  
-8. **改上游页图必重跑 compose + QA**；MP4 新于 QA 报告则拒绝发布。
+8. **改上游页图必重跑 compose + QA**；MP4 新于 QA 报告则拒绝发布。  
+9. **讲稿与音色进门禁**：OCR 直读、套话、主持腔参考句由 `script`/`voice` agent 直接 FAIL，不要等人听成片才发现。  
+10. **整库巡检**：一批任务收尾前跑 `qa_fleet.py`，按 `jobs/_fleet_qa.json` 修，不要只看最新一条。

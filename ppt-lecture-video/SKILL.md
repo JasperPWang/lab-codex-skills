@@ -25,7 +25,7 @@ description: >-
 |---|---|---|
 | **A** `from_course` | 课程 PPT + 讲义 | 保留原页 |
 | **B** `from_slides` | 公开 Workshop PDF | 保留原页 |
-| **C** `from_paper_ppt` | 论文 → **自建英文 PPT** | **默认仿 `08_RAC_…CVPR2023.pdf`**（白底、Times 黑标题；底部用**虚线框黑字** takeaway，不用黑底白字；见 `references/rac-style.md`） |
+| **C** `from_paper_ppt` | 论文 → **自建英文 PPT** | **默认仿 `08_RAC_…CVPR2023.pdf`**（白底、Times 黑标题；无黑底白字底栏、无虚线总结框；见 `references/rac-style.md`） |
 
 旁白默认**中文**；C 线画面用**英文**即可。
 
@@ -57,9 +57,10 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 ### 发片门禁（硬规则）
 
-- **未过 QA，禁止 publish / replace**（代码层 `qa_agents.require_qa_pass`）。
-- 自动四角色：`audio`（含句首噪声）/ `visual`（C=RAC 启发式）/ `sync` / `gatekeeper`。
-- 人工建议并行：AudioReviewer、VisualReviewer、SyncReviewer → ReleaseGatekeeper。  
+- **未过 QA，禁止 publish / replace**（代码层 `qa_agents.require_qa_pass`，报告必须是 `multi-agent-qa/v2`）。
+- 自动角色：`script`（禁 OCR/公式直读/套话）/ `voice`（禁主持腔）/ `audio` / `visual` / `sync` / `gatekeeper`。
+- 发片前先整库巡检：`python3 pipeline/qa_fleet.py --jobs "$ROOT/jobs" --strict`。FAIL 的 job 先改讲稿或换音色，再 TTS。
+- 人工建议并行：ScriptReviewer、VoiceReviewer、AudioReviewer、VisualReviewer、SyncReviewer → ReleaseGatekeeper。  
   细则：`$ROOT/pipeline/QA_MULTI_AGENT.md` 与本 skill `references/qa-protocol.md`。
 
 ### 成片约束（本实验室）
@@ -87,15 +88,18 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 1. 风格母版：`refs/顶会科研汇报 Slides/08_RAC_Animatable-Categories_CVPR2023.pdf`
 2. 生成页图：`python3 $ROOT/pipeline/build_c_slides_rac.py --job $ROOT/jobs/C_neural-vsf`
-3. Visual QA：`qa_style: rac`（白底、无深色顶栏、无黑底白字底栏；虚线框黑字可有）
+3. Visual QA：`qa_style: rac`（白底、无深色顶栏、无黑底白字底栏、无虚线总结框）
 
 ## 检查清单（每次发片前）
 
 ```
+□ qa_fleet.py：该 job 的 script_ok 且 voice_ok（否则先改稿/换音色，不要开 TTS）
 □ script 页数 == pages/*.png == audio/*.wav
+□ 抽 3 页讲稿：中文讲解，无「这一页讲 / 细节对照讲义 / 公式乱码」
+□ voice.json 参考句是讲课，不是提问/串场
 □ 抽 3 页目视（风格/乱码/裁切）
 □ 听 3 段句首（无 burst→静音→正片）
-□ qa_before_publish.py --strict → ok
+□ qa_before_publish.py --strict → ok（schema v2）
 □ cover.jpg 存在且非灰图
 □ publish/replace 成功后确认软字幕挂上
 ```

@@ -8,16 +8,22 @@ python3 pipeline/qa_before_publish.py --job jobs/<id> --strict
 
 | Agent | 查什么 |
 |---|---|
+| script | OCR/公式直读、套话、口播 URL、中文占比过低。不过则禁止 TTS 发片 |
+| voice | 主持腔/提问环节参考句。不过则换 `voice_bank` 里的讲课音色再录 |
 | audio | 缺轨、失控时长、过静/削波、句首 burst→quiet→speech |
-| visual | 缺页、比例；C/`qa_style=rac`：白底、无深色顶栏、无奶油/橙卡片（虚线框可有） |
+| visual | 缺页、比例；C/`qa_style=rac`：白底、无深色顶栏、无奶油/橙卡片（无虚线底栏） |
 | sync | MP4 音画轨、时长对齐、中文软字幕覆盖 |
-| gatekeeper | 汇总 + 成片新鲜度；publish/replace 调用 `require_qa_pass()` |
+| gatekeeper | 汇总 + 成片新鲜度；`schema` 必须是 `multi-agent-qa/v2` |
+
+整库：`python3 pipeline/qa_fleet.py --jobs jobs --strict` → `jobs/_fleet_qa.json`。
 
 ## 人工多智能体（建议）
 
-1. AudioReviewer — 听句首/句尾噪声  
-2. VisualReviewer — 对照 `references/rac-style.md`  
-3. SyncReviewer — 页序与字幕  
-4. ReleaseGatekeeper — 三审 + 自动 QA 全过才发片  
+1. ScriptReviewer — 讲稿是讲解而不是念幻灯 OCR  
+2. VoiceReviewer — 参考句是讲者而不是主持人  
+3. AudioReviewer — 听句首/句尾噪声  
+4. VisualReviewer — 对照 `references/rac-style.md`  
+5. SyncReviewer — 页序与字幕  
+6. ReleaseGatekeeper — 以上全过 + 自动 QA 才发片  
 
 详见工程内 `pipeline/QA_MULTI_AGENT.md`。
