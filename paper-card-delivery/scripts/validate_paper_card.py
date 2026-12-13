@@ -307,6 +307,8 @@ def check_dataset_line(dataset_line: str, card: str, issue) -> None:
         issue("compact_open_source_backbone_missing", "Card mentions a backbone/base/foundation model; Dataset metadata should append a compact suffix such as `| FLUX.1-dev，LoRA 微调`, or mark `开源基座未报告/不适用` in that suffix.")
     if TRAINING_MODE_HINTS_RE.search(card) and not (suffix and (TRAINING_MODE_HINTS_RE.search(suffix) or STATUS_MARKER_RE.search(suffix))):
         issue("compact_training_missing", "Card mentions training-free/fine-tuning/adapter/LoRA/frozen-backbone mode; Dataset metadata should append it compactly, e.g. `| FLUX.1-dev，LoRA 微调`.")
+    if not re.search(r"训练\s*[:：]", dataset_line) or not re.search(r"推理\s*[:：]", dataset_line):
+        issue("compute_metadata_missing", "Dataset metadata must include training and inference compute, e.g. `| 训练：8×A100，3 天；推理：1×A100，12 FPS`. Use `未报告` or `不适用` when that side is absent.")
 
 
 def split_cards(text: str) -> list[tuple[int, str, str]]:
