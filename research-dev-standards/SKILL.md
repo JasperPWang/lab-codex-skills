@@ -1,6 +1,6 @@
 ---
 name: research-dev-standards
-description: Enforces minimum-viable experimental design, evidence-based reasoning, test-driven development, tmux-first long-running sessions, Docker-first reproducible experiment environments, small incremental changes, 3D reconstruction result rendering, and pre-completion review. Use whenever a research idea is being turned into an experiment, including feasibility checks, exploratory or pilot experiments, experiment design, baselines, ablations, resource budgeting, research/training code, GPU/server environments, experiment execution, qualitative 3D rendering/comparison, or experiment documentation; also trigger when the user mentions 想法验证, 探索性实验, 预实验, 实验设计, 最小可行性, 最小可行实验, 科研开发规范, 三维重建渲染, Docker first, tmux first, Docker, or tmux.
+description: Enforces minimum-viable experimental design, evidence-based reasoning, test-driven development, tmux-first long-running sessions, Docker-first reproducible experiment environments, small incremental changes, 3D reconstruction result rendering, and pre-completion review. Use whenever a research idea is being turned into an experiment, including feasibility checks, exploratory or pilot experiments, experiment design, baselines, ablations, resource budgeting, research/training code, GPU/server environments, experiment execution, qualitative 3D rendering/comparison, or experiment documentation; also use when designing a method or idea that should reuse existing work and credible sources before adding a further step; also trigger when the user mentions 想法验证, 探索性实验, 预实验, 实验设计, 最小可行性, 最小可行实验, 科研开发规范, 三维重建渲染, Docker first, tmux first, Docker, or tmux.
 ---
 
 # 科研开发与实验设计规范（Lab Codex）
@@ -38,6 +38,7 @@ description: Enforces minimum-viable experimental design, evidence-based reasoni
 ### 探索性实验：先过最小可行性门
 
 - 当用户提出新研究想法、方法改动或实验设想时，在上述现象/相关工作核查后设计**最小可行实验**（Minimum Viable Experiment, MVE），再决定是否实现完整系统或启动大规模训练。若原因仍不清楚，先设计区分解释的诊断实验，而非默认验证某个改进模块；已完成的相关分析可直接复用。
+- 设计方案或 idea 时，先读项目里已有的论文、官方代码、复现记录、实验报告和论文卡片，并主动联网检索官方论文、补充材料、作者或项目页和官方仓库。已经能承担当前任务的方法、模块、协议或实现，采用或在其基础上改写；方案只写多走的那一步，以及这一步为什么还没被已有工作覆盖。官方实现可用时用官方实现。不从零重写一套等价物。细则见 [站在已有工作上前进一步](../ai-research-workflow/references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤)。
 - 在开始任何实验之前，首先回答：**这个最小实验要验证什么？成功的标准是什么？** 若不能给出清晰、可测量的答案，停止执行并继续收敛实验问题。
 - 把“最小”理解为：以最低资源成本获得足以改变下一步决策的可信证据；不要把它误解为代码最少、样例最少或做一个无法代表真实问题的玩具演示。
 - 优先验证整个方向中**风险最高、最可能使项目失效的核心假设**。若实验同时混入多个新机制，先拆成能单独归因的实验。
@@ -199,6 +200,7 @@ description: Enforces minimum-viable experimental design, evidence-based reasoni
 - [ ] 是否锁定最高风险假设，并设置可测量判据、资源上限与停止条件？
 - [ ] 是否具备 baseline / control / sanity check，能够区分原理、实现和测量失败？
 - [ ] 「对照与基线」下是否写明实际参考的论文、官方仓库及具体借鉴点，并声明补搜后仍有的缺口？
+- [ ] 方案或 idea 是否先查了项目已有资料和可信网上来源，并写明借用的基础、多走的一步，以及为何不从零重写？
 - [ ] 实验/分析是否写下 `假设 / 设置 / 预测 / 结果 / 更新后的判断 / 下一步最小动作`？
 - [ ] 长任务是否先进入 `tmux` 会话，而不是裸跑在 SSH shell？
 - [ ] 实验环境是否优先走 Docker/Compose，而不是散装到宿主机？

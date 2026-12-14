@@ -1,6 +1,6 @@
 ---
 name: ai-research-workflow
-description: Orchestrates project-centered research, including observed-phenomenon diagnosis, research problem discovery, required related-work checks for method and experiment design, baseline reproduction, datasets, evaluation, and experiment handoff. Use when a user observes a research failure/phenomenon and wants to understand or improve it, explores a research problem, designs a research method or experiment, organizes a project, or coordinates literature and experiments.
+description: Orchestrates project-centered research, including observed-phenomenon diagnosis, research problem discovery, required related-work checks for method and experiment design, reuse of existing materials and credible sources before a new idea, baseline reproduction, datasets, evaluation, and experiment handoff. Use when a user observes a research failure/phenomenon and wants to understand or improve it, explores a research problem, designs a research method or experiment, organizes a project, or coordinates literature and experiments.
 ---
 
 # AI Research Workflow
@@ -21,6 +21,8 @@ Treat cause analysis, related work, and diagnostic evidence as an iterative loop
 ## Related-Work Evidence for Design
 
 For every research method proposal and experiment design, including ideas not prompted by a failure, apply the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
+
+When designing a method or idea, read existing project materials first and actively search credible web sources before proposing anything new. Existing materials include the project Related Work, verified papers and official code, reproduction notes, experiment reports, and paper cards. Credible web sources are official papers, supplements, author or project pages, and official repositories; search pages, blogs, Q&A, and secondary surveys only lead to those sources. If a verified method, module, loss, split, protocol, or implementation already covers the need, adopt or adapt it and write only the further step, together with why that step is still open. Do not rebuild an equivalent from scratch. Use the official implementation when it is usable, and state the reason when it is not. The binding wording is [站在已有工作上前进一步](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤).
 
 **Cite related work in the conversation when proposing or revising a research method.** Put clickable links to the directly relevant papers and verified official repositories next to the design choices they informed. For a short reply, a compact `参考依据` block is fine if each source is explicitly mapped to a choice. Say what is borrowed or adapted and what is our own hypothesis. Include these citations in the chat even when the full design is saved elsewhere; a link to the design document alone does not suffice. If targeted follow-up search leaves a key choice without a verified source, state the gap in the chat and mark the choice as provisional where it depends on that evidence.
 
@@ -165,7 +167,7 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 1. Research question 是否明确？
 2. 问题是否重要、可泛化、且下一步足够简单？
 3. 用户自己的判断、导师/论文/趋势/AI 的输入是否已经区分清楚？
-4. Literature / source list 是否足够，且是否读到原文、附录、限制而不只读摘要？
+4. Literature / source list 是否足够，且是否读到原文、附录、限制而不只读摘要？方案是否先用了项目已有资料和可信网上来源，并在已有工作上只多走一步？
 5. 是否能画出从瓶颈、假设、设计到预期效果的因果链，而不只是复述模块？
 6. 关键 Claim 的决定性证据是什么，实验是否排除了相关替代解释？
 7. 作者声称、实验支持、我们的推断和尚未验证的内容是否已经分开？
