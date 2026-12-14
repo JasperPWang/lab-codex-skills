@@ -92,20 +92,29 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 **不照搬**：edge-tts / ElevenLabs 默认、竖版小红书轨、硬字幕烧录、SUSTech Beamer 母版（C 线用 RAC 风格）。
 
-## C 线幻灯（英文 + RAC）
+## C 线幻灯（英文 + 精简 RAC）
 
-1. 风格母版：`refs/顶会科研汇报 Slides/08_RAC_Animatable-Categories_CVPR2023.pdf`
-2. 生成页图：`python3 $ROOT/pipeline/build_c_slides_rac.py --job $ROOT/jobs/C_neural-vsf`
-3. Visual QA：`qa_style: rac`（白底、无深色顶栏、无黑底白字底栏、无虚线总结框）
+视觉保持精简 RAC，用户已确认这个风格满足需求。内容和呈现另走流程，出图前必须做完。
+
+1. 流程：`references/paper-ppt-process.md`（先抽证据，再按结论列页；流程图独占页面；定量表、定性结果、消融各自成页）
+2. 风格母版：`refs/顶会科研汇报 Slides/08_RAC_Animatable-Categories_CVPR2023.pdf`；细则 `references/rac-style.md`
+3. 大纲写在 `jobs/<id>/outline.json`。缺流程图、定量表、定性或消融（论文里有却没列），禁止出图、禁止 TTS
+4. 生成页图后再做视觉 QA：`qa_style: rac`（白底、无深色顶栏、无黑底白字底栏、无虚线总结框）
 
 ## 检查清单
 
 制作中停两次，发片前再停一次。`publish` / `replace` 会拒绝没有 `output/qa_production.json` 的成片。
 
 ```
+出图前（C 线论文 PPT，见 references/paper-ppt-process.md）
+□ 证据表：流程图/机制图、定量表、定性结果、消融，各有论文出处；论文没有的写明，不编造
+□ 每页标题是结论，不是栏目名
+□ 流程图和机制图独占内容区，不和子弹对半分
+□ 表在 1080p 能读；关键图不是缩略图
+
 制作前
 □ qa_stage.py --stage pre_tts
-□ 抽读 3 页讲稿，对照该页幻灯：讲的是这一页的内容，不是 OCR，也不是套话
+□ 抽读 3 页讲稿，对照该页幻灯：讲的是这一页的结论，不是 OCR，也不是套话
 
 做了前几页之后
 □ qa_stage.py --stage spot

@@ -32,7 +32,7 @@ python3 pipeline/qa_before_publish.py --job jobs/<id> --strict
 1. ScriptReviewer — 讲稿是讲解而不是念幻灯 OCR  
 2. VoiceReviewer — 参考句是讲者而不是主持人  
 3. AudioReviewer — 听句首/句尾噪声  
-4. VisualReviewer — 对照 `references/rac-style.md`  
+4. VisualReviewer — 风格对照 `references/rac-style.md`；内容和呈现对照 `references/paper-ppt-process.md`（结论标题、主图独占、表可读）  
 5. SyncReviewer — 页序与字幕  
 6. ReleaseGatekeeper — 以上全过 + 自动 QA 才发片  
 
