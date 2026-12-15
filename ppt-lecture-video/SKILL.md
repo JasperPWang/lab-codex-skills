@@ -75,7 +75,7 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 - 画面：1920×1080，逐页硬切，无花哨转场
 - 旁白：中文；`tts_speed=0.96`；削峰 + **句首 glitch 切除**
-- 音色：Qwen3-TTS CustomVoice 的干净男声预设（Uncle_Fu、Dylan、Eric、Ryan、Aiden）。同一系列相邻集不重复。不用采过的 ICL 克隆，也不用女声。
+- 音色：中文讲解只用 Qwen3-TTS CustomVoice 的标准普通话男声 Uncle_Fu。不用北京话 Dylan、四川话 Eric，不用英语男声 Ryan、Aiden，不用采过的 ICL 克隆，也不用女声。
 - 字幕：**中文软字幕**（SRT）；画面不烙字（与部分上游 skill 的 burn-in 不同）
 - 简介：只写报告/讲者/来源，不写制作流程
 
