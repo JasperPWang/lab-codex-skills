@@ -46,6 +46,8 @@ Canonical method reference:
 
 ## Mechanism Synthesis Gate
 
+Before screening, use the [evidence checks](../ai-research-workflow/references/evidence-decisions.md) to fix scope and counting rules. In the existing matrix distinguish independent evidence from shared data or implementations; check both earlier sources and subsequent corrections, replications and contrary results. Before delivery check claim coverage and whether each citation actually supports its claim.
+
 Build the survey around competing explanations, not only task names, years, representations, or module inventories. For each important method family, identify the concrete bottleneck, key assumption, proposed mechanism, decisive evidence, unresolved alternative explanation, and boundary condition. When papers disagree, explain whether the disagreement comes from different assumptions, data regimes, supervision, metrics, or evaluation protocols instead of averaging their conclusions.
 
 Use the tree and matrix artifacts as complementary reasoning tools:

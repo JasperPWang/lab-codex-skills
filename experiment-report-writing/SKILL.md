@@ -70,6 +70,7 @@ Use this structure for a full completed experiment report:
 - 预处理对结果解释的影响：
 
 ## 3. Quantity
+- 原预测及依据（引用运行前记录；未记录则明示，不倒填）：
 - 评测口径：
 - 指标方向：
 - 结果表：
@@ -85,11 +86,11 @@ Use this structure for a full completed experiment report:
 - 可视化 / render / geometry / video 观察：
 - 失败模式：
 - 定性分析：
+- 与预测、指标不一致的样本及证据（如有）：
 
 ## 5. Next
-1. ...
-2. ...
-3. ...
+1. 实测相对预测有哪些吻合、偏离或仍无法判定的地方？
+2. 哪项最小对照能区分剩余解释？涉及方向取舍时，列出待用户判断的事项。
 
 ## 6. Pause
 - 暂停或停止日期：
@@ -135,6 +136,7 @@ Use this compact entry only for a short Notion page / database note when a full 
 - 关键设置：
 - 结果：
 - 原始输出观察：
+- 预测与实测的差异、尚缺的证据：
 - 结论边界：
 - 下一步：
 - 产物：
@@ -184,6 +186,7 @@ For an experiment that has not run yet, use a pre-registration form:
 ## Metrics, Tables, And Comparability
 
 - Run or locate the actual evaluation output before writing metric claims.
+- Apply the [evidence checks](../ai-research-workflow/references/evidence-decisions.md) in Quantity/Quality: report eligible, missing/failed and jointly comparable cases per method. Check whether selection or a changed protocol reverses the apparent gain. Label untested sensitivity and exploratory re-analysis; preserve the original callout.
 - Round displayed scalar metrics consistently, normally to four decimal places unless the project standard differs.
 - Keep raw run directory names, checkpoint paths, mask details, and command provenance outside metric cells when they make the table hard to read; put that provenance in the surrounding text or appendix.
 - Mark metric direction explicitly when it matters, such as `PSNR ↑` or `LPIPS ↓`.
@@ -193,6 +196,8 @@ For an experiment that has not run yet, use a pre-registration form:
 - If metrics are sensitive to foreground masks, cropping, alignment, frame selection, or pseudo-label quality, report that evaluation口径 next to the table.
 
 ## Visual And Artifact Rules
+
+For research reviews, use [visual evidence sampling](../scientific-problem-discovery/references/visual-evidence.md). Cite the inspected sequences and selection basis. When scores hide a defect, report the counterexample and measurement limits; do not invent a new metric definition or rewrite the user's original success criteria.
 
 - Inspect representative images, videos, meshes, point clouds, or render outputs before writing qualitative conclusions.
 - Use original-resolution image and video artifacts for qualitative judgment; if the report embeds a resized preview, include the path or link to the original-resolution file.

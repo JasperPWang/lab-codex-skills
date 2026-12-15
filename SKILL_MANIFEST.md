@@ -25,6 +25,8 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `sivia`: pinned upstream scientific-figure workflow and CV case library, with a local runtime adapter for editable PPTX/draw.io delivery. See `sivia/SKILL.md` for provenance and runtime boundaries.
 
 - `ai-research-workflow`
+- `scientific-problem-discovery`: research direction, observation-driven questions, visual evidence and metric blind spots.
+- `skill-audit`: evidence-based rule review, offline checks and controlled instruction ablations.
 - `bilingual-source-archive`
 - `chinese-technical-writing`
 - `daily-research-review`
@@ -41,6 +43,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `paper-deep-dive`
 - `paper-rag`
 - `paper-to-slides-skill`
+- `ppt-lecture-video`: narrated academic slide videos and audiovisual QA.
 - `pdf`
 - `research-doc-workflow`
 - `research-viewer`: project-level experiment viewers, server-local assets, evidence contracts, and reusable onboarding.

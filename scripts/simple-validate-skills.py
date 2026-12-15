@@ -19,18 +19,29 @@ NAME_RE = re.compile(r"^[a-z0-9-]{1,64}$")
 def extract_frontmatter(text: str) -> str:
     if not text.startswith("---\n"):
         raise ValueError("missing YAML frontmatter")
-    end = text.find("\n---", 4)
-    if end < 0:
+    end = re.search(r"(?m)^---[ \t]*$", text[4:])
+    if not end:
         raise ValueError("unterminated YAML frontmatter")
-    return text[4:end]
+    return text[4:4 + end.start()]
 
 
-def scalar_key_exists(frontmatter: str, key: str) -> bool:
-    return re.search(rf"(?m)^{re.escape(key)}\s*:\s*(.+)?$", frontmatter) is not None
+def has_description(frontmatter: str) -> bool:
+    match = re.search(r"(?m)^description[ \t]*:(.*)$", frontmatter)
+    if not match:
+        return False
+    value = re.sub(r"\s+#.*$", "", match[1]).strip()
+    if not value or value.startswith(("|", ">")):
+        # Accept multiline scalars, but never consume the next top-level key.
+        for line in frontmatter[match.end():].splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            return line.startswith(" ")
+        return False
+    return value.lower() not in ("null", "~") and bool(value.strip("'\"").strip())
 
 
 def parse_name(frontmatter: str) -> str:
-    match = re.search(r"(?m)^name\s*:\s*(.+)$", frontmatter)
+    match = re.search(r"(?m)^name[ \t]*:[ \t]*(.+)$", frontmatter)
     if not match:
         raise ValueError("missing name")
     value = match.group(1).strip().strip('"').strip("'")
@@ -45,7 +56,7 @@ def validate_skill(skill_dir: Path) -> None:
         raise ValueError("SKILL.md not found")
     frontmatter = extract_frontmatter(skill_md.read_text(encoding="utf-8"))
     parse_name(frontmatter)
-    if not scalar_key_exists(frontmatter, "description"):
+    if not has_description(frontmatter):
         raise ValueError("missing description")
 
 
@@ -67,6 +78,9 @@ def main(argv: list[str]) -> int:
 
     if failures:
         print("\n".join(failures), file=sys.stderr)
+        return 1
+    if count == 0:
+        print("no skills found", file=sys.stderr)
         return 1
 
     print(f"validated skills: {count}")

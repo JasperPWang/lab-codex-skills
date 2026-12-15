@@ -158,6 +158,8 @@ Use short daily prompts. The agent should select the skill stack and only ask wh
 
 | Research step | Daily prompt | Main skills |
 | --- | --- | --- |
+| Skill review | `检查近期 skill 更新的冲突、冗余和实际效果` | [`skill-audit`](skill-audit/SKILL.md) |
+| Scientific problem discovery | `从实验和近期论文中找出值得继续研究的问题，检查指标漏掉了什么` | [`scientific-problem-discovery`](scientific-problem-discovery/SKILL.md), `ai-research-workflow` |
 | Cross-platform page editing | `帮我整理/规范这个 Notion、Obsidian 或飞书页面` | `research-doc-workflow`, matching `*-doc-workflow`, `chinese-technical-writing` |
 | Paper cards | `帮我补全这个页面/笔记的 paper card` | `paper-card-delivery`, `research-doc-workflow`, matching adapter |
 | Single-paper deep dive | `帮我 deep dive 一下这篇论文，写到指定平台` | `paper-deep-dive`, `paper-card-delivery`, `research-doc-workflow`, matching adapter |

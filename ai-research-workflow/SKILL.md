@@ -12,13 +12,17 @@ All durable document writes must also use [`research-doc-workflow`](../research-
 
 ## Observation Before Method Design
 
-When a user reports a research phenomenon, failure case, unexpected result, or desired method improvement, first follow [`references/observation-to-problem.md`](references/observation-to-problem.md). Verify the observation, inspect related work and existing explanations/solutions, and distinguish competing causes before selecting a method change. Related-work investigation is required before recommending a concrete improvement as the next implementation step; use relevant previously verified sources or perform a targeted search and inspect primary evidence. A list of titles, an uninspected repository, or a generic citation does not satisfy this step.
+选题、恢复项目、重要实验复盘、发现异常或自主研究陷入调参时，主动使用 [scientific-problem-discovery](../scientific-problem-discovery/SKILL.md)，不等用户先指出问题。用自己的话区分用户的长期目标、当前最重要的未解问题和工程任务。阶段性复盘看实际能力与剩余差距；出现关键反证、目标偏移或准备转向时重新对齐，日常执行不反复打断。
+
+For a specific phenomenon, failure case or desired improvement, use [observation-to-problem](references/observation-to-problem.md) for diagnosis. Verify the observation and distinguish competing causes. Reuse verified evidence within an unchanged diagnosis; on project resumption, new or materially revised questions or designs, or failed explanations, check recent primary sources online after reading the project record. Do not equate a list of titles, an uninspected repository or a generic citation with evidence.
 
 If the cause remains uncertain, proceed with a diagnostic check/experiment that separates explanations. Do not substitute an architectural proposal or an improvement MVE for cause analysis and literature investigation. A short evidence-based diagnosis is sufficient; no full survey, paper translation, or repeated user approval is required. Explicit requests to defer investigation may be handled as provisional brainstorming, with assumptions and unresolved literature clearly identified rather than treated as established findings.
 
 Treat cause analysis, related work, and diagnostic evidence as an iterative loop. Locating a failing module is not yet a mechanism explanation. Each recommended algorithm change must identify its hypothesis, evidence, predicted effect, and falsifier. Keep research priorities human-led; external autonomous-research systems are references, not an automatic stage machine or authorization to expand experiments.
 
 ## Related-Work Evidence for Design
+
+For consequential choices, use [evidence and decision checks](references/evidence-decisions.md) to identify what could reverse the decision, assess source independence and specify the smallest discriminating test.
 
 For every research method proposal and experiment design, including ideas not prompted by a failure, apply the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
 

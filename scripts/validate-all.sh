@@ -3,25 +3,28 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-VALIDATOR="${VALIDATOR:-$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py}"
-
-if [[ -f "$VALIDATOR" ]]; then
-  tmp_log="$(mktemp)"
-  if {
-    count=0
-    while IFS= read -r skill_md; do
-      skill_dir="${skill_md%/SKILL.md}"
-      python3 "$VALIDATOR" "$skill_dir" >/dev/null
-      count=$((count + 1))
-    done < <(find "$SKILL_ROOT" -mindepth 2 -maxdepth 2 -name SKILL.md -print | sort)
-    echo "validated skills: $count"
-  } 2>"$tmp_log"; then
-    rm -f "$tmp_log"
-    exit 0
+if [[ -z "${VALIDATOR:-}" ]]; then
+  VALIDATOR="$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py"
+  # Fall back only for missing tooling, never for a rejected skill.
+  if [[ ! -f "$VALIDATOR" ]] || ! python3 -c 'import yaml' 2>/dev/null; then
+    echo "quick_validate or PyYAML unavailable; running basic checks only" >&2
+    exec python3 "$SCRIPT_DIR/simple-validate-skills.py" "$SKILL_ROOT"
   fi
-  cat "$tmp_log" >&2
-  rm -f "$tmp_log"
-  echo "falling back to bundled standard-library validator" >&2
 fi
 
-python3 "$SCRIPT_DIR/simple-validate-skills.py" "$SKILL_ROOT"
+# The external validator may accept an empty quoted description.
+basic_status=0
+python3 "$SCRIPT_DIR/simple-validate-skills.py" "$SKILL_ROOT" || basic_status=$?
+count=0
+failed=0
+for skill_md in "$SKILL_ROOT"/*/SKILL.md; do
+  [[ -f "$skill_md" ]] || continue
+  skill_dir="${skill_md%/SKILL.md}"
+  count=$((count + 1))
+  if ! result="$(python3 "$VALIDATOR" "$skill_dir" 2>&1)"; then
+    printf '%s: %s\n' "${skill_dir##*/}" "$result" >&2
+    failed=$((failed + 1))
+  fi
+done
+printf 'strict checked skills: %d, failed: %d\n' "$count" "$failed"
+[[ "$basic_status" -eq 0 && "$count" -gt 0 && "$failed" -eq 0 ]]

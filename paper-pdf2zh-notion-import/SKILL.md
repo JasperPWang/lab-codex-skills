@@ -140,7 +140,7 @@ Apply the same skill's reader-edition back-matter rule: omit standalone acknowle
 
 #### Round 1: structural and source-fidelity repair
 
-Compare the imported page with the original PDF and official HTML/LaTeX. Repair:
+Use the source selected in step 1 for each component in both rounds: official HTML/LaTeX where usable, otherwise a visually verified official PDF map after documented searches. Repair:
 
 - verified Chinese page-property title and opening English title/author/resource block; the English title is an ordinary paragraph, not a heading; do not place a Chinese title under the English title;
 - manuscript-only scope: do not add `精读稿`, `精读部分`, a Paper Card, `论文解析树`, close reading, or mechanism synthesis; leave an existing `精读稿` untouched unless the user asks to remove or revise it;
@@ -153,11 +153,11 @@ Compare the imported page with the original PDF and official HTML/LaTeX. Repair:
 - appendices, supplementary sections, algorithms, and reference lists;
 - author emails as ordinary visible text, not intentionally linked or code-formatted.
 
-**Mandatory paragraph-boundary reconstruction.** Reconstruct the manuscript against the official HTML/LaTeX source map paragraph by paragraph. Each source natural paragraph must correspond to one coherent target paragraph unless a native figure, table, algorithm, or display-equation block necessarily interrupts it. Merge PDF column/page-break fragments; split falsely fused source paragraphs; remove repeated overlap introduced by page headers, footers, captions, or column extraction; and preserve the original paragraph order. Chinese grammar, paragraph length, punctuation, and visual adjacency are only anomaly detectors and may not serve as the final authority. Do not preserve a `pdf2zh` block boundary merely because it already exists in Notion.
+**Mandatory paragraph-boundary reconstruction.** Reconstruct the manuscript against that source map paragraph by paragraph. Each source natural paragraph must correspond to one coherent target paragraph unless a native figure, table, algorithm, or display-equation block necessarily interrupts it. Merge PDF column/page-break fragments; split falsely fused source paragraphs; remove repeated overlap introduced by page headers, footers, captions, or column extraction; and preserve the original paragraph order. Chinese grammar, paragraph length, punctuation, and visual adjacency are only anomaly detectors and may not serve as the final authority. Do not preserve a `pdf2zh` block boundary merely because it already exists in Notion.
 
-**Mandatory full-content reconciliation.** Apply the same source map to headings, prose, inline and display math, figures/captions, tables/titles/notes, algorithms, footnotes, appendices/supplements, citations, and References. A repair that validates only block counts or selected formulas is incomplete. For every source ID, record exactly one of: mapped and verified; intentionally excluded by the user; or unresolved with an explicit reason.
+**Mandatory full-content reconciliation.** Apply the same source map to headings, prose, inline and display math, figures/captions, tables/titles/notes, algorithms, footnotes, appendices/supplements, citations, and References. A repair that validates only block counts or selected formulas is incomplete. For every source ID, record exactly one of: mapped and verified; intentionally omitted with the reader-edition rule or explicit user exclusion recorded; or unresolved with an explicit reason.
 
-Use HTML/LaTeX to correct formulas, captions, references, and structure; use the PDF to verify visual placement and page completeness. Preserve images already present unless the source comparison proves they are wrong or missing. Never remove an image just to simplify formatting.
+Use the selected authority to correct formulas, captions, references, and structure; use the PDF to verify visual placement and page completeness. Preserve images already present unless the source comparison proves they are wrong or missing. Never remove an image just to simplify formatting.
 
 Apply the [figure framing gate](../paper-deep-dive/SKILL.md#manuscript-fidelity-requirements) before accepting imported or replacement images. In particular, compare the delivered canvas with the printed PDF figure; a reachable official image can still include margins or panels that the paper cropped away. Verify the image itself after write-back, not just the block and caption.
 
@@ -192,7 +192,7 @@ python3 ".tools/skills/notion-doc-workflow/scripts/fix-notion-citation-rich-text
 
 Two rounds means two full source/read-back cycles, not two passes over the same stale export.
 
-Round 2 must independently re-run the source-map coverage and paragraph-boundary comparison from fresh official HTML/LaTeX and fresh Notion blocks. A heuristic scan for short blocks, unfinished Chinese sentences, or unchanged media counts is insufficient. The completion record must include source-paragraph count, mapped target-paragraph count, split/fused/duplicate/reordered mismatch counts, and unresolved source IDs; all mismatch and unresolved counts must be zero unless the user explicitly accepted a documented exception.
+Round 2 must independently re-run the source-map coverage and paragraph-boundary comparison by reopening the selected official sources and fetching fresh Notion blocks. A heuristic scan for short blocks, unfinished Chinese sentences, or unchanged media counts is insufficient. The completion record must include source-paragraph count, documented exclusions, mapped target-paragraph count, missing/split/fused/duplicate/reordered mismatch counts, and unresolved source IDs; all mismatch and unresolved counts must be zero unless the user explicitly accepted a documented exception.
 
 ### 6. Verify the package
 
@@ -212,8 +212,8 @@ Before delivery, verify all of the following in Notion:
 - no whole-page replacement or delete-and-recreate operation was used without explicit user authorization;
 - each repair batch had a pre-write recovery snapshot and a post-write block-level re-fetch;
 - untouched sections retained their block types, hierarchy, media, formulas, tables, captions, and links.
-- an official HTML/LaTeX-derived source map exists and covers the complete source package;
-- every source natural paragraph has been reconciled to the target page, with zero unexplained split, fused, duplicated, omitted, or reordered paragraphs;
+- the step 1 source map accounts for the full requested scope, including separate source decisions for supplements and an explicit record of permitted omissions;
+- every in-scope source natural paragraph has been reconciled to the target page, with zero unexplained split, fused, duplicated, omitted, or reordered paragraphs;
 - completion was not inferred from Chinese sentence heuristics, block-count preservation, or PDF text extraction alone.
 
 If any applicable item fails, keep the task open and follow the default repair stopping rule above. Do not call the initial PDF import the final result.
