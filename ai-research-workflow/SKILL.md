@@ -75,7 +75,7 @@ For research planning, paper reading, survey work, experiments, reproduction, an
 3. Forecast: before reading the result, asking a mentor, or running an experiment, write the expected outcome and the reason.
 4. Correction: after evidence arrives, write what belief changed and what remains unknown.
 5. Speed: prefer the path that discovers wrong assumptions fastest: one-command run, one-command plot, reproducible config, small data slice, or single-batch overfit check.
-6. Output inspection: inspect raw outputs, failure cases, visual samples, logs, transcripts, geometry, and qualitative artifacts before trusting an aggregate metric.
+6. Output inspection: quantitative metrics often do not reflect whether a method is actually better. Inspect the phenomenon the method claims to change—raw outputs, failure cases, visual samples, geometry, and other qualitative artifacts—and place it beside the metric. A metric can rise while that phenomenon gets worse, or drop slightly while it gets better. Do not keep, drop, or scale a method on the metric movement alone. The binding wording is in [`research-dev-standards`](../research-dev-standards/SKILL.md) under the research loop.
 7. Baseline pressure: tune baselines, run ablations, and compare against the simplest strong alternative before claiming novelty.
 8. Research notebook compression: preserve experiment findings, insights, code progress, failed runs, and next steps in a form that can be compressed weekly or reused in Notion/Obsidian/Feishu/paper assets.
 9. Focus budget: protect the main research line; give wandering, new fields, and speculative ideas a bounded exploration budget unless evidence justifies a pivot.
@@ -172,7 +172,7 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 6. 关键 Claim 的决定性证据是什么，实验是否排除了相关替代解释？
 7. 作者声称、实验支持、我们的推断和尚未验证的内容是否已经分开？
 8. Citation 是否真实支撑，结论是否越过证据边界？
-9. 统计/指标是否自洽，原始输出和失败样本是否与平均指标一致？
+9. 统计/指标是否自洽？指标衡量的量是不是这次要判断的现象？原始输出和失败样本与分数不一致时，去留是否按现象和指标并排决定，而不是只跟分数走？
 10. 实验是否可复现（commit、config、command）？
 11. 是否已经写下反事实预测：删除、替换或简化关键设计后应发生什么？
 12. 是否说明假设在何种数据、场景或监督变化下失效，以及下一个区分性实验是什么？

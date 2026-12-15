@@ -75,7 +75,7 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 - 画面：1920×1080，逐页硬切，无花哨转场
 - 旁白：中文；`tts_speed=0.96`；削峰 + **句首 glitch 切除**
-- 音色：`voice_bank/` 克隆，避免固定预设音
+- 音色：Qwen3-TTS CustomVoice 的干净男声预设（Uncle_Fu、Dylan、Eric、Ryan、Aiden）。同一系列相邻集不重复。不用采过的 ICL 克隆，也不用女声。
 - 字幕：**中文软字幕**（SRT）；画面不烙字（与部分上游 skill 的 burn-in 不同）
 - 简介：只写报告/讲者/来源，不写制作流程
 
@@ -107,10 +107,11 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 
 ```
 出图前（C 线论文 PPT，见 references/paper-ppt-process.md）
-□ 证据表：流程图/机制图、定量表、定性结果、消融，各有论文出处；论文没有的写明，不编造
-□ 每页标题是结论，不是栏目名
-□ 流程图和机制图独占内容区，不和子弹对半分
-□ 表是原文截图加表注，不重绘；1080p 能读；关键图不是缩略图
+□ 第 1 页是论文标题页（题名/作者/venue），不是主图页
+□ 结构：Goal → Problem（逻辑链+相关工作流程图，可一页多图）→ Method（含损失、训练）→ Result（数据集、指标，再表/定性/消融）
+□ 证据表：流程图/机制图、定量表、定性（含项目主页视频）、消融，各有出处；没有的写明，不编造
+□ 每页标题是结论；标题下 1–2 句说明性总结（非照抄图注）
+□ 表是原文截图加表注，不重绘；项目页 mp4 写入 manifest page_media
 
 制作前
 □ qa_stage.py --stage pre_tts
