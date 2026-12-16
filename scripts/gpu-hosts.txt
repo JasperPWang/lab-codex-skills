@@ -1,0 +1,8 @@
+4090
+4090-single
+A800
+A6000
+3090
+2080ti
+2080super-node1
+2080super-node2

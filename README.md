@@ -26,15 +26,15 @@ Skills are ordinary directories with a `SKILL.md`. Install scripts create **syml
 2. Run `bash install.sh` so Codex / Cursor / Antigravity discovery roots stay in sync on this machine.
 3. Export and **push** to [lab-codex-skills](https://github.com/JasperPWang/lab-codex-skills) the same day—do not leave lab-facing changes only in the vault.
 4. On other Macs: let iCloud sync the vault **or** `git pull` the clone, then run `install.sh` again so symlinks refresh.
-5. On GPU servers (`3090`, `4090`, `A800`, `A6000`): each keeps `~/lab-codex-skills` + `~/.codex/skills` links. From a Mac that can SSH:
+5. A sync covers the **entire local bundle**, GitHub and **every server** in [gpu-hosts.txt](scripts/gpu-hosts.txt), including all three 2080 nodes. Keep one SSH alias per machine. Use the sanitized local export as the source of truth, publish it first and deploy the same commit everywhere. Do not create backups or stashes. Each server uses `~/lab-codex-skills` + `~/.codex/skills` links.
 
 ```bash
 bash ".tools/skills/scripts/sync-to-gpu-servers.sh"
-# or a subset:
+# Only for an explicitly requested subset or a retry:
 bash ".tools/skills/scripts/sync-to-gpu-servers.sh" 4090 A800
 ```
 
-Hosts that can reach GitHub use `git pull` + `install.sh`. **3090** often cannot reach GitHub; the script falls back to **rsync** from this machine. There is also a Codex-era union syncer at `.tools/scripts/sync-codex-skills-union-fast.py` (default hosts `4090 A800 A6000`, excludes `3090` unless passed).
+The deployment script uses Git bundles over SSH; servers need not reach GitHub. Run from a clean published clone or set `SKILLS_RELEASE_REPO` to that clone when invoking the Vault script. Verify each checkout and its live skill paths. Report any failed host as pending, not synchronized. The Vault union tools use the same default inventory but only reconcile missing names; they do not publish content updates.
 
 ### Note / document backends
 
