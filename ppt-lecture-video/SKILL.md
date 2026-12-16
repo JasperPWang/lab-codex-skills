@@ -74,8 +74,8 @@ python3 "$ROOT/pipeline/qa_before_publish.py" --job "$JOB" --strict
 ### 成片约束（本实验室）
 
 - 画面：1920×1080，逐页硬切，无花哨转场
-- 旁白：中文；`tts_speed=0.96`；削峰 + **句首 glitch 切除**
-- 音色：中文讲解只用 Qwen3-TTS CustomVoice 的标准普通话男声 Uncle_Fu。不用北京话 Dylan、四川话 Eric，不用英语男声 Ryan、Aiden，不用采过的 ICL 克隆，也不用女声。
+- 旁白：中文；语速正常（大约每秒四个字以上，不要 0.96 的拖速）；削峰 + **句首 glitch 切除**。论文作者只念一作、二作等人。
+- 音色：同一集从头到尾用同一条合成的标准普通话成年男声（VoiceDesign 参考，不苍老、不方言）。不用 Uncle_Fu，不用北京话 Dylan、四川话 Eric，不用英语男声 Ryan、Aiden，不用采过的真人 ICL，也不用女声。
 - 字幕：**中文软字幕**（SRT）；画面不烙字（与部分上游 skill 的 burn-in 不同）
 - 简介：只写报告/讲者/来源，不写制作流程
 
