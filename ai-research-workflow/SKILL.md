@@ -22,6 +22,8 @@ Treat cause analysis, related work, and diagnostic evidence as an iterative loop
 
 ## Related-Work Evidence for Design
 
+When scouting research directions or evaluating a joint task, use [从任务交叉发现科学问题](../scientific-problem-discovery/references/mechanisms.md#方向三从任务交叉发现科学问题). Look for failures that separate task metrics miss. Check precedents for the joint setting as well as its parts before judging the contribution.
+
 For consequential choices, use [evidence and decision checks](references/evidence-decisions.md) to identify what could reverse the decision, assess source independence and specify the smallest discriminating test.
 
 For every research method proposal and experiment design, including ideas not prompted by a failure, apply the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
