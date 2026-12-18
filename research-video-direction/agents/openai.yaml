@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文科研视频审片与导演"
+  short_description: "按科普、课程和论文三种片型写口播、编排动画并记录审片反馈"
+  default_prompt: "请用 $research-video-direction 对照画面和讲稿制作中文视频审片版，按片型应用已确认的偏好。"
