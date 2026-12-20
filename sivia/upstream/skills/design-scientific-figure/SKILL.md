@@ -1,9 +1,11 @@
 ---
 name: design-scientific-figure
-description: Translate a research brief or manuscript into an overview, architecture or mechanism figure. Use for source-grounded visual scenes, detailed template-led ImageGen prompts, visual-draft approval and faithful editable PPT reconstruction, or explicitly requested native design in PowerPoint, WPS or draw.io. Existing reference-only reconstruction belongs to recreate-scientific-figure.
+description: Translate a research brief or manuscript into an overview, architecture or mechanism figure. Use real, computed or rendered assets for visual drafts and editable PowerPoint, WPS or draw.io designs. Existing reference-only reconstruction belongs to recreate-scientific-figure.
 ---
 
 # Design Scientific Figure
+
+Local override: apply [Sivia's scientific figure rules](../../../SKILL.md#local-scientific-figure-rules) even on direct invocation. Consult the user's collected original papers first. Never replace real, computable or renderable scientific content with generative imagery. This takes precedence over upstream prompt templates and linked workflows.
 
 Act as the Designer in the four-role Sivia protocol. Produce a backend-neutral design specification before the Drawer adds any object. The selected backend affects object mapping, not the design quality or acceptance gate.
 
@@ -11,19 +13,19 @@ Act as the Designer in the four-role Sivia protocol. Produce a backend-neutral d
 
 A request such as "Use Sivia to read this PDF and generate an overview image for me to review" is sufficient. Read the paper before choosing a template: identify the research problem, prior limitation, distinctive method, input/output and supporting evidence, then decide what this figure should explain. Users do not have to supply a production prompt, template file, length rule or list of internal stages.
 
-For a new overview, the default first deliverable is the generated image, its full production prompt and a concise design explanation. Present them and end the turn, asking what should change and whether the user wants editable PPT reconstruction. Do not invoke presentation creation or editing while waiting. Visual approval ("looks good") locks the composition but does not request a PPT. Only an explicit reconstruction request, such as "this version is approved; now make the editable PPT", enters that stage. A previous eventual-PPT goal does not skip this post-image choice. A supplied approved image plus an explicit reconstruction request already satisfies it.
+For a new overview, compose a preview from source assets and editable explanatory elements. Record the source and export step for each panel or flag it as missing. Deliver the requested format; visual approval alone does not request an editable deck.
 
 For a new ImageGen-led figure without an explicitly selected template, read [Bundled Prompt Templates](references/prompt-templates.md), choose the role that matches that scientific argument, and read the selected full template. Instantiate it from the paper rather than sending its unfilled slots to ImageGen. Template choice, detailed prompt writing and length validation are internal responsibilities. Preserve an existing bound template and approved layout when continuing a figure; an internal default never overrides either.
 
 ## Bind the requested execution
 
-For new manuscript overviews, prefer the [ImageGen-first workflow](references/imagegen-first-workflow.md) when the image-generation tool is available. Read that reference completely when using this route or continuing an already approved visual draft. Respect explicit native-only, prompt-only, reference-reconstruction and read-only requests; do not insert generation into those tasks. If ImageGen-first is requested but unavailable, continue source/prompt preparation and report the missing rendering capability rather than silently switching production methods.
+Only isolated abstract illustration with no scientific content that cannot be made by the source-based techniques above may use the [ImageGen workflow](references/imagegen-first-workflow.md). All ImageGen instructions here are conditional on that exception. Do not send the assembled figure or its scientific assets through that workflow. Respect native-only, prompt-only, reference-reconstruction and read-only requests.
 
 On either Codex or Claude Code, discover the tools actually available; Sivia does not itself provide a raster-generation model. Do not invent a Codex ImageGen tool in Claude Code or claim that a prompt alone is a generated image. Claude Code exposes the shared skill under `/sivia:design-scientific-figure`; references to other skills below mean the matching installed Sivia skill, not a mandatory Codex-only command syntax.
 
 Record `execution` in the existing `design_spec`: requested deliverable, renderer, output path and whether editability is required. For editable PowerPoint/draw.io requests, use the native Drawer and its fresh renderer export. A PNG, including one inserted into a slide, does not satisfy that contract.
 
-For a requested raster image, ImageGen rendition or bitmap-reference visual study, use the available image-generation tool after the same source-to-scene design work. Inspect local references before passing them to the renderer, preserve the approved composition, save the prompt and actual output, and compare that output with the reference and source. Report it as raster, not native reconstruction or preserved empirical pixels. Reading this skill or writing a prompt without producing and inspecting the requested artifact is not an execution test. In raster mode, the native capability probes, object-level handoff and native editability gates below do not apply; scientific and visible-reference checks still do.
+For raster delivery, export the composition at the requested resolution. Compare the actual bitmap with the approved layout and source panels. Native editability gates do not apply to bitmap-only delivery; scientific and visible-reference checks still do.
 
 For template-led ImageGen prompts, including the ImageGen-first then editable-PPT workflow, read [ImageGen Prompt Detail and Length](references/imagegen-prompt-detail.md) completely before drafting. Each complete generation or revision prompt must be at least as long as its bound template and specify the figure region by region. Run its length check on the exact text to be submitted; do not generate with a shorter summary or change-only instruction after checking a longer draft.
 

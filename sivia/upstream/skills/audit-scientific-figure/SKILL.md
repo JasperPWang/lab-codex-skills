@@ -5,6 +5,8 @@ description: Review a scientific figure or overview in draw.io, PowerPoint or WP
 
 # Audit Scientific Figure
 
+Local review gate: apply [Sivia's scientific figure rules](../../../SKILL.md#local-scientific-figure-rules). Check each scientific panel, including method insets, against its data, actual model output, computation or rendering. Reject generative substitutes; mark absent provenance unverified. Layout approval does not validate the underlying content.
+
 Act as the Reviewer. Review read-only evidence and issue findings; do not draw during the review phase. A successful MCP call is not evidence that the figure is visually or structurally correct.
 
 ## Resolve review scope

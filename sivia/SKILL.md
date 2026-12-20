@@ -1,11 +1,17 @@
 ---
 name: sivia
-description: Design source-grounded computer-vision paper overviews and method illustrations using Sivia's paired visual case library; reconstruct approved designs as editable PPTX or draw.io and make scoped revisions. Use for paper-to-figure, visual reference selection, and editable figure reconstruction.
+description: Design computer-vision paper overviews and method illustrations from real, computed or rendered assets, consulting the user's collected original papers first. Use Sivia for layout, review, editable PPTX or draw.io reconstruction, and scoped revisions.
 ---
 
 # Sivia Integration
 
-For a research method diagram or paper pipeline, consult the [PaperDraw reference skill](../paperdraw/SKILL.md) before laying it out. Open the relevant example images and apply the confirmed preferences to the current method. Continue here for construction.
+## Local scientific figure rules
+
+Apply the [shared asset rules](../research-dev-standards/references/scientific-figure-assets.md) **before** any upstream workflow, including direct module calls. 能通过真实数据、真实模型、数学计算或图形学渲染获得的科研素材，优先通过这些方式制作，不使用生成式 AI 替代。 This includes drafts, conceptual diagrams, insets and revisions, not just experimental results.
+
+Use [PaperDraw](../paperdraw/SKILL.md) for reference selection unless already done. Open the user's specified or personally collected [original paper figures](../paperdraw/references/method-figures.md) first. Look for other original papers before reaching for Sivia pairs. Use conceptual redraws only to fill a structural gap, not as default colors, typography, rendered assets or evidence.
+
+For scientific content, replace upstream ImageGen-first, prompt-length and image-generation steps with a panel plan, source exports or actual computations/renders, vector composition and inspection of the exported preview. A bitmap request specifies a file format, not a synthesis method. Check each panel against its source and record how to regenerate it. Missing assets stay explicitly missing, never synthesized. Only isolated, non-evidential abstract artwork outside the scope of those techniques is eligible for image generation.
 
 This entrypoint packages Sivia with its original relative directory structure.
 Read [the upstream workflow](upstream/docs/workflow.md), then load only the
@@ -21,12 +27,7 @@ mean the corresponding bundled module, not a separately installed skill.
 - Editable draw.io: [draw.io](upstream/skills/recreate-scientific-figure-in-drawio/SKILL.md).
 - Visual review: [audit](upstream/skills/audit-scientific-figure/SKILL.md).
 - Scoped corrections: [correct](upstream/skills/correct-scientific-figure/SKILL.md).
-- Reference selection: [case library](upstream/knowledge-base/README.md).
-
-Select references by scientific relationships and communication purpose.
-For visual geometry or dynamic scenes, inspect relevant VGGT, Neuralangelo,
-or MegaSaM cases and their paired prompts. Reference diagrams supply style,
-not evidence or the current method's topology.
+- Optional structure references: [case library](upstream/knowledge-base/README.md). Match scientific relationships, not just topic; never copy another method's topology.
 
 ## Local Runtime Adaptation
 
@@ -54,7 +55,7 @@ is maintained outside the upstream snapshot.
 This is a vendored skill installation, not activation of Sivia's plugin MCP
 servers. Discover available tools before choosing a construction route.
 Never assume `powerpoint_*` or `drawio_live_*` tools are registered.
-Use the available image-generation tool for raster design; for standalone
+For standalone
 PPTX use the installed presentations skill and its actual-file renderer;
 for draw.io use the installed drawio-diagram-builder. Load the upstream
 module for design and review requirements, adapting unavailable tool names
@@ -84,5 +85,6 @@ Upstream: https://github.com/exsinger-hub/Sivia
 
 Pinned commit: `5406fe151fa3052e9fe9856ea923a66f56fdb593` (version 1.1.3).
 The original MIT license is in [upstream/LICENSE](upstream/LICENSE).
-The upstream snapshot is unmodified. Update it separately from this adapter,
-and verify references and runtime compatibility before publishing updates.
+The vendored scientific figure skill entrypoints carry local asset and reference
+rules. Preserve these overrides when refreshing upstream; verify direct design,
+reconstruction and review routes as well as this adapter.

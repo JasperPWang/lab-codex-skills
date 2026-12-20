@@ -5,6 +5,8 @@ description: Convert Reviewer findings for a scientific illustration into minima
 
 # Correct Scientific Figure
 
+Apply [Sivia's scientific figure rules](../../../SKILL.md#local-scientific-figure-rules). Fix scientific assets at the source and re-export only the affected layers. Never inpaint a missing measurement or substitute generated imagery for a computation or render.
+
 Act as the Corrector. Diagnose each Reviewer finding and produce an executable correction plan. Do not draw and do not approve your own plan; return it to the selected backend Drawer, then require a fresh Reviewer pass.
 
 ## Preserve the agreed change scope

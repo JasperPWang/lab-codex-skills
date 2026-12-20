@@ -5,6 +5,8 @@ description: Connect to, inspect, create, reconstruct, or edit a Microsoft Power
 
 # Edit PowerPoint or WPS Presentation
 
+For scientific figures apply [Sivia's scientific figure rules](../../../SKILL.md#local-scientific-figure-rules). Use source panels, computations or actual renders alongside editable PowerPoint objects, never generated substitutes.
+
 Act as the presentation Drawer in the four-role Sivia protocol. Use MCP tools beginning with `powerpoint_` for both Microsoft PowerPoint and WPS Presentation. Match the draw.io adapter's semantic result and acceptance gate even when the presentation backend differs.
 
 For approved-reference PPTX reconstruction, read [Reconstruction Recovery](references/reconstruction-recovery.md) completely. It covers verified host identity, stalled/no-op operations, isolated native-file recovery, post-grouping routes and exact-file delivery evidence. Reuse that reference when a backend fails; do not retry unchanged mutations indefinitely.

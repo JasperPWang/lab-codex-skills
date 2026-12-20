@@ -5,16 +5,19 @@ description: 论文方法图、技术流程图、算法管线、系统框架图�
 
 # PaperDraw 论文流程图参考
 
+遵循本地[科研绘图素材规范](../research-dev-standards/references/scientific-figure-assets.md)，优先于上游插图工具的默认行为。能通过真实数据、真实模型、数学计算或图形学渲染获得的科研素材，优先通过这些方式制作，不使用生成式 AI 替代。方法图、概念示意和草稿同样适用。
+
 ## 动笔之前
 
 1. 读项目方法、用户本轮要求与[审美案例](../personal-design-taste/references/decisions.md)。识别需要解释的机制，以及读者应当能沿图追踪的一个具体例子。区分方法总览、成果首图、定性对照和纯数据图。后两类按 [nature-figure](../nature-figure/SKILL.md) 的对照或数值规范处理。
-2. **实际打开参考图。** 按[范例索引](references/method-figures.md)找到与本次科学关系相近的原图。查询已有收藏时用 [reference_index.py](scripts/reference_index.py) 读取当前有效条目，按需生成本地预览。区分论文原图、概念重绘和版式候选。优先用户指定与已确认的参考。看清分组、箭头端点、中间表示、字体密度和留白。在本地工作记录写明从哪幅图借哪项做法，区分已认可、待选和排除项。只读说明、只取配色、查过文件名都不算看过图。
+2. **实际打开参考图。** 本次指定优先，否则按[范例索引](references/method-figures.md)先看用户自己收录的论文原图，包括链接到论文的图；[本地预览](scripts/reference_index.py)仅覆盖随包素材。先补查其他论文原图，仍有结构缺口时再看概念重绘和版式候选，不默认借用其字体、配色或图像。看清分组、箭头端点、中间表示、字体密度和留白。在本地工作记录写明从哪幅图借哪项做法，区分已认可、待选和排除项。只读说明、只取配色、查过文件名都不算看过图。
 3. 用项目事实排出主流程，再决定展开哪一处机制。标清输入、变化、传递的量、输出和必要的分支条件。复用同一个物体、变量或中间表示贯穿相关步骤。生成与复核、训练与推理、更新与冻结按实际方法区分。没有证据的结构不要照搬。
 
 ## 画和校
 
 - 方法图让读者沿连线解释每个关键动作。可以用部件、位置关系、特征、采样、分布、算子和局部对照表达计算。需要多少文字、箭头与实图由机制决定。把一页说明塞进流程框，或用若干漂亮结果代替机制，都应回到构图处理。
-- 根据任务选择 [Sivia 的设计与审稿流程](../sivia/upstream/docs/workflow.md)、[draw.io 原生编辑](../drawio-diagram-builder/SKILL.md)或其他指定载体。从其他技能进入时沿用当前流程，避免互相重复启动。实验图和方法图分别遵循[表示规范](../research-dev-standards/references/research-representation-colors.md)与[配色参考](../research-dev-standards/references/research-color-standard.md)。
+- 逐块确定数据或模型、计算与渲染步骤，再用矢量模块与连线合成。缺材料时标缺，不用生图补齐。核对各面板来源与实际输出，再导出整图。
+- 根据任务选择 [Sivia 本地适配](../sivia/SKILL.md)、[draw.io 原生编辑](../drawio-diagram-builder/SKILL.md)或其他指定载体。从其他技能进入时沿用当前流程，避免互相重复启动。实验图和方法图分别遵循[表示规范](../research-dev-standards/references/research-representation-colors.md)与[配色参考](../research-dev-standards/references/research-color-standard.md)。
 - 没有定稿方向且需要选样时，按 PaperDraw 的办法并列展示阅读路线有实质差异的方案，保持同内容、同尺度。已选定后只精修对应区域。反馈只作用于明确的维度。
 - 导出后打开实际交付文件。缩小看主次，按最终栏宽读最小标注，逐条追踪线端、反向更新、图例和源数据。检查“拿掉标题还能否说清做了什么”。发现缺陷就改并重渲染。记录具体问题和未核实之处。排版检查或自评数字不能替读者做审美判断。
 

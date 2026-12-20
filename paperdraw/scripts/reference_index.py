@@ -17,12 +17,12 @@ DRAWINGS = {
     "topconf-handdrawn-rl-pipeline": "分阶段训练与反馈",
 }
 ORIGINAL = "论文原图"
-APPROVED = "Sivia 概念图"
+CONCEPT = "Sivia 概念重绘 · 仅供结构参考"
 LAYOUTS = "Draw.io 版式"
 SKIP = {KB / "cases/latent-diffusion/figure.png"}
 
 
-def collect(root):
+def collect(root, *, include_alternatives=False):
     """Use the active register, never a recursive search of a collection."""
     refs, notices, seen = [], [], set()
     root = Path(root).resolve()
@@ -48,6 +48,11 @@ def collect(root):
     add(ORIGINAL, "Any4D · Figure 3", Path("sivia/references/any4d/overview.png"),
         note="方法总览 · 原图及作者信息见 Any4D，arXiv 2512.10935v1，CC BY-SA 4.0",
         readme="sivia/references/any4d/style-reference.md")
+    add(ORIGINAL, "Any4D · Figure 1", Path("sivia/references/any4d/teaser.png"),
+        note="Teaser 与三维点轨迹 · 原图及作者信息见 Any4D，arXiv 2512.10935v1，CC BY-SA 4.0",
+        readme="sivia/references/any4d/style-reference.md")
+    if not include_alternatives:
+        return refs, notices
 
     index = root / KB / "index.json"
     try:
@@ -73,7 +78,7 @@ def collect(root):
         venue, year = str(item.get("venue", "")), str(item.get("year", ""))
         if year and year not in venue:
             venue += " " + year
-        add(APPROVED, item["title"], KB / rel, item["image_sha256"], venue.strip(),
+        add(CONCEPT, item["title"], KB / rel, item["image_sha256"], venue.strip(),
             KB / rel.parent / "README.md")
     if library.get("active_reference_pairs", used) != used:
         notices.append("The index count differs from its enabled records")
@@ -99,10 +104,12 @@ def offline(refs, root):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, default=ROOT, help="Local skills bundle")
+    cli.add_argument("--include-alternatives", action="store_true",
+                     help="Append Sivia concept redraws and draw.io layout candidates after originals")
     cli.add_argument("--html", type=Path, help="Create a new self-contained local preview")
     cli.add_argument("--strict", action="store_true", help="Stop on missing or inconsistent resources")
     args = cli.parse_args()
-    refs, notices = collect(args.root)
+    refs, notices = collect(args.root, include_alternatives=args.include_alternatives)
     for msg in notices:
         print(msg, file=sys.stderr)
     if not refs or (notices and args.strict):

@@ -49,6 +49,8 @@ Apply the loaded material in this order:
 
 The chart serves the scientific logic; aesthetic polish is subordinate to making the core conclusion clear, defensible, and reviewable.
 
+Apply the [scientific asset rules](../research-dev-standards/references/scientific-figure-assets.md) to **every panel**, including method insets and schematics. Prefer the user's collected original paper figures as design references. Use real data, model outputs, computation or graphics rendering wherever applicable; never substitute generative imagery. Check each panel against its source before export.
+
 ### 5. Reach for references only when needed
 
 For new or revised color choices, read the shared

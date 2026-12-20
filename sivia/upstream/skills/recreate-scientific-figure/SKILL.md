@@ -5,13 +5,15 @@ description: Recreate a supplied scientific figure, graphical abstract, workflow
 
 # Recreate Scientific Figure
 
+Local override: apply [Sivia's scientific figure rules](../../../SKILL.md#local-scientific-figure-rules) before linked workflows. Prioritize the user's supplied or collected originals. Never substitute generated imagery for real, computable or renderable scientific assets, even in drafts.
+
 ## Resolve the requested rendition
 
 Distinguish faithful reproduction from content adaptation. For faithful reproduction, preserve the supplied image's visible text, objects and arrangement; report source ambiguities without silently correcting the paper. For manuscript adaptation, retain the approved layout and visual language while grounding replacement content in the manuscript. When both are requested, save separately named versions.
 
-For an approved ImageGen reference or a request to replace example fields with real data, read [ImageGen-first workflow](../design-scientific-figure/references/imagegen-first-workflow.md) completely and enter at the existing stage. Approval is a layout lock, not an invitation to regenerate or redesign, and does not by itself request an editable deck. A raster-only revision stays raster-only; enter native reconstruction only when the user explicitly requests it. For a micro-edit, name the allowed objects/properties, preserve unaffected regions and use the Reviewer's scoped-regression mode rather than rebuilding the whole figure.
+For an approved generated reference, lock only the requested layout; use real exports or computed/rendered assets for scientific fields. Approval does not by itself request an editable deck. A raster-only revision stays raster-only; enter native reconstruction only when the user explicitly requests it. For a micro-edit, name the allowed objects/properties, preserve unaffected regions and use the Reviewer's scoped-regression mode rather than rebuilding the whole figure.
 
-For a requested raster rendition or bitmap visual study, inspect the supplied image, record its region proportions and graphic contents, then use the available image-generation tool with the reference attached and explicit preservation instructions. Compare the returned image with the reference, save its PNG and prompt, and label the result as raster. This is not an editable reconstruction or a claim that generated medical imagery preserves empirical data. The native protocol below applies when the requested output is editable; do not use it to turn a requested dense raster study into a sparse box diagram.
+For a raster rendition, preserve source pixels, reconstruct the surrounding layout and export the composite. Verify the saved bitmap against the reference and original assets. Do not regenerate the whole image. The prompt instructions below apply only to eligible, isolated abstract artwork.
 
 When writing an ImageGen prompt from a template, including a raster revision before PPT reconstruction, first read [ImageGen Prompt Detail and Length](../design-scientific-figure/references/imagegen-prompt-detail.md) completely. Require a full, region-specific prompt at least as long as the bound template, validate the exact submitted text, and preserve the approved composition. This prompt requirement does not authorize an ImageGen step for a native-only edit.
 
