@@ -22,6 +22,7 @@ description: 按用户的个人审美设计、改版或评审网页、科研图�
 | 交付物 | 判断重点 | 具体规范 |
 | --- | --- | --- |
 | 网页、实验查看器、文献站 | 按浏览、比较、检索或操作选布局。访达式雾灰蓝，深浅跟随系统，玻璃按需；实验结果的颜色、亮度和曝光不随界面变化 | [网页 UI](../web-ui-design/SKILL.md)、[实验查看器](../research-viewer/SKILL.md)、[研究图谱](../research-atlas-site/SKILL.md) |
+| 论文流程图、方法总览 | 先打开原图，看模块之间传递了什么。分开判断构图、用色、图像和文字密度 | [PaperDraw](../paperdraw/SKILL.md)、[Sivia](../sivia/SKILL.md) |
 | 科研图、图表和渲染 | 先区分方法结构、实体、连续量和运动方向，再选参考。默认家族为 CHOIS，不用它覆盖各表示的专用编码 | [科研配色](../research-dev-standards/references/research-color-standard.md)、[分表示规范](../research-dev-standards/references/research-representation-colors.md) |
 | 组会、文献整理与综述 | 实验改进用可编辑的多页 Academic Template PPT，文献 Poster 按主题组织。主图能解释问题，表格和局部能读清 | [PPT 与 Poster](../group-meeting-poster/SKILL.md)、[综述双时间线](../survey-builder/SKILL.md#领域进展总览图工作与数据集双时间线) |
 | 科研视频、课件与动画 | 先分清原课件、论文解读或科普演示。保留原图比例，画面服务讲解，不互套封面和动效 | [科研视频导演](../research-video-direction/SKILL.md)、[PPT 讲解视频](../ppt-lecture-video/SKILL.md) |

@@ -5,6 +5,8 @@ description: Design source-grounded computer-vision paper overviews and method i
 
 # Sivia Integration
 
+For a research method diagram or paper pipeline, consult the [PaperDraw reference skill](../paperdraw/SKILL.md) before laying it out. Open the relevant example images and apply the confirmed preferences to the current method. Continue here for construction.
+
 This entrypoint packages Sivia with its original relative directory structure.
 Read [the upstream workflow](upstream/docs/workflow.md), then load only the
 relevant module below. Relative paths inside upstream files resolve against

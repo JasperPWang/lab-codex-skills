@@ -46,6 +46,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `ppt-lecture-video`: narrated academic slide videos and audiovisual QA.
 - `pdf`
 - `research-doc-workflow`
+- `paperdraw` — paper method diagrams, reference selection, evidence and publication-size review. Includes a [visual reference index](paperdraw/references/method-figures.md).
 - `personal-design-taste`: cross-media design preferences, examples, exceptions and feedback.
 - `research-video-direction`: visual direction, narration and review for research videos and animations.
 - `web-ui-design`: task-specific web layouts, Finder-inspired mist gray and blue selection states, and selective use of glass.

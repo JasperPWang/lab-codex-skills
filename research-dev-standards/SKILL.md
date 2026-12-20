@@ -132,6 +132,8 @@ description: Enforces minimum-viable experimental design, evidence-based reasoni
 
 ### 科研配色
 
+画论文方法图、算法管线或科研流程图时，先用 [PaperDraw](../paperdraw/SKILL.md) 查阅已收录的范例原图，按实际机制组织模块和箭头。
+
 选图、排版或评审视觉效果时，按[个人设计审美](../personal-design-taste/SKILL.md)分清参考图中被认可的维度。通用偏好不替代下述数据编码、色彩管理和可比性要求。
 
 - 新建或调整科研图、定性渲染与实验网页配色时，读取 [`references/research-color-standard.md`](references/research-color-standard.md) 与其中的 JSON。四套参考家族为 CHOIS（默认）、Terra、Any4D、Gaussian Garments；SeeClear Depth 是独立数值编码，CHOIS 深色适配仍属同一家族。项目已有配置或用户本次选择优先，不批量改历史结果。

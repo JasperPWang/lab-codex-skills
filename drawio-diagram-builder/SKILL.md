@@ -5,6 +5,8 @@ description: Create, edit, replicate, and iteratively refine editable research a
 
 # Research Draw.io Diagram Builder
 
+For a research method diagram or paper pipeline, consult the [PaperDraw reference skill](../paperdraw/SKILL.md) before laying it out. Open the relevant example images and apply the confirmed preferences to the current method. Continue here for construction.
+
 ## Prerequisites
 
 Before starting, verify these are available. If anything is missing, tell the user immediately — do not proceed without them.

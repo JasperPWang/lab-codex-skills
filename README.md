@@ -170,6 +170,7 @@ Use short daily prompts. The agent should select the skill stack and only ask wh
 | Manuscript planning/writing | `帮我搭论文框架/写引言/改摘要` | `nature-writing`, `paper-spine`, `academic-paper` |
 | Manuscript polishing | `帮我润色这段英文论文文字` | `nature-polishing` |
 | Citation verification | `帮我核验这些引用是否真的支撑论断` | `cite-verify`, `nature-citation` |
+| Paper method diagrams | `把这套方法画成论文里的流程图，参考已有范例` | [`paperdraw`](paperdraw/SKILL.md), [`sivia`](sivia/SKILL.md) |
 | Figures and plots | `帮我把这张图做成论文级图表` | `nature-figure` |
 | Statistics sanity check | `帮我检查这些实验表格和 p 值是否一致` | `stats-sanity` |
 | Experiment report / log | `帮我把这次运行整理成实验报告` | `experiment-report-writing`, `research-dev-standards` |

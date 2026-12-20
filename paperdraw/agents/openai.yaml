@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperDraw 论文流程图"
+  short_description: "先看已收录的论文原图和已有审美偏好，设计、精修与核对方法流程图"
+  default_prompt: "使用 $paperdraw，先查阅已收录的范例，依据本项目的实际方法绘制论文流程图。"
