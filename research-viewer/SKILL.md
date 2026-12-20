@@ -71,6 +71,10 @@ description: 为重要科研项目建立、接入或维护实验可视化网页�
 
 排名范围、评测版本、阶段与并列规则需明确。没有可比性依据时，不跨数据集/方法/评测阶段混排；没有 GT 的案例也不能虚构 GT 排名。列表在分页前排序，详情选择器、上一例/下一例与列表共享顺序并保留筛选条件。已有分组入选序不等于完整评测排名。
 
+## 差异定位与联动放大
+
+方法对照默认按[差异区域规范](../research-dev-standards/references/qualitative-difference-regions.md)从已对齐的原始结果自动定位 1–3 处有效候选，无可靠差异时不强行画框。分开显示方法分歧、GT 误差、改善与退化；盲看先隐藏提示。全图可逐区跳转，框、轮廓与热图能独立关闭；各栏同坐标联动放大，保留未标注原图。换帧、切换样本或相机后校验映射和资产版本，不沿用失效框。只有离线选区时标明，不能声称页面已支持自动定位。
+
 ## 三维对照与渲染质量（按需）
 
 新建或调整配色时，读取 [统一科研配色](../research-dev-standards/references/research-color-standard.md) 及其 JSON；参考家族为 CHOIS（默认）、Terra、Any4D、Gaussian Garments。按 [分表示规范](../research-dev-standards/references/research-representation-colors.md) 分别配置深度、法线、点图/点云、网格、分割、二维流/三维流/轨迹与图表，SeeClear 是独立深度编码。用户指定的 Any4D teaser 是三维点轨迹，不是二维 UV 流；公开轨迹函数已确认，完整 teaser 导出链路与专用 UV 色轮仍未确认，不用 RAFT 冒充。三维箭头的 S/V 公式不套到轨迹，不把方法图浅色强加给运动表示。既有项目配置优先，不自动重涂原始 RGB、纹理或 Gaussian 外观；比较共享编码/范围与饱和度传递函数，记录表示类型、编码 ID、角色映射、alpha 和色彩空间。

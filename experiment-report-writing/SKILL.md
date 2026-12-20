@@ -197,6 +197,10 @@ For an experiment that has not run yet, use a pre-registration form:
 
 ## Visual And Artifact Rules
 
+For local visual claims, use the [difference-region protocol](../research-dev-standards/references/qualitative-difference-regions.md).
+Link the full sample to the matched crop IDs and explain selection, direction
+and counterexamples. Do not turn a selected local gain into an overall claim.
+
 For research reviews, use [visual evidence sampling](../scientific-problem-discovery/references/visual-evidence.md). Cite the inspected sequences and selection basis. When scores hide a defect, report the counterexample and measurement limits; do not invent a new metric definition or rewrite the user's original success criteria.
 
 - Inspect representative images, videos, meshes, point clouds, or render outputs before writing qualitative conclusions.

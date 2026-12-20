@@ -31,6 +31,13 @@ Keep 2D UV, 3D scene flow, track identity, pointmap XYZ and normals distinct.
 
 ## Images and Crops
 
+For local comparisons, follow the [shared difference-region protocol](../../research-dev-standards/references/qualitative-difference-regions.md).
+Automatically propose regions from aligned outputs, then inspect the original
+frames. Mark matching IDs on full panels and equal-scale insets. Show both
+improvements and regressions when present. Without a reliable reference, label
+disagreement, not superiority. State the selection basis and magnification in
+the caption; save the candidates, selection and coordinates in the panel manifest.
+
 Use identical source-coordinate crop rectangles across aligned methods and GT.
 Mark zoom regions on the full image and record transforms between resolutions.
 Do not stretch images to fill cells. Use nearest-neighbor interpolation for

@@ -141,6 +141,10 @@ description: Enforces minimum-viable experimental design, evidence-based reasoni
 - 分类颜色、连续数值与界面状态分别编码；跨样本/方法保持角色色，直接比较共享数值范围。色表记录源码/矢量依据和透明度；不把材质参数、截图像素和本地改编混为论文原色。
 - 实体颜色可从 CHOIS / OMOMO 候选库按项目选择，不限于 CHOIS 蓝绿紫三个标签色；多个相近蓝/紫是备选，不因条目多就全部用于同图。实体库不等于流程图家族，不覆盖原纹理或物理属性编码。
 
+### 定性对照与差异区域
+
+制作或审查实验网页、论文定性图、组会 PPT 或科研视频中的方法对照时，按[差异区域自动发现、高亮与局部放大](references/qualitative-difference-regions.md)执行。先验证可比性，再区分方法分歧、相对 GT 的误差与相对基线的改善或退化。默认自动提名、回看原始证据、跨方法联动标注与等倍率放大。无可用数据时明确限制，不假装已定位。
+
 ### 三维重建结果渲染与对照
 
 - 为人体与场景三维重建制作定性图、旋转视频或优化前后对照时，读取 [`references/3d-reconstruction-rendering.md`](references/3d-reconstruction-rendering.md)。其中记录共享的几何/相机真实性约束，以及 GRAFT/PhySIC 项目的 Three.js 快捷路径和 Blender 高质量路径。
