@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>论文方法图 · 本地参考</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#161719;--fg:#f3f4f6;--mid:#bec0c6;--border:#393b41;--highlight:#35383e;--blue:#a7c7fe;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:light){:root{--bg:#f8f8f9;--fg:#20242c;--mid:#595f68;--border:#d4d7dd;--highlight:#e4e6e9;--blue:#2d5896}}
+body,button,h1,p,h2{margin:0;color:var(--fg);background:var(--bg)}
+button{border:0;cursor:pointer;font:inherit}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{width:min(1480px,92%);margin:0 auto;padding:36px 0 60px}
+h1{font-weight:650;font-size:clamp(25px,3vw,38px);line-height:1.33}
+p{font-size:15px;color:var(--mid);margin-top:9px}
+nav,header,footer{display:flex;align-items:center;gap:8px;padding-block:12px}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--border);margin:14px 0 25px;flex-wrap:wrap}
+nav button,header button,footer button{padding:6px 12px;border-radius:7px;color:var(--mid);font-size:15px}
+nav button[aria-pressed=true],nav button:hover,header button:hover,footer button:hover{background:var(--highlight);color:var(--fg)}
+nav small{margin-left:auto;color:var(--mid)}
+#plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(415px,100%),1fr));gap:32px 24px}
+#plates button{display:block;text-align:left;padding:0;align-self:start}
+#plates img{display:block;width:100%;aspect-ratio:1.83;object-fit:contain;background:white;border-radius:3px}
+#plates button:hover img{outline:2px solid var(--blue);outline-offset:2px}
+#plates small,footer span{display:block;color:var(--mid);font-size:14px;margin:10px 0 4px}
+#plates b{font-weight:550;display:block;line-height:1.35}
+dialog{color:var(--fg);padding:0;border:0;width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;background:var(--bg)}
+dialog[open]{display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+header,footer{padding:10px 3vw;justify-content:space-between}
+header b,footer span{margin:0;flex:1;min-width:0}
+header b{font-size:16px;font-weight:550}
+#stage{flex:1;min-height:0;overflow:auto;background:white;display:flex;cursor:zoom-in}
+#stage img{flex:none;margin:auto;width:100%;max-height:100%;object-fit:contain}
+#stage.big{cursor:zoom-out}#stage.big img{width:max(1260px,160%);max-height:none}
+@media(max-width:700px){main{padding-top:21px}nav{gap:3px}nav button{padding:4px 7px;font-size:14px}nav small{display:none}header,footer{flex-wrap:wrap}header b,footer span{flex-basis:100%}header b{font-size:14px}footer span{font-size:13px}#plates{gap:22px}}
+</style>
+<main>
+<h1>论文方法图参考</h1>
+<p>按来源浏览原图、概念重绘与版式案例。选中图片可放大，按左右方向键翻页。收录范围与个人审美偏好分别记录。</p>
+<nav aria-label="按来源筛选"><small id="total"></small></nav>
+<div id="plates"></div>
+</main>
+<dialog aria-labelledby="title">
+<header><b id="title"></b><button id="fit">放大</button><button id="close">关闭</button></header>
+<div tabindex="0" id="stage"><img alt=""></div>
+<footer><span id="detail"></span><button id="prev">上一张</button><button id="next">下一张</button></footer>
+</dialog>
+<script>
+'use strict';
+const entries=@@REFERENCES@@;
+const get=s=>document.querySelector(s);
+const modal=get('dialog'),stage=get('#stage'), all='全部', tabs=[all,...new Set(entries.map(item=>item.group))];
+const fmt=i=>String(i+1).padStart(2,'0');
+let selection=[],at=0;
+function magnify(value){
+ stage.classList.toggle('big',value);stage.scrollTo(0,0);
+ get('#fit').textContent=value?'适合窗口':'放大';
+}
+function show(k){
+ at=(k+selection.length)%selection.length;
+ const [i,item]=selection[at],img=get('#stage img');
+ get('#title').textContent=fmt(i)+'　'+item.title;
+ get('#detail').textContent=[item.group,item.note].filter(Boolean).join('　·　');
+ img.alt=item.title;img.src=item.src;magnify(false);
+ get('#prev').disabled=get('#next').disabled=selection.length<2;
+ if(!modal.open)modal.showModal();
+}
+function list(group){
+ selection=Array.from(entries.entries()).filter(([i,item])=>group===all||item.group===group);
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(group===tabs[i])));
+ get('#total').textContent=selection.length+' 张';
+ const area=get('#plates');area.replaceChildren();
+ selection.forEach(([i,item],k)=>{
+  const b=document.createElement('button'), image=document.createElement('img');
+  const line=document.createElement('small'),title=document.createElement('b');
+  image.alt='';image.src=item.src;image.decoding='async';
+  line.textContent=fmt(i)+'　'+item.group;
+  title.textContent=item.title;
+  b.append(image,line,title);b.onclick=()=>show(k);area.append(b);
+ });
+}
+tabs.forEach(name=>{
+ const button=document.createElement('button');
+ button.textContent=name;button.onclick=()=>list(name);
+ get('nav').insertBefore(button,get('#total'));
+});
+get('#prev').onclick=()=>show(at-1);
+get('#next').onclick=()=>show(at+1);
+get('#close').onclick=()=>modal.close();
+get('#fit').onclick=()=>magnify(!stage.classList.contains('big'));
+stage.onclick=e=>{
+ const b=e.target.getBoundingClientRect(),x=(e.clientX-b.x)/b.width,y=(e.clientY-b.y)/b.height;
+ get('#fit').click();
+ stage.scrollTo(x*stage.scrollWidth-stage.clientWidth/2,y*stage.scrollHeight-stage.clientHeight/2);
+};
+modal.onkeydown=e=>{
+ if(e.target===stage&&stage.classList.contains('big'))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+  show(at+(e.key==='ArrowRight'?1:-1));e.preventDefault()
+ }
+};
+list(all);
+</script>
+</html>
