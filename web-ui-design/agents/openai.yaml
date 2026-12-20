@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页 UI 与审美"
+  short_description: "按实际任务选择网页布局、强调色和材质，验证桌面与移动端体验"
+  default_prompt: "使用 $web-ui-design 根据当前网页的核心任务和真实内容选择布局与视觉风格。"
