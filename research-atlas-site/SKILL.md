@@ -20,6 +20,8 @@ Avoid maintaining the same metadata independently in page markup, tables, and bi
 
 ## Information architecture
 
+When choosing the visual hierarchy, use [personal design preferences](../personal-design-taste/SKILL.md) to decide what readers need to find or compare first. Do not copy the styling of a reference just because its structure is useful.
+
 For UI work, apply [task-based web design](../web-ui-design/SKILL.md) per view. Use an editorial overview to explain a field, compact searchable records for retrieval, and a map or timeline for relationships. Preserve filters and position when returning from a paper. Keep long titles, citations and statistics on legible solid surfaces. A gallery, sidebar or glass toolbar is optional, not a site-wide theme.
 
 When appropriate, provide these complementary views rather than one long document:

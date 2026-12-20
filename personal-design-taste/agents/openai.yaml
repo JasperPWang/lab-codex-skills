@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人设计审美"
+  short_description: "结合已确认的审美偏好，为网页、科研图、汇报和视频选择合适的呈现方式"
+  default_prompt: "使用 $personal-design-taste，结合这次的交付场景和真实内容，按我的审美设计或评审。"

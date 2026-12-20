@@ -174,6 +174,7 @@ Use short daily prompts. The agent should select the skill stack and only ask wh
 | Statistics sanity check | `帮我检查这些实验表格和 p 值是否一致` | `stats-sanity` |
 | Experiment report / log | `帮我把这次运行整理成实验报告` | `experiment-report-writing`, `research-dev-standards` |
 | Experiment visualization | `继续当前项目，接入规范的实验可视化网页` | `research-viewer`, `ai-research-workflow`, `research-dev-standards` |
+| Visual direction across media | `按我的审美调整这一版，保留原图和关键证据` | [`personal-design-taste`](personal-design-taste/SKILL.md) plus the relevant web, figure, slide or video skill |
 | Website UI and visual review | `按实际任务优化网页布局、选中态与交互` | [`web-ui-design`](web-ui-design/SKILL.md); pair with `research-viewer` for experiments or `research-atlas-site` for literature collections |
 | Reproducibility / release | `帮我整理这个项目的复现包` | `repro-pack` |
 | Mock review / rebuttal | `帮我从审稿人角度审一下/回审稿意见` | `academic-paper-reviewer`, `nature-reviewer`, `nature-response` |

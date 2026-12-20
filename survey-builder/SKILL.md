@@ -70,6 +70,8 @@ Required outputs by default:
 
 ## 领域进展总览图：工作与数据集双时间线
 
+选图与排版时，按[个人设计审美](../personal-design-taste/SKILL.md)检查总趋势和代表案例能否分两层读清，不让示例图遮住统计信息。
+
 当综述需要回答“有哪些工作和数据集、各类别从何时出现、此后怎样发展”时，默认采用这张模板图：[用户选定的原图](assets/timeline/works-and-datasets-fig1.png)，来源为 Sui 等人的 [A Survey on Human Interaction Motion Generation, Fig. 1](https://arxiv.org/pdf/2503.12763#page=2)。复用的是表达结构，不是原图的计数、四个类别或具体配色。
 
 - **左侧画研究工作，右侧画数据集。** 横轴按年，纵轴分别写明工作数和数据集数。每年用堆叠柱同时呈现总量和类别构成。两侧沿用同一分类定义、颜色映射和图例顺序；若年份覆盖范围不同，明确标出，不按柱子的位置假定同年。
