@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple 系统配色参考</title>
+<style>
+*{box-sizing:border-box;letter-spacing:0}
+body{margin:0;background:#fff;color:#17181b;font:17px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1280px;margin:auto}section{padding:32px 38px 24px}h1{font-size:32px;margin:0 0 6px;font-weight:680}p{margin:0 0 20px;color:#5d646f;font-size:16px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:955px}
+th{white-space:nowrap;text-align:left;font-weight:580;font-size:17px;padding:0 13px}
+tbody th{width:17%;padding-left:2px}
+thead th{padding-block:13px;background:#eef0f3;color:#373f4a}
+thead th:first-child{border-radius:10px 0 0 0}thead th:last-child{border-radius:0 10px 0 0}
+span{display:inline-block;font-size:15px;font-weight:440;color:#616873;padding-left:12px}
+td{width:20.75%;padding:0}tbody tr>*{border-bottom:1px solid #ebecf0} .dark{background:#1c1c1e;color:#fafafa;border-color:#303034}
+thead .dark{background:#2c2c2e}
+button{font:inherit;width:100%;height:49px;display:flex;align-items:center;gap:14px;background:none;padding:0 14px;border:0;color:inherit;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px #8094a9}
+i{height:31px;min-width:56px;flex:1;background:var(--bg);opacity:var(--a);border-radius:6px;box-shadow:inset 0 0 0 1px rgba(130,130,140,.15)}
+code{font:16px ui-monospace,"SF Mono",monospace}
+h2{font-size:21px;margin:22px 0 11px}
+.wrap{overflow:auto}
+#mac td{width:29%}#mac th span{font-size:14px;display:block;padding:3px 0 0}
+#mac button{height:66px}#mac code{min-width:160px;text-align:left}small{font-size:14px}
+footer{font-size:15px;color:#5c616d;line-height:1.5;margin-top:15px}
+output{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);border-radius:8px;background:#222;color:#fff;padding:12px 18px;font-weight:500} output:empty{display:none}
+@media(max-width:800px){section{padding:20px 14px}h1{font-size:24px}p{font-size:14px}table{min-width:790px}#mac table{min-width:780px}#mac th span{white-space:normal;overflow-wrap:anywhere;max-width:154px}th{font-size:14px}button{padding:0 9px;gap:8px}code{font-size:14px}tbody th{position:sticky;left:0;background:white;z-index:1}}
+</style>
+<main>
+<section id="hig">
+<h1>Apple 系统色</h1>
+<p>网页默认仍为访达式雾灰蓝，强调蓝 <code>#0769D3</code> 为网页适配值。以下色表仅供参考。</p>
+<p><a href="https://developer.apple.com/design/human-interface-guidelines/color#Specifications">Apple Human Interface Guidelines · Color</a>　/　官方 RGB 换算为 HEX</p>
+<div class="wrap"><table>
+<thead><tr><th>颜色</th><th>浅色</th><th class="dark">深色</th><th>浅色 · 增强对比度</th><th class="dark">深色 · 增强对比度</th></tr></thead>
+<tbody>
+
+</tbody></table></div>
+<h2>系统灰阶 <span>仅 iOS、iPadOS · 列序同上</span></h2>
+<div class="wrap"><table aria-label="系统灰阶：浅色、深色、浅色增强、深色增强"><tbody>
+
+</tbody></table></div>
+</section>
+<section id="mac">
+<h1>macOS 界面语义色</h1>
+<p><a href="https://developer.apple.com/documentation/appkit/nscolor">AppKit · NSColor</a>　/　本机 macOS 27.2.1 实测，sRGB，百分比表示不透明度</p>
+<div class="wrap"><table>
+<thead><tr><th>使用位置与 API</th><th>浅色 · Aqua</th><th class="dark">深色 · Dark Aqua</th></tr></thead>
+<tbody>
+
+</tbody></table></div>
+<footer>本机结果会随系统版本、设置和显示环境变化。半透明色在白色和深灰底上预览。选中背景是 AppKit 语义色，不是访达侧栏玻璃合成后的像素值。</footer>
+</section>
+</main>
+<output role="status"></output>
+<script>
+const palette = [
+  ["红","Red","#FF383C","#FF4245","#E9152D","#FF6165"],
+  ["橙","Orange","#FF8D28","#FF9230","#C55300","#FFA056"],
+  ["黄","Yellow","#FFCC00","#FFD600","#A16A00","#FEDF43"],
+  ["绿","Green","#34C759","#30D158","#008932","#4AD968"],
+  ["薄荷绿","Mint","#00C8B3","#00DAC3","#008575","#54DFCB"],
+  ["青绿","Teal","#00C3D0","#00D2E0","#008198","#3BDDEC"],
+  ["青蓝","Cyan","#00C0E8","#3CD3FE","#007EAE","#6DD9FF"],
+  ["蓝","Blue","#0088FF","#0091FF","#1E6EF4","#5CB8FF"],
+  ["靛蓝","Indigo","#6155F5","#6D7CFF","#564ADE","#A7AAFF"],
+  ["紫","Purple","#CB30E0","#DB34F2","#B02FC2","#EA8DFF"],
+  ["粉","Pink","#FF2D55","#FF375F","#E7124D","#FF8AC4"],
+  ["棕","Brown","#AC7F5E","#B78A66","#956D51","#DBA679"],
+  ["Gray","","#8E8E93","#8E8E93","#6C6C70","#AEAEB2"],
+  ["Gray (2)","","#AEAEB2","#636366","#8E8E93","#7C7C80"],
+  ["Gray (3)","","#C7C7CC","#48484A","#AEAEB2","#545456"],
+  ["Gray (4)","","#D1D1D6","#3A3A3C","#BCBCC0","#444446"],
+  ["Gray (5)","","#E5E5EA","#2C2C2E","#D8D8DC","#363638"],
+  ["Gray (6)","","#F2F2F7","#1C1C1E","#EBEBF0","#242426"],
+]
+const mac = [
+  ["控件强调色","controlAccentColor","#007AFF",1,"#007AFF",1],
+  ["系统蓝","systemBlue","#0088FF",1,"#0091FF",1],
+  ["内容选中（强调）","selectedContentBackgroundColor","#0064E1",1,"#0059D1",1],
+  ["内容选中（非强调）","unemphasizedSelectedContentBackgroundColor","#DCDCDC",1,"#464646",1],
+  ["文字选择底色","selectedTextBackgroundColor","#B3D7FF",1,"#3F638B",1],
+  ["窗口背景","windowBackgroundColor","#FFFFFF",1,"#1E1E1E",1],
+  ["控件背景","controlBackgroundColor","#FFFFFF",1,"#1E1E1E",1],
+  ["主文字","labelColor","#000000",0.8471,"#FFFFFF",0.8471],
+  ["次文字","secondaryLabelColor","#000000",0.498,"#FFFFFF",0.549],
+  ["分隔线","separatorColor","#000000",0.1,"#FFFFFF",0.12],
+]
+function addRow(table, label, name, colors) {
+  const row = table.insertRow()
+  const th = document.createElement("th")
+  th.scope = "row"
+  th.textContent = label
+  if (name) {
+    const span = document.createElement("span")
+    span.textContent = name
+    th.append(span)
+  }
+  row.append(th)
+  colors.forEach(([hex, alpha], i) => {
+    const cell = row.insertCell()
+    cell.className = i % 2 ? "dark" : "light"
+    const button = document.createElement("button")
+    button.style.setProperty("--bg", hex)
+    button.style.setProperty("--a", alpha)
+    button.dataset.color = hex + (alpha === 1 ? "" : Math.round(alpha*255).toString(16).padStart(2,"0").toUpperCase())
+    const code = document.createElement("code")
+    code.textContent = hex
+    if (alpha !== 1) {
+      const small = document.createElement("small")
+      small.textContent = " / " + Number((alpha*100).toFixed(2)) + "%"
+      code.append(small)
+    }
+    button.append(document.createElement("i"), code)
+    cell.append(button)
+  })
+}
+const [system, gray, appkit] = document.querySelectorAll("tbody")
+for (const [label, name, ...values] of palette)
+  addRow(name ? system : gray, label, name, values.map(hex=>[hex,1]))
+for (const [label, name, light, a, dark, b] of mac)
+  addRow(appkit, label, name, [[light,a],[dark,b]])
+
+const statusBox=document.querySelector("output");let timer
+document.querySelectorAll("button").forEach(b=>{
+  b.title="复制 "+b.dataset.color
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.color);statusBox.textContent="已复制 "+b.dataset.color}
+    catch{statusBox.textContent=b.dataset.color}
+    clearTimeout(timer);timer=setTimeout(()=>statusBox.textContent="",1700)
+  }
+})
+</script>
+</html>
