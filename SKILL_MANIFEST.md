@@ -48,7 +48,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `research-doc-workflow`
 - `paperdraw` — paper method diagrams, reference selection, evidence and publication-size review. Includes a [visual reference index](paperdraw/references/method-figures.md).
 - `personal-design-taste`: cross-media design preferences, examples, exceptions and feedback.
-- `research-video-direction`: visual direction, narration and review for research videos and animations.
+- `research-video-direction`: academic demos, input visualization, aligned comparisons, chapter templates, narration and video review.
 - `web-ui-design`: task-specific web layouts, Finder-inspired mist gray and blue selection states, and selective use of glass.
 - `research-atlas-site`: searchable research collections, taxonomy and public atlas websites.
 - `research-viewer`: project-level experiment viewers, server-local assets, evidence contracts, and reusable onboarding.

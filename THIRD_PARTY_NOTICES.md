@@ -4,6 +4,12 @@ This bundle contains a mix of original lab-maintained skills and vendored or
 adapted third-party skill suites. Do not treat the whole repository as a single
 license unless each included upstream license has been reviewed.
 
+## Inter font in the academic demo template
+
+`research-video-direction/assets/demo-title.html` embeds Inter for offline
+chapter design. Copyright 2016 The Inter Project Authors. The template
+includes the SIL Open Font License 1.1 and the copyright notice.
+
 ## Academic Research Skills
 
 Included skills:
