@@ -1,4 +1,4 @@
 interface:
   display_name: "科研视频导演与审片"
-  short_description: "制作学术 Demo 与功能对比，按片型编排论文讲解、课程和科普动画"
-  default_prompt: "请用 $research-video-direction 按本项目素材和已确认的审美制作或审查科研视频。学术 Demo 要看清输入、功能和优势对比。"
+  short_description: "制作学术 Demo 动态封面、章节与拉条对比，编排论文讲解、课程和科普动画"
+  default_prompt: "请用 $research-video-direction 按本项目素材和已确认的审美制作或审查科研视频。独立 Demo 按英文静音版制作，用动态封面展示输入和输出，另设输入章节，核对结果与对照。"
