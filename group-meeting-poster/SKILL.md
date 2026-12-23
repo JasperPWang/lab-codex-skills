@@ -53,6 +53,8 @@ Poster 主要用于文献整理的可视化呈现，但“整理文献”本身�
 
 ## 版式与验收
 
+先按[成品检查](../personal-design-taste/references/delivery.md#交付前)核对输出。默认组会 PPTX 用 `--meeting` 检查实际使用的母版、版式、尺寸和五个 Section 过渡页；同时交付 PDF 时加 `--pdf`。脚本不判断章名、讲述顺序、粗体强调和图表可读性，仍须逐页复核。
+
 选版式或处理“太空、太花、看不清”等反馈时，按[个人设计审美](../personal-design-taste/SKILL.md)检查主图占比与分组，保留本页指定的模板、证据和来源要求。
 
 明确制作 Poster 时，以 [HOT3D](https://facebookresearch.github.io/hot3d/assets/HOT3D_CVPR25_poster.pdf) 和 [GaussianAvatars](https://shenhanqian.github.io/assets/2023-12-04-gaussian-avatars/poster.pdf) 为版式参考，不照搬栏数或配色。白底，以短标题、对齐和组间留白区分内容；避免逐块套框、大色条和无意义空区。让图承担说明：文献用原文流程图与关键实验图，实验汇报用同条件的结果对照。空间有余先放大关键证据，不靠增加装饰或堆字填满。

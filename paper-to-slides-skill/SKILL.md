@@ -10,6 +10,8 @@ Short description: 论文 PDF → Marp（零额外交互 API）。Do not invoke 
 
 ## 目标与硬约束
 
+制作前区分论文讲解、本人实验和用户明确要求的 Marp 稿。遵循[成品交付与验收](../personal-design-taste/references/delivery.md)，交付前检查真实导出件；已从该入口进入则不重新加载。
+
 - **产出**：新建 PPTX 遵循[默认 PPT 模板](../ai-research-workflow/SKILL.md#默认-ppt-模板)。可以用 Marp 起草分页，但普通 Marp 导出的 PPTX 不等于套用了 PowerPoint 母版。用户明确要 Marp 源文件或 Marp 导出时沿用下述路径。
 - **禁止**：为本工作流单独购买或配置 **OpenAI / Anthropic / Gemini / OpenRouter** 等**外部**推理或生图 API。  
   **允许且推荐**：在 **Cursor / Codex 已订阅的会话内**完成提纲、叙事、逐页文案与 Marp 生成（这不算「再买 API」）。

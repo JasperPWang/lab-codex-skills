@@ -1,6 +1,6 @@
 ---
 name: experiment-report-writing
-description: Write source-grounded research experiment reports and experiment-log entries for ML/vision/graphics/robotics projects. Default durable destination is Notion; Feishu/Lark or Obsidian/Markdown only when the user explicitly names them. Use when the user asks to整理/撰写/补全/审查实验报告, 实验记录, 训练报告, 评测报告, ablation report, baseline report, reproduction report, Notion experiment pages, or research-document experiment summaries.
+description: Write source-grounded research experiment reports and experiment-log entries for ML/vision/graphics/robotics projects. Keep routine work on the project server. Use for 实验报告、实验记录、训练报告、评测报告, ablation, baseline, reproduction reports and confirmed milestone summaries.
 ---
 
 # Experiment Report Writing
@@ -15,7 +15,7 @@ The leading conclusion callout is user-owned and has one fixed purpose: record t
 
 Default language is Chinese. Keep method names, dataset names, model names, config keys, file paths, command lines, metric names, and paper/system names in their original form when needed.
 
-Keep this skill focused on report writing. Durable experiment records are maintained in **Notion**, not `docs/Experiment.md` / root `Experiment.md` (those files are retired and must not be created or updated unless the user explicitly revives them). Use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) plus [`notion-doc-workflow`](../notion-doc-workflow/SKILL.md) for delivery; switch to Feishu or Obsidian only when the user explicitly names that destination.
+Maintain process records on the project server. Do not revive retired Experiment.md files by default. Only send the confirmed scope to Notion after explicit user confirmation of an iteration or milestone, or a direct request to write there. Completion or a metric gain is not confirmation. For authorized publication use [research-doc-workflow](../research-doc-workflow/SKILL.md) and the requested backend. For local PPT/PDF delivery use the [delivery checks](../personal-design-taste/references/delivery.md); apply this skill's evidence requirements without imposing the full report outline on slides.
 
 For project-level Related Work, Reproduction, Dataset and Evaluation organization, use [`ai-research-workflow/references/project-workflow.md`](../ai-research-workflow/references/project-workflow.md). Keep a single run report in the existing project/method location and link it from reproduction/results indexes. Record the actual dataset-derived version/split and evaluation protocol version in the existing Preprocess/Quantity/Appendix sections; do not create a parallel local experiment narrative or expand the compact Settings metadata into a new questionnaire.
 
@@ -119,7 +119,7 @@ Use the conclusion callout immediately after the title to preserve the first que
 
 If the experiment failed, was aborted, or the route is deferred, `1. Settings` may note `状态：失败` / `已暂停` in one line, and the report must include `6. Pause`. Do not leave a failed or paused line looking like an unfinished success write-up. A later successful sub-run, guard check, or partial metric does not remove the pause record when the main route remains stopped.
 
-Use this compact entry only for a short Notion page / database note when a full numbered report is unnecessary. Still deliver it to Notion; do not append to `Experiment.md`.
+Use this compact entry only for an already authorized short Notion page or database note when a full numbered report is unnecessary.
 
 ```markdown
 ### YYYY-MM-DD｜实验标题

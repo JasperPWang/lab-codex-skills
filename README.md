@@ -36,6 +36,8 @@ bash ".tools/skills/scripts/sync-to-gpu-servers.sh" 4090 A800
 
 The deployment script uses Git bundles over SSH; servers need not reach GitHub. Run from a clean published clone or set `SKILLS_RELEASE_REPO` to that clone when invoking the Vault script. Verify each checkout and its live skill paths. Report any failed host as pending, not synchronized. The Vault union tools use the same default inventory but only reconcile missing names; they do not publish content updates.
 
+Managed GPU deployment also installs and verifies the bounded [delivery instructions](personal-design-taste/references/global-delivery.md) in the target user's global Codex instructions. Other global instructions stay private and unchanged. Run `python3 -B scripts/delivery_rules.py` from the active bundle to verify locally; explicit `--apply` installs that section. The [delivery guide](personal-design-taste/references/delivery.md) maps tasks to skills and final-file checks. No editor plugin or model cache is patched.
+
 ### Note / document backends
 
 Research **content** skills are Markdown-first and platform-neutral. [`research-doc-workflow`](research-doc-workflow/SKILL.md) routes the same structure to the destination you name (URL or explicit path). Thin adapters apply only format deltas:

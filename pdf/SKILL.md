@@ -6,6 +6,8 @@ description: "Use when tasks involve reading, creating, or reviewing PDF files w
 
 # PDF Skill
 
+For creation, conversion, revision or delivery review, follow the applicable row of the [personal delivery checks](../personal-design-taste/references/delivery.md) unless already loaded. Preserve an existing source design. A presentation PDF must be exported from the approved deck, not independently typeset. Inspect each final page at reading size, including CJK text, figures, tables and page breaks. Use the linked structural check plus visual inspection. Reading/extraction alone does not trigger this production flow.
+
 ## When to use
 - Read or review PDF content where layout and visuals matter.
 - Create PDFs programmatically with reliable formatting.
@@ -15,7 +17,7 @@ description: "Use when tasks involve reading, creating, or reviewing PDF files w
 1. Prefer visual review: render PDF pages to PNGs and inspect them.
    - Use `pdftoppm` if available.
    - If unavailable, install Poppler or ask the user to review the output locally.
-2. Use `reportlab` to generate PDFs when creating new documents.
+2. Use `reportlab` for new standalone PDFs when appropriate. Use the source's native export for existing documents, decks and templates.
 3. Use `pdfplumber` (or `pypdf`) for text extraction and quick checks; do not rely on it for layout fidelity.
 4. After each meaningful update, re-render pages and verify alignment, spacing, and legibility.
 

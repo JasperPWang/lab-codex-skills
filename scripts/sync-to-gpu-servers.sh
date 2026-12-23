@@ -110,6 +110,7 @@ done
 ensure_link feishu-doc-workflow feishu-cli
 ensure_link llm-wiki-skill llm-wiki
 ensure_link paper-to-slides-skill paper-to-slides
+python3 -B scripts/delivery_rules.py --apply
 echo "$head: $count skills verified"
 REMOTE
 }

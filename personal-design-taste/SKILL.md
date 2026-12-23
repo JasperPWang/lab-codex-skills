@@ -1,9 +1,11 @@
 ---
 name: personal-design-taste
-description: 按用户的个人审美设计、改版或评审网页、科研图与渲染、PPT、Poster、视频和动画。适用于“按我的审美”“太花、太空、看不清”“喜欢这个布局但不喜欢配色”、挑选参考及整理明确的视觉反馈。只处理视觉取舍，不把研究方法偏好、纯文字编辑或后台任务当成视觉设计。
+description: 制作、修改、导出或验收 PPT/PPTX、PDF、报告、海报、科研图、网页、视频和动画时，按用途加载个人规范并检查最终成品，无需用户点名。也用于选择参考、处理“太花、太空、看不清”等反馈。不把只读问答、纯文字小改或后台任务当成视觉设计。
 ---
 
 # 个人设计审美
+
+制作或验收成品先按[交付检查](references/delivery.md)选择任务及原件；已从该入口进来时只补充本页判断，不重新路由。通用工具默认风格不能取代已确认的个人约定。
 
 先判断观众要看见什么，再决定画面长什么样。不同媒介共享判断原则，不共享一套皮肤。已有作品只改本次要求的部分。若从其他 Skill 进入，直接在原任务上应用，不重复启动流程。
 
@@ -26,7 +28,8 @@ description: 按用户的个人审美设计、改版或评审网页、科研图�
 | 网页、实验查看器、文献站 | 按浏览、比较、检索或操作选布局。访达式雾灰蓝，深浅跟随系统，玻璃按需；实验结果的颜色、亮度和曝光不随界面变化 | [网页 UI](../web-ui-design/SKILL.md)、[实验查看器](../research-viewer/SKILL.md)、[研究图谱](../research-atlas-site/SKILL.md) |
 | 论文流程图、方法总览 | 先打开原图，看模块之间传递了什么。分开判断构图、用色、图像和文字密度 | [PaperDraw](../paperdraw/SKILL.md)、[Sivia](../sivia/SKILL.md) |
 | 科研图、图表和渲染 | 先区分方法结构、实体、连续量和运动方向，再选参考。默认家族为 CHOIS，不用它覆盖各表示的专用编码 | [科研配色](../research-dev-standards/references/research-color-standard.md)、[分表示规范](../research-dev-standards/references/research-representation-colors.md) |
-| 组会、文献整理与综述 | 实验改进用可编辑的多页 Academic Template PPT，文献 Poster 按主题组织。主图能解释问题，表格和局部能读清 | [PPT 与 Poster](../group-meeting-poster/SKILL.md)、[综述双时间线](../survey-builder/SKILL.md#领域进展总览图工作与数据集双时间线) |
+| PPT、组会、文献整理与综述 | 新建 PPT 先核对[默认模板](../ai-research-workflow/SKILL.md#默认-ppt-模板)。实验组会五章，先方法再结果；文献 Poster 按主题组织 | [PPT 与 Poster](../group-meeting-poster/SKILL.md)、[综述双时间线](../survey-builder/SKILL.md#领域进展总览图工作与数据集双时间线) |
+| PDF | 按原用途验收正文和布局，逐页检查字形、断页和图表。投屏稿继承源演示稿 | [PDF](../pdf/SKILL.md)、[成品检查](references/delivery.md#交付前) |
 | 学术 Demo、项目功能演示 | 第一眼能认出输入。用独立白底章节页分开输入与输出，少切镜，完整展示功能，差异细小时同步放大。跨课题保持视觉风格，按证据重选比较方式 | [科研视频导演](../research-video-direction/SKILL.md#学术-demo-与项目功能演示) |
 | 科研视频、课件与动画 | 先分清原课件、论文解读或科普演示。保留原图比例，画面服务讲解，不互套封面和动效 | [科研视频导演](../research-video-direction/SKILL.md)、[PPT 讲解视频](../ppt-lecture-video/SKILL.md) |
 
