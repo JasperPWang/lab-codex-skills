@@ -52,7 +52,7 @@ Also verify official implementation availability and release scope. When actual 
 
 新建 PPT 时，默认从 Mac 上的 `~/Documents/PPT/Academic Template.potx` 创建可编辑的 `.pptx`，另存为本次汇报，不覆盖模板，也不用缩进试调副本。沿用母版的字体和列表层级（有序、无序缩进一致），不使用内置 `Comparison` 版式。用户指定其他模板时按指定模板；编辑已有演示稿时保留其设计，除非明确要求换模板。若当前机器取不到原模板，先定位可访问的同一份模板或请用户提供，不用仿制版冒充。
 
-实验改进组会汇报默认做 PPT，按[实验汇报的五页结构](../group-meeting-poster/SKILL.md#实验改进组会汇报)组织。只有明确要 Poster 时才制作海报；从 PPT 导出 PDF 不改变汇报类型。
+实验组会汇报默认做可编辑 PPT。按[组会汇报的五章结构与过渡页](../group-meeting-poster/SKILL.md#实验改进组会汇报)组织，先讲清方法设计与核心公式，再展示实验结果。只有明确要求 Poster 时才制作海报。
 
 ## 实验可视化入口
 

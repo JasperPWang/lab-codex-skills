@@ -18,12 +18,26 @@ label{display:block;font-weight:570;margin-bottom:16px}input{width:100%;font-siz
 #warning{color:#aa3031;overflow-wrap:anywhere}
 footer{align-items:flex-start;border-top:1px solid #d5dbe3;margin-top:28px;padding:18px 0}details{white-space:pre-wrap;max-width:750px}summary{cursor:pointer}
 @media(max-width:940px){main{grid-template-columns:1fr;gap:6px}body{padding:0 5vw 30px}header{padding:15px 0}h1{margin:16px 0 12px;font-size:22px}}
+
+.palette{margin:12px 0 18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-size:13px}
+.palette strong{font-weight:600}
+#presets{display:flex;flex-wrap:wrap;gap:7px}
+.palette button{height:37px;display:inline-flex;align-items:center;gap:7px;color:#263040;padding:0 9px;border:1px solid #d3d8df;border-radius:6px;background:white;font:500 13px/1.25 system-ui,sans-serif}
+.palette button:hover{background:#f1f4f7}
+.palette button[aria-pressed=true]{border-color:#283649;box-shadow:inset 0 0 0 1px #283649;background:white}
+.palette button:focus-visible,.palette input:focus-visible{outline:2px solid #2751a3;outline-offset:2px}
+.palette i{width:26px;height:11px;border-radius:3px}
+.palette output{font:12px ui-monospace,monospace;color:#434f60}
 </style>
 <header><strong>独立视频封面</strong><small>单项 Demo　/　封面规范 v1</small></header>
 <h1>先填写英文课题名，再准备输入与输出</h1>
 
 <main><section>
 <canvas id="preview" width="1920" height="1080" aria-label="单片封面预览"></canvas>
+<div class="palette" role="group" aria-label="标题配色">
+<strong>标题配色</strong><div id="presets"></div>
+<output id="hex"></output>
+</div>
 <div class="bar"><span>1920 × 1080　·　30 fps　·　3 秒 / 90 帧</span><button id="restore">清空当前图片</button></div>
 <p class="hint">片头先展示课题和研究画面，随后单独显示 Inputs 章节页。选图时避开水印、图注和指标。所选素材只在当前浏览器中处理。</p>
 </section>
@@ -98,6 +112,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 Provided by SIL’s Non-Roman Script Initiative. Contact us at nrsi@sil.org.</details></footer>
 <script>
 const $=id=>document.getElementById(id),c=$('preview'),ctx=c.getContext('2d'),btn=$('download');
+
+const palettes=[
+ ['01 玫红珊瑚','#ff09c8','#ff4c3f'],
+ ['03 靛蓝紫罗兰','#374cc4','#9743b3'],
+ ['10 嫩叶绿','#128035','#76a000'],
+ ['13 橙花黄','#ff7a00','#ffca00']
+];
+let selected=1;
+function syncInks(){
+ $('hex').textContent=palettes[selected].slice(1).join(' → ').toUpperCase();
+ Array.from($('presets').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===selected));
+}
+function selectPalette(i){
+ selected=i;syncInks();draw()
+}
+palettes.forEach(([name,a,b],i)=>{
+ const btn=document.createElement('button'),mark=document.createElement('i');
+ btn.type='button';mark.style.background='linear-gradient(90deg,'+a+','+b+')';
+ btn.append(mark,name);btn.onclick=()=>selectPalette(i);$('presets').append(btn)
+});
+syncInks();
 function line(text,px,weight,y,main){
  if(!text)return true
  const font=()=>{ctx.font=weight+' '+px+'px Inter, sans-serif';ctx.letterSpacing=main?'-1.5px':'0px'}
@@ -106,7 +141,10 @@ function line(text,px,weight,y,main){
  if(natural>1720){px*=1720/natural;font()}
  const m=ctx.measureText(text),x=960+(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2
  if(main){
- const g=ctx.createLinearGradient(x,0,x+m.width,0);g.addColorStop(0,'#ff09c8');g.addColorStop(1,'#ff4c3f');ctx.fillStyle=g
+ const g=ctx.createLinearGradient(x,0,x+m.width,0);g.addColorStop(0,palettes[selected][1]);g.addColorStop(1,palettes[selected][2]);ctx.fillStyle=g
+ if(palettes[selected][1]==='#ff7a00'){
+  ctx.save();ctx.lineJoin='round';ctx.lineWidth=px*.019;ctx.strokeStyle='#DB7200';ctx.strokeText(text,x,y,1720);ctx.restore()
+ }
  }else{ctx.fillStyle='#575c63'}
  ctx.fillText(text,x,y,1720)
  return px>=(main?80:30)
