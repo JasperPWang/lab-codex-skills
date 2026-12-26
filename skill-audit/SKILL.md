@@ -19,6 +19,8 @@ description: 审计科研 Skill、AGENTS 和规则的更新、冲突、冗余与
 - 在隔离副本用合规样本和可复现违规样本走实际入口，优先复现历史失败。记录命令、返回值、失败位置和最终产物；检查失败必须能阻断错误交付。不发布、不改线上页面、不启动真实训练。只有验证替代检查覆盖原条件并能阻断错误，才建议删去重复说明。
 - 从技能根运行 `bash scripts/validate-all.sh` 仅验证格式，注明严格或基础；`python3 -B scripts/test_validate_all.py` 检查校验入口。涉及 Notion 时另跑 `python3 -B -m unittest discover -s notion-doc-workflow/scripts`。不要用格式通过证明任务质量。
 
+修改科研推理或实验决策规则时，按[科研行为复验](references/cases.md#科研行为复验)挑与修改最相关的情景。分开报告结构检查和实际答复中哪项判断因此成立或失败；无轨迹不能断言规则起效。不要用标题、关键词覆盖率替代判断。
+
 ## 三、效果审计：指导改变了产物吗？
 
 需要判断指令去留时，按[消融与盲评](references/ablation.md)预登记、隔离运行并审计泄漏。用[历史案例库](references/cases.md)选任务；题面与评分依据分离。用[计分脚本](scripts/scorecard.py)汇总已揭盲的独立记录，不自动裁决或修改规则。一次未读取、篇幅长或小样本无差异均不足以删除科研判断。

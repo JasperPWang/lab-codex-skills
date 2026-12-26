@@ -11,9 +11,11 @@ Treat an experiment report as a decision artifact, not a diary. It must help the
 
 Never invent results, metrics, hyperparameters, commands, environments, datasets, checkpoints, or qualitative observations. If logs or artifacts are missing, write the report as incomplete and list the exact missing evidence. If the experiment has not been run yet, write an experiment plan / pre-registration report, not a completed experiment report.
 
+运行前记录（含对话中的简版）先用[实验预登记](#实验预登记)，不套用完结报告。交付前核对：目标与可测标准由谁提出、预测和竞争解释如何区分、数据与测量是否可得、最小对照、资源上限、停止条件及不同结果的去向。可合并成几句话，不能因篇幅省掉边界。没有预算或素材信息时，标为草案并写明缺口；可提出有界的检查范围，不虚构可用资源、已获授权或已具备开跑条件。沿用冻结方案的常规复跑只引用原约束并记差异。
+
 For a new design, consequential result, stalled direction or stage review, apply the [shared research principles](../ai-research-workflow/references/research-principles.md). Reuse verified evidence; routine runs under unchanged assumptions need only a traceable delta, prediction, criterion, observation and decision. The full structure below is for reports, not every run.
 
-The leading conclusion callout is user-owned and has one fixed purpose: record the first question and its answer before the experiment runs. It must state what the minimum experiment is intended to verify and the precommitted success standard. Preserve the user's answer, or help make supplied intent falsifiable and measurable without inventing it. Do not rewrite this callout after seeing results; if the verification target or success standard changes, create a new experiment entry. Do not write final conclusions, decisions, or causal judgments for the user unless explicitly asked to draft them from inspected evidence.
+The leading callout freezes the verification target and success standard before execution. Preserve any user-supplied wording. In authorized autonomous research, propose and pre-register grounded criteria without waiting for user-authored wording. Label user-confirmed intent and Agent proposals separately (including the basis for any threshold); a proposal is not approval to change goals, spend more or run a job. If consequential tradeoffs are unresolved, seek alignment. Never retrofit the callout; changed targets or criteria require a new entry. Offer evidence-based interpretations and recommendations as your own, never attribute them to the user.
 
 Default language is Chinese. Keep method names, dataset names, model names, config keys, file paths, command lines, metric names, and paper/system names in their original form when needed.
 
@@ -78,6 +80,7 @@ Use this structure for a full completed experiment report:
 - 结果表：
 - 相比 baseline / 上次运行：
 - 定量分析：
+- 新增机制相对简单替代的收益与实测代价（涉及复杂度时；注明相同预算和未测部分）：
 - 统计或可比性 caveat：
 
 ## 4. Quality
@@ -92,7 +95,8 @@ Use this structure for a full completed experiment report:
 
 ## 5. Next
 1. 哪些预测得到支持、被反驳或仍无法判断？哪些反例、负结果改变了对机制与适用条件的理解？
-2. 最有信息价值的下一项对照是什么？不同结果将怎样改变决定？阶段复盘时引用原假设和相关工作判断，简述贡献边界、证据强弱和仍需用户取舍的事项。
+2. 最有信息价值的下一步（读文献、推导、反例、对照或暂停）是什么？不同结果将怎样改变决定？阶段复盘时引用原假设和相关工作判断，简述贡献边界、证据强弱和仍需用户取舍的事项。
+3. 同一问题连续迭代时：相较上次判断，累计排除了什么？只是换配置时，暂停或继续的依据和重启条件是什么？
 
 ## 6. Pause
 - 暂停或停止日期：
@@ -117,7 +121,7 @@ Use this structure for a full completed experiment report:
 - Do **not** pack Settings with owner, machine/GPU inventory, full command lines, hypothesis essays, predictions, falsification conditions, resource limits, metric definitions, eval procedures, or pause narratives. Those belong in the gray conclusion callout, `3. Quantity` / `4. Quality`, `6. Pause`, or `7. Appendix`.
 - If status is `失败` / `已暂停`, Settings may contain one short status line; the evidence-backed pause write-up stays in `6. Pause`.
 
-Use the conclusion callout immediately after the title to preserve the first question and its user-owned answer. Keep the same Markdown report on every platform; only map the semantic callout marker to a native callout in Feishu or Notion when supported. The conclusion callout must use **gray** background (Notion: `gray_background`; Feishu: gray/neutral callout). Do not use yellow, blue, red, or green for this first-question callout. Create and freeze it before the run; do not replace it with a post-hoc result summary. Follow it with the numbered English headings above. Omit `2. Preprocess` only when the experiment has no meaningful preprocessing, pseudo-label generation, alignment, filtering, or data conversion step; then renumber later sections so the report remains continuous (`3. Quantity` becomes `2. Quantity`, and so on). Omit `6. Pause` only when status is not `失败` / `已暂停`; if omitted, renumber `7. Appendix` accordingly.
+Use the conclusion callout immediately after the title to preserve the first question and the attributed, precommitted answer (user-confirmed or Agent-proposed). Keep the same Markdown report on every platform; only map the semantic callout marker to a native callout in Feishu or Notion when supported. The conclusion callout must use **gray** background (Notion: `gray_background`; Feishu: gray/neutral callout). Do not use yellow, blue, red, or green for this first-question callout. Create and freeze it before the run; do not replace it with a post-hoc result summary. Follow it with the numbered English headings above. Omit `2. Preprocess` only when the experiment has no meaningful preprocessing, pseudo-label generation, alignment, filtering, or data conversion step; then renumber later sections so the report remains continuous (`3. Quantity` becomes `2. Quantity`, and so on). Omit `6. Pause` only when status is not `失败` / `已暂停`; if omitted, renumber `7. Appendix` accordingly.
 
 If the experiment failed, was aborted, or the route is deferred, `1. Settings` may note `状态：失败` / `已暂停` in one line, and the report must include `6. Pause`. Do not leave a failed or paused line looking like an unfinished success write-up. A later successful sub-run, guard check, or partial metric does not remove the pause record when the main route remains stopped.
 
@@ -157,13 +161,14 @@ Use this compact entry only for an already authorized short Notion page or datab
 > - 验证目标：<一句可证伪的陈述>
 > - 成功标准：<预先确定的指标、阈值或明确的可观察条件>
 
-- 背景问题与决策：<长期目标下哪项未知；弄清后改变什么决定>
+- 背景问题与决策：<长期目标下哪项未知；弄清后改变什么决定。区分用户确认与 Agent 拟定的假设、判据及依据>
 - 核心假设与竞争解释：<最可能导致方向失效的前提；可区分的替代解释>
 - 运行前预测及依据：<同一干预下，各解释预期出现什么不同现象>
 - 最小实验设置：<控制条件、唯一关键变化、保留的真实困难、样本与反例、评价口径>
 - 对照与基线：<简单有效对照或最接近的强基线；固定预算和输入>
-  - 参考依据与缺口：<引用本领域 → 近领域 → 跨领域的检索记录。指出经典与前沿依据怎样改变一个具体设计选择；若迁移，哪项前提最值得先证伪>
-- 判据与决策：<支持 / 反驳 / 无法判定各自的条件与行动；区分执行失败和假设被否定>
+  - 参考依据与缺口：<引用本领域 → 近领域 → 跨领域的检索记录。经典限制今天是否仍在？外部思想怎样改变问题、观测或对照，哪项前提最值得先证伪？>
+  - 若新增复杂度：<简单替代、移除后的预测、值得付出的额外成本及同口径测法>
+- 判据与决策：<支持 / 反驳 / 无法判定各自的条件与行动；分开执行失败、收益未达标和机制被反驳>
 - 预算、停止条件与扩展：<上限、何时停止、何时引入哪项真实复杂因素>
 - 命令、配置、数据版本与预计产物：<链接已有运行入口及证据位置>
 - 复盘节点：<何时对照原预测，调整假设、路线或问题>
@@ -257,7 +262,7 @@ Avoid these:
 
 Before calling a report complete, verify:
 
-- the first conclusion callout answers what the minimum experiment verifies and what counts as success, its wording was fixed before the run, and its background is gray;
+- the first conclusion callout answers what the minimum experiment verifies and what counts as success, the pre-run source is traceable (missing historical evidence is explicitly incomplete, never backfilled), and its background is gray;
 - source evidence was inspected and cited by path, command, table, log, or artifact;
 - actual project convention, dedicated skill, or repo guide was checked when the user names a specific project;
 - command, config, environment, data, and output path are present or explicitly missing;
@@ -273,7 +278,8 @@ Before calling a report complete, verify:
 - `1. Settings` is lean (method deltas + metadata only), not a full provenance questionnaire;
 - if status is `失败` or `已暂停`, Settings metadata declares that status and a `6. Pause` section exists with decision, reason, evidence, and restart conditions;
 - section headings use the short numbered English labels (`1. Settings` … `7. Appendix`), not Chinese titles;
-- the user-provided first-question callout is preserved without post-hoc rewriting, and no final judgment was invented for the user;
+- user-provided wording is preserved, Agent-proposed criteria are attributed and justified, and neither approval nor a user decision was invented;
 - the next test can change a decision, or stopping has a reason and restart condition; significant reviews revisit the original question, evidence and claim boundary;
+- for repeated attempts, the [cross-run check](../ai-research-workflow/references/research-principles.md#跨轮次检查) explains what changed beyond configuration; extra complexity is justified against a simpler alternative with benefit and cost evidence, or the claim is limited;
 - reusable assets and document writeback targets are listed;
 - no invented result, placeholder or unsupported causal claim remains. State unresolved scientific unknowns and the next check; mark missing required evidence as incomplete.

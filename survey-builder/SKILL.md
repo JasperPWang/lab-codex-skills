@@ -7,7 +7,7 @@ description: "Build literature surveys from paper collections: taxonomy, literat
 
 Use this to turn a paper set into a structured survey.
 
-When a survey informs a project question, design or innovation claim, apply the [problem-based search and transfer rules](../ai-research-workflow/references/research-principles.md#经典前沿与跨领域探索). Distinguish mechanism analogies from comparable baselines. Respect a user-fixed corpus: flag missing external verification rather than silently expanding its scope. Ordinary cataloguing does not trigger a project review.
+When a survey informs a project question, design or innovation claim, apply the [problem-based search and transfer rules](../ai-research-workflow/references/research-principles.md#经典前沿与跨领域探索). Distinguish mechanism analogies from comparable baselines. Respect a user-fixed corpus: flag missing external verification rather than silently expanding its scope. Ordinary cataloguing does not trigger a project review. For project decisions, follow in-domain evidence → adjacent tasks → other disciplines by mechanism → test back in the project. Carry an unresolved assumption from each step to the next; use the existing matrix or source links, not a second survey.
 
 For a requested visual comparison of papers organized by theme (文献整理 / 对照 Poster), use [group-meeting-poster](../group-meeting-poster/SKILL.md) for page grouping and layout. A poster alone does not require a full survey, and a survey alone does not require a poster.
 
@@ -59,7 +59,7 @@ Use the tree and matrix artifacts as complementary reasoning tools:
 - Use the paper matrix to compare task/input/output plus bottleneck, key assumption, mechanism, decisive evidence or ablation, whether a relevant alternative was controlled, and failure boundary. Omit unsupported cells rather than inventing certainty or creating an unreadable table.
 - Derive research opportunities from an unresolved mechanism or evidence gap. A bare combination claim such as `no one has combined A + B` is not a sufficient opportunity without a causal hypothesis and a discriminating experiment.
 
-Before delivery, verify that the survey can explain why representative papers differ, which mechanisms are actually supported, what evidence remains ambiguous, and which next experiment would separate competing explanations. This is a semantic review; do not add keyword-based validators or empty `机制` headings to make the artifact appear compliant.
+Before delivery, verify that the survey can explain why representative papers differ, which mechanisms are actually supported, what evidence remains ambiguous, and which next experiment would separate competing explanations. This is a semantic review; do not add keyword-based validators or empty `机制` headings to make the artifact appear compliant. For design-facing surveys, verify what an outside idea changes about the question or measurement, or why it does not transfer. Trace the old constraint to its source, test what a new capability actually changes, and identify a counterexample or a surviving limitation. A theoretical entry point may end with a derivation or counterexample instead of an implementation.
 
 Required outputs by default:
 1. Scope and research question.
@@ -67,7 +67,7 @@ Required outputs by default:
 3. Challenge-insight tree: challenge / failure mode -> competing explanation -> insight / mechanism -> representative papers -> decisive evidence -> unresolved alternative -> remaining gap.
 4. Paper matrix: task, input/output, supervision, bottleneck, key assumption, mechanism, decisive evidence / ablation, alternative explanation status, benchmark, compute, and failure boundary.
 5. GitHub resource map: high-signal Awesome / survey / benchmark / code-list repositories, with star count, last meaningful update, maintainer/source credibility, what they cover, and what they add to the survey.
-6. Research entry-points tree: opportunity -> problem framing -> literature gap -> core hypothesis -> technical route -> data / benchmark -> evaluation signal -> risk / boundary -> next experiment.
+6. Research entry-points tree: opportunity -> problem framing -> literature gap -> core hypothesis -> technical route, data / benchmark and evaluation signal (or premises and derivation for a theoretical question) -> risk / boundary -> next discriminating test.
 7. Recommended reading path and research opportunity grounded in an unresolved mechanism or evidence gap.
 
 ## 领域进展总览图：工作与数据集双时间线

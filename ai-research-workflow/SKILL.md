@@ -1,6 +1,6 @@
 ---
 name: ai-research-workflow
-description: Coordinate user-led and autonomous research across projects. Use for 科研选题、项目启动或恢复、Idea、跨领域创新、研究方案与实验设计、现象诊断、方向取舍、阶段复盘, related work, baseline reproduction, datasets, evaluation and handoff.
+description: Coordinate user-led and autonomous research across projects. Use for 科研选题、第一性原理分析、理论问题、连续调参无新认识、项目启动或恢复、Idea、跨领域创新、研究方案与实验设计、现象诊断、方向取舍、阶段复盘, related work, baseline reproduction, datasets, evaluation and handoff.
 ---
 
 # AI Research Workflow
@@ -14,9 +14,9 @@ Authorized platform document writes must also use [`research-doc-workflow`](../r
 
 用户提出想法和 Agent 自主研究都先按[通用科研规范](references/research-principles.md)判断当前节点。选题、方法设计、重要实验结束、遇阻和阶段复盘主动回答三问；每个项目按[本领域 → 近领域 → 跨领域 → 回本领域验证](references/research-principles.md#按问题逐层向外找)递进，不把三者当备选。执行已确定的小试沿用已有依据，不重开流程。按需进入以下分支：
 
-- **方向与 Idea**：用 [scientific-problem-discovery](../scientific-problem-discovery/SKILL.md) 对齐长期目标、科学问题和工程任务。先发展想法，再判断相对最近工作的可验证差异。出现反证、目标偏移或准备转向时重新对齐。
+- **方向与 Idea**：用 [scientific-problem-discovery](../scientific-problem-discovery/SKILL.md) 对齐长期目标、科学问题和工程任务。先发展想法，再判断相对最近工作的可验证差异。出现反证、目标偏移或准备转向时重新对齐。 没有实验现象时从理论前提、任务关系或新能力发展问题，不先要求实验结果。
 - **具体失败或异常**：先按[现象诊断](references/observation-to-problem.md)核验、查证和区分原因。原因未明先诊断，不先选技术再寻找问题。定位失效环节不等于解释机制。
-- **准备实验或决定去留**：按[科研开发与实验设计](../research-dev-standards/SKILL.md)预设对照、不同预测及结果分支。授权内主动检查和提出建议；自动化研究流程不替用户决定目标或扩大预算。
+- **准备实验或决定去留**：按[科研开发与实验设计](../research-dev-standards/SKILL.md)预设对照、不同预测及结果分支。授权内主动检查和提出建议；自动化研究流程不替用户决定目标或扩大预算。 续跑、扩投入或停滞时先做[跨轮次检查](references/research-principles.md#跨轮次检查)，不默认下一步一定是写代码。
 
 ## Related-Work Evidence for Design
 
@@ -82,7 +82,7 @@ For research planning, paper reading, survey work, experiments, reproduction, an
 4. Correction: after evidence arrives, write what belief changed and what remains unknown.
 5. Speed: prefer the path that discovers wrong assumptions fastest: one-command run, one-command plot, reproducible config, small data slice, or single-batch overfit check.
 6. Output inspection: quantitative metrics often do not reflect whether a method is actually better. Inspect the phenomenon the method claims to change—raw outputs, failure cases, visual samples, geometry, and other qualitative artifacts—and place it beside the metric. A metric can rise while that phenomenon gets worse, or drop slightly while it gets better. Do not keep, drop, or scale a method on the metric movement alone. The binding wording is in [`research-dev-standards`](../research-dev-standards/SKILL.md) under the research loop.
-7. Baseline pressure: tune baselines, run ablations, and compare against the simplest strong alternative before claiming novelty.
+7. Baseline pressure: before claiming a method advantage, tune baselines, run ablations and compare against the simplest strong alternative. A theoretical claim needs a derivation with assumptions and boundaries, not a token training run.
 8. Research notebook compression: preserve experiment findings, insights, code progress, failed runs, and next steps in a form that can be compressed weekly or reused in Notion/Obsidian/Feishu/paper assets.
 9. Focus budget: protect the main research line; give wandering, new fields, and speculative ideas a bounded exploration budget unless evidence justifies a pivot.
 10. Communication asset: convert useful understanding into an explanation, tool, code snippet, paper card, durable research page, or draft paragraph.
@@ -149,7 +149,7 @@ Deep-dive gate: this router only selects and composes skills. The binding contra
 ## 推荐主线（不要孤立使用）
 
 ```
-问题或现象 → 核验 → [竞争假设 ↔ 本领域 → 近领域 → 跨领域 ↔ 诊断] → 回本领域最小验证 → 复盘、修正或停止
+目标 → 现象核验或理论前提 → 多视角重述 → 本领域 → 近领域 → 跨领域 → 回本领域区分假设（推导、反例或最小实验）→ 跨轮复盘与取舍
 ```
 
 baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation 提供共同的数据/评价契约。Handoff 将本轮证据与下一步动作接回项目入口，足够成熟的发现再进入写作。
@@ -172,7 +172,7 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 ## 阶段门（大型任务前自检）
 
 1. [关键节点三问](references/research-principles.md#关键节点的三问)中哪些已有证据、哪些未知？工程任务支撑哪个科学问题与长期目标？
-2. 问题是否重要、可泛化、且下一步足够简单？
+2. 问题是否重要、可泛化、且下一步足够简单？ 是否分清任务固有限制与当前实现限制？另一种表述会如何改变检验？
 3. 用户自己的判断、导师/论文/趋势/AI 的输入是否已经区分清楚？
 4. 本领域还剩什么困难，近领域提供了哪种不同看法，跨领域找到了什么原理或反例？经典方法的旧限制今天是否改变？迁移或不采用的依据是什么？
 5. 是否能画出从瓶颈、假设、设计到预期效果的因果链，而不只是复述模块？
@@ -182,7 +182,7 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 9. 统计/指标是否自洽？指标衡量的量是不是这次要判断的现象？原始输出和失败样本与分数不一致时，去留是否按现象和指标并排决定，而不是只跟分数走？
 10. 实验是否可复现（commit、config、command）？
 11. 是否已经写下反事实预测：删除、替换或简化关键设计后应发生什么？
-12. 哪个结果会改变认识或行动？下一项区分实验是否比继续当前路线更有信息价值，何时应停止？
+12. 哪个结果会改变认识或行动？下一项区分性检查是否比继续当前路线更有信息价值，何时应停止？ 若接续同一问题，累计证据改变了什么，还是只有工程状态变化？
 
 ## 详细调研摘要
 

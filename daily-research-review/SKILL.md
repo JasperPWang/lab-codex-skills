@@ -1,6 +1,6 @@
 ---
 name: daily-research-review
-description: Run the user's daily科研经营复盘 / Daily Research Operating Review and persist it in Feishu/Lark, Notion, or Obsidian/Markdown. Use when the user says they want to start, continue, write, or organize a daily review, daily research review, 每日复盘, 科研复盘, 今日复盘, or asks to create/update a dated review page with reflection, project triage, AI ROI, simulation-ready research direction checks, and tomorrow's three key TODOs.
+description: Run the user's daily科研经营复盘 / Daily Research Operating Review and persist it in Feishu/Lark, Notion, or Obsidian/Markdown. Use when the user says they want to start, continue, write, or organize a daily review, daily research review, 每日复盘, 科研复盘, 今日复盘, or asks to create/update a dated review page with reflection, project triage, AI ROI, long-term research direction checks, and tomorrow's three key TODOs.
 ---
 
 # Daily Research Review
@@ -55,7 +55,7 @@ Use this order:
 3. Capture assets created today.
 4. Identify hypotheses validated, weakened, or still unknown.
 5. Evaluate AI / GPT / Codex ROI.
-6. Identify risks and bottlenecks.
+6. Identify risks and bottlenecks. For repeated attempts on one question, apply the [cross-run check](../ai-research-workflow/references/research-principles.md#跨轮次检查) to distinguish knowledge gained, engineering progress and unresolved alternatives.
 7. Derive tomorrow's role-based TODOs, then reduce them to exactly three key TODOs.
 
 If the user gives a long free-form answer, first reflect it back as structured notes, then ask for missing high-value information.
@@ -90,13 +90,13 @@ Write each daily page with these sections:
 ## 3. 今日假设验证
 ## 4. 项目经营判断
 ## 5. GPT / Codex / AI 投资回报
-## 6. Simulation-Ready 方向检查
+## 6. 长期研究 方向检查
 ## 7. 当前最大风险
 ## 8. 明日角色化 Todo
 ## 9. 明日三项关键 Todo
 ```
 
-Use `## 6. Simulation-Ready 方向检查` every day. The user has stated that simulation will be a future must-have capability, so projects should be reviewed for whether they move toward simulation-ready / simulation-capable outputs.
+Use section 6 to assess the user's current long-term capability, what today's evidence changed and what remains unknown. Check simulation-readiness only for relevant projects. Preserve the old Simulation-Ready heading for existing pages where it fits; do not rewrite history or invent relevance.
 
 ## Project Triage Lens
 
@@ -106,17 +106,7 @@ For every active project mentioned, record:
 - Today's concrete movement.
 - Next evidence needed.
 - Whether it creates a reusable asset.
-- Whether it improves simulation-readiness.
-
-Current known project lines:
-
-- `UniGAvatar`: short-term critical. Baseline experiment documentation, result analysis, geometry loss, semantic experiments.
-- `3DGS4SMPL`: document and asset consolidation; needs deeper analysis.
-- `GaussianAvatar`: July-August delivery line. Need to complete the SMPL-X pipeline and reuse mature ExAvatar components; tied to paper completion and submission.
-- `Home-scene world model for SMPL-X planning`: long-term PhD thesis line. Needs sustained learning and literature grounding.
-- `Single-pose simulation-ready avatar reconstruction`: emerging idea. Inspired by PGC-like thinking; multi-view single-pose reconstruction may be a better route to accurate simulation-ready meshes than monocular-video fitting.
-
-These are context anchors, not fixed facts. Update them when the user corrects priorities.
+- Relationship to the user's confirmed long-term goal, or an explicit unknown. Use the current project entry, RoadMap and handoff instead of a fixed project list or assumed deadline. Separate changes in understanding from engineering milestones.
 
 ## Hypothesis Language
 
@@ -157,13 +147,15 @@ Use these roles to find blind spots:
 - Reviewer: strongest attack on novelty, evaluation, claims, and baselines.
 - Writer / Communicator: Notion/Obsidian/Feishu documentation, paper, slides, mentor communication.
 - AI Manager: what to delegate to AI and what judgment the user must own.
-- Research Taste Coach: forecast before seeing answers, compare with reality, and convert the gap into a sharper next experiment or reading question.
+- Research Taste Coach: forecast before seeing answers, compare with reality, and convert the gap into a sharper next experiment or reading question. A reading, derivation or counterexample counts as progress when it changes a judgment or narrows an unknown.
 
 After role scanning, keep exactly three execution TODOs:
 
 1. `CEO Todo`: the one action most affecting direction survival.
 2. `Research / Engineering Todo`: the smallest experiment, code, paper, or analysis action.
 3. `Asset Todo`: the one thing that must become a reusable research asset.
+
+Before delivery, check that the next priority addresses a live unknown or a necessary prerequisite. When recent attempts have not changed understanding, explain the reason to continue, switch to a different check or recommend a pause. Do not equate activity or reusable files with scientific progress.
 
 ## Writing Style
 
