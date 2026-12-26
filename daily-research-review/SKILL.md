@@ -7,6 +7,8 @@ description: Run the user's daily科研经营复盘 / Daily Research Operating R
 
 ## Core Contract
 
+When this review involves a substantive research decision, use the [shared reflection prompts](../ai-research-workflow/references/research-principles.md#阶段复盘与取舍) inside the existing project discussion. A routine daily review does not repeat the literature search or authorize publishing experimental process records.
+
 Treat the review as a personal research-company operating review, not a diary. The review must answer two questions:
 
 1. Did today turn time, AI, papers, code, experiments, and communication into reusable research assets?

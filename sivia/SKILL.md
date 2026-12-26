@@ -33,8 +33,8 @@ mean the corresponding bundled module, not a separately installed skill.
 
 For new or revised research colors, read the shared
 [four-scheme color standard](../research-dev-standards/references/research-color-standard.md)
-and its JSON palette. The reference families are CHOIS (default), Terra, Any4D
-and Gaussian Garments. For empirical panels use the shared
+and its JSON palette. The reference families are CHOIS (multi-person identity only), Terra, Any4D
+and Gaussian Garments. Select paper and grant colors by figure purpose, without a universal default. For empirical panels use the shared
 [representation-specific rules](../research-dev-standards/references/research-representation-colors.md):
 depth, normals, points, meshes, segmentation, flow/tracks and charts have
 separate encodings. SeeClear Depth is an independent LUT. The preferred Any4D

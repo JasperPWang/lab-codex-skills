@@ -55,8 +55,7 @@ Apply the [scientific asset rules](../research-dev-standards/references/scientif
 
 For new or revised color choices, read the shared
 [four-scheme research color standard](../research-dev-standards/references/research-color-standard.md)
-and its JSON palette. CHOIS is the default categorical scheme; its contrast
-variant is for thin lines and UI. The reference families are CHOIS, Terra,
+and its JSON palette. Reserve CHOIS for distinguishing multiple people within a visualization. Choose paper and grant figure colors by content, source imagery and contrast. No universal palette. The reference families are CHOIS, Terra,
 Any4D and Gaussian Garments; SeeClear Depth is a separate qualitative LUT.
 For depth, normals, pointmaps/clouds, meshes, segmentation, optical/scene flow,
 tracks and charts, load the [representation-specific rules](../research-dev-standards/references/research-representation-colors.md).

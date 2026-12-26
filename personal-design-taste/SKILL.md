@@ -27,7 +27,7 @@ description: 制作、修改、导出或验收 PPT/PPTX、PDF、报告、海报�
 | --- | --- | --- |
 | 网页、实验查看器、文献站 | 按浏览、比较、检索或操作选布局。访达式雾灰蓝，深浅跟随系统，玻璃按需；实验结果的颜色、亮度和曝光不随界面变化 | [网页 UI](../web-ui-design/SKILL.md)、[实验查看器](../research-viewer/SKILL.md)、[研究图谱](../research-atlas-site/SKILL.md) |
 | 论文流程图、方法总览 | 先打开原图，看模块之间传递了什么。分开判断构图、用色、图像和文字密度 | [PaperDraw](../paperdraw/SKILL.md)、[Sivia](../sivia/SKILL.md) |
-| 科研图、图表和渲染 | 先区分方法结构、实体、连续量和运动方向，再选参考。默认家族为 CHOIS，不用它覆盖各表示的专用编码 | [科研配色](../research-dev-standards/references/research-color-standard.md)、[分表示规范](../research-dev-standards/references/research-representation-colors.md) |
+| 科研图、图表和渲染 | 先区分方法结构、实体、连续量和运动方向，再选参考。CHOIS 仅用于多人物身份区分。论文、基金图和图表按内容、原图与可读性选色，无固定默认色板 | [科研配色](../research-dev-standards/references/research-color-standard.md)、[分表示规范](../research-dev-standards/references/research-representation-colors.md) |
 | PPT、组会、文献整理与综述 | 新建 PPT 先核对[默认模板](../ai-research-workflow/SKILL.md#默认-ppt-模板)。实验组会五章，先方法再结果；文献 Poster 按主题组织 | [PPT 与 Poster](../group-meeting-poster/SKILL.md)、[综述双时间线](../survey-builder/SKILL.md#领域进展总览图工作与数据集双时间线) |
 | PDF | 按原用途验收正文和布局，逐页检查字形、断页和图表。投屏稿继承源演示稿 | [PDF](../pdf/SKILL.md)、[成品检查](references/delivery.md#交付前) |
 | 学术 Demo、项目功能演示 | 第一眼能认出输入。用独立白底章节页分开输入与输出，少切镜，完整展示功能，差异细小时同步放大。跨课题保持视觉风格，按证据重选比较方式 | [科研视频导演](../research-video-direction/SKILL.md#学术-demo-与项目功能演示) |

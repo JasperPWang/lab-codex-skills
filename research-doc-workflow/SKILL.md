@@ -13,6 +13,8 @@ Do not create separate Feishu, Notion, and Obsidian versions of the same **conte
 
 ## Platform Resolution
 
+Routine experiment plans, logs, results and reviews stay on the project server under [experiment-report-writing](../experiment-report-writing/SKILL.md). Do not ask for a platform or infer publication from an existing URL. For Notion, route only the scope of a user-confirmed iteration or milestone, or an explicit request to write there. Other document types keep their existing routing.
+
 Resolve the target in this order:
 
 1. Explicit user instruction (`写到飞书` / `写到 Notion` / `写到 Obsidian/vault`).

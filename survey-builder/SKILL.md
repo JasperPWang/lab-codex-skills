@@ -7,6 +7,8 @@ description: "Build literature surveys from paper collections: taxonomy, literat
 
 Use this to turn a paper set into a structured survey.
 
+When a survey informs a project question, design or innovation claim, apply the [problem-based search and transfer rules](../ai-research-workflow/references/research-principles.md#经典前沿与跨领域探索). Distinguish mechanism analogies from comparable baselines. Respect a user-fixed corpus: flag missing external verification rather than silently expanding its scope. Ordinary cataloguing does not trigger a project review.
+
 For a requested visual comparison of papers organized by theme (文献整理 / 对照 Poster), use [group-meeting-poster](../group-meeting-poster/SKILL.md) for page grouping and layout. A poster alone does not require a full survey, and a survey alone does not require a poster.
 
 For a compact Related Work section inside an ongoing project, use [`ai-research-workflow/references/project-workflow.md`](../ai-research-workflow/references/project-workflow.md#related-work文献怎样影响当前项目) and its related-work matrix. Link existing paper cards and record project relevance, evidence, code and reproduction status. Apply this skill's full survey/tree deliverables when the user requests a literature survey/research map; do not expand a project index into that larger deliverable automatically.

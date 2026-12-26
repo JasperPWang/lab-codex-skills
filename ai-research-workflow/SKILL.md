@@ -1,6 +1,6 @@
 ---
 name: ai-research-workflow
-description: Orchestrates project-centered research, including observed-phenomenon diagnosis, research problem discovery, required related-work checks for method and experiment design, idea development and contribution checks against the closest prior work, baseline reproduction, datasets, evaluation, and experiment handoff. Use when a user observes a research failure/phenomenon and wants to understand or improve it, explores a research problem, designs a research method or experiment, organizes a project, or coordinates literature and experiments.
+description: Coordinate user-led and autonomous research across projects. Use for 科研选题、项目启动或恢复、Idea、跨领域创新、研究方案与实验设计、现象诊断、方向取舍、阶段复盘, related work, baseline reproduction, datasets, evaluation and handoff.
 ---
 
 # AI Research Workflow
@@ -8,17 +8,15 @@ description: Orchestrates project-centered research, including observed-phenomen
 基于既有科研工作流调研报告组织的跨平台入口。历史源文档保留在飞书：
 <FEISHU_OR_LARK_URL>
 
-All durable document writes must also use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) plus the matching platform adapter (`feishu-doc-workflow`, `notion-doc-workflow`, or `obsidian-doc-workflow`). The source of a workflow may be Feishu, but the destination is selected from Feishu, Notion, or Obsidian according to the user's current URL or explicit instruction.
+Authorized platform document writes must also use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) plus the matching platform adapter (`feishu-doc-workflow`, `notion-doc-workflow`, or `obsidian-doc-workflow`). The source of a workflow may be Feishu, but the destination is selected from Feishu, Notion, or Obsidian according to the user's current URL or explicit instruction.
 
-## Observation Before Method Design
+## 科研决策入口
 
-选题、恢复项目、重要实验复盘、发现异常或自主研究陷入调参时，主动使用 [scientific-problem-discovery](../scientific-problem-discovery/SKILL.md)，不等用户先指出问题。用自己的话区分用户的长期目标、当前最重要的未解问题和工程任务。阶段性复盘看实际能力与剩余差距；出现关键反证、目标偏移或准备转向时重新对齐，日常执行不反复打断。
+用户提出想法和 Agent 自主研究都先按[通用科研规范](references/research-principles.md)判断当前节点。选题、方法设计、重要实验结束、遇阻和阶段复盘主动回答三问；每个项目按[本领域 → 近领域 → 跨领域 → 回本领域验证](references/research-principles.md#按问题逐层向外找)递进，不把三者当备选。执行已确定的小试沿用已有依据，不重开流程。按需进入以下分支：
 
-For a specific phenomenon, failure case or desired improvement, use [observation-to-problem](references/observation-to-problem.md) for diagnosis. Verify the observation and distinguish competing causes. Reuse verified evidence within an unchanged diagnosis; on project resumption, new or materially revised questions or designs, or failed explanations, check recent primary sources online after reading the project record. Do not equate a list of titles, an uninspected repository or a generic citation with evidence.
-
-If the cause remains uncertain, proceed with a diagnostic check/experiment that separates explanations. Do not substitute an architectural proposal or an improvement MVE for cause analysis and literature investigation. A short evidence-based diagnosis is sufficient; no full survey, paper translation, or repeated user approval is required. Explicit requests to defer investigation may be handled as provisional brainstorming, with assumptions and unresolved literature clearly identified rather than treated as established findings.
-
-Treat cause analysis, related work, and diagnostic evidence as an iterative loop. Locating a failing module is not yet a mechanism explanation. Each recommended algorithm change must identify its hypothesis, evidence, predicted effect, and falsifier. Keep research priorities human-led; external autonomous-research systems are references, not an automatic stage machine or authorization to expand experiments.
+- **方向与 Idea**：用 [scientific-problem-discovery](../scientific-problem-discovery/SKILL.md) 对齐长期目标、科学问题和工程任务。先发展想法，再判断相对最近工作的可验证差异。出现反证、目标偏移或准备转向时重新对齐。
+- **具体失败或异常**：先按[现象诊断](references/observation-to-problem.md)核验、查证和区分原因。原因未明先诊断，不先选技术再寻找问题。定位失效环节不等于解释机制。
+- **准备实验或决定去留**：按[科研开发与实验设计](../research-dev-standards/SKILL.md)预设对照、不同预测及结果分支。授权内主动检查和提出建议；自动化研究流程不替用户决定目标或扩大预算。
 
 ## Related-Work Evidence for Design
 
@@ -26,7 +24,7 @@ When scouting research directions or evaluating a joint task, use [从任务交�
 
 For consequential choices, use [evidence and decision checks](references/evidence-decisions.md) to identify what could reverse the decision, assess source independence and specify the smallest discriminating test.
 
-For every research method proposal and experiment design, including ideas not prompted by a failure, apply the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
+For each new or substantially revised method or experiment design, even without a failure, combine [classical, frontier and cross-field search](references/research-principles.md#经典前沿与跨领域探索) with the [related-work evidence requirements](references/observation-to-problem.md#2-核查相关工作方案设计前的必要步骤). In the design itself, identify the closely related papers and verified official repositories consulted, what each contributed, and any gaps remaining after targeted follow-up search. In the experiment card, put `参考依据与缺口` under `对照与基线` as specified by [`research-dev-standards`](../research-dev-standards/SKILL.md).
 
 For a research idea or novelty question, use [先发展 Idea，再核查新增贡献](../scientific-problem-discovery/SKILL.md#先发展-idea再核查新增贡献) and its five-part answer order. Clarify the user's hypothesis before judging it. Before claiming novelty or recommending implementation, check project records and primary sources online as above. Reuse verified components and official implementations where appropriate. State exactly which claims the prior evidence covers; shared components alone do not settle the question.
 
@@ -38,9 +36,9 @@ For a new project, an existing project's organization, baseline reproduction, or
 
 At project kickoff, create `related_work/README.md` in the research project root and link it from the project entry. If an equivalent directory exists, use its index (add a README there only if it lacks an index). All repositories for the same research project share that one index. Whenever a paper informs method design, baseline selection, or evaluation, update its entry in the same task with the specific decision it informed.
 
-Keep the project as the main entry. Map existing pages/files first; add missing responsibilities without moving or duplicating established records. Experiment reports remain under `experiment-report-writing` (Notion by default), source-data protection under `research-dev-standards`, paper cards under `paper-card-delivery`, and full surveys under `survey-builder`. A compact project-related-work matrix does not require a full survey or a full deep dive for every paper.
+Keep the project as the main entry. Map existing pages/files first; add missing responsibilities without moving or duplicating established records. Experiment reports remain under `experiment-report-writing` (on the project server by default; Notion only for a user-confirmed iteration or milestone, or an explicit write request), source-data protection under `research-dev-standards`, paper cards under `paper-card-delivery`, and full surveys under `survey-builder`. A compact project-related-work matrix does not require a full survey or a full deep dive for every paper.
 
-The project's task-organized Notion Related Work page can seed the local index; it is not a prerequisite or a mirror. Keep verified local additions even if Notion lags. Use the project's separate Notion `Integrations` document for question-driven discussions across tasks, not as a second paper inventory. See [Notion 与本地索引](references/project-workflow.md#notion-与本地索引).
+The project's task-organized Notion Related Work page can seed the local index; it is not a prerequisite or a mirror. Keep verified local additions even if Notion lags. When authorized, use the project's separate Notion `Integrations` document for question-driven discussions across tasks, not as a second paper inventory. See [Notion 与本地索引](references/project-workflow.md#notion-与本地索引).
 
 When collecting or organizing local Related Work materials, apply the user-approved Related Work organization standard v1.0 (2026-10-18) in [`project-workflow.md`](references/project-workflow.md#本地文献目录与文件命名): full category names, year-prefixed full-title paper folders, full-title PDF filenames, and both the original paper-source archive and its untouched extraction under `source/`. This is the default for new intake and requested material completion, not authorization to rename existing collections or backfill the historical library automatically.
 
@@ -132,7 +130,8 @@ workflows.
 
 | 用户意图 | Skill |
 |----------|-------|
-| 发现现象/失败案例，想分析原因、寻找问题或改进方法 | 本 skill 的 [`observation-to-problem`](references/observation-to-problem.md)，完成相关工作核查后再衔接诊断/改进实验 |
+| 项目启动、自主科研、提出或实质调整方案、阶段取舍 | [科研三问与跨领域探索](references/research-principles.md) → [科学问题发现](../scientific-problem-discovery/SKILL.md) |
+| 发现现象/失败案例，想分析原因、寻找问题或改进方法 | 本 skill 的 [`observation-to-problem`](references/observation-to-problem.md)，诊断与查证可交替，选定改进前完成核查 |
 | 以 project 组织科研、补 Related Work / Reproduction / Dataset、交接与固定测评协议 | 本 skill 的 [`project-workflow`](references/project-workflow.md)，再按任务叠加下列 skill |
 | 中文科研文档、Notion/Obsidian/飞书页面、wiki 笔记、中文技术说明的语言规范 | [`chinese-technical-writing`](../chinese-technical-writing/SKILL.md) plus the task-specific skill below |
 | 选择、迁移或写入 Feishu / Notion / Obsidian | [`research-doc-workflow`](../research-doc-workflow/SKILL.md) + matching `*-doc-workflow` + the task-specific content skill |
@@ -150,7 +149,7 @@ Deep-dive gate: this router only selects and composes skills. The binding contra
 ## 推荐主线（不要孤立使用）
 
 ```
-观察/问题线索 → 现象核验 → [原因假设 ↔ Related Work ↔ 诊断证据] → 改进假设/MVE → 固定协议实验 → 判断更新
+问题或现象 → 核验 → [竞争假设 ↔ 本领域 → 近领域 → 跨领域 ↔ 诊断] → 回本领域最小验证 → 复盘、修正或停止
 ```
 
 baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation 提供共同的数据/评价契约。Handoff 将本轮证据与下一步动作接回项目入口，足够成熟的发现再进入写作。
@@ -165,17 +164,17 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 
 ## 与本仓库的衔接
 
-- 实验与训练：始终叠加 `research-dev-standards`（Notion 实验记录、`RoadMap.md`、小步验证）与 `experiment-report-writing`
-- `repro-pack` 产物应能支撑 Notion 实验页中的「可复制命令 + 产物路径」
+- 实验与训练：按 `research-dev-standards` 在项目服务器预登记、验证并保留过程；正式报告由 `experiment-report-writing` 组织
+- `repro-pack` 产物应能支撑实验记录中的「可复制命令 + 产物路径」
 - Related Work、Reproduction 和 Datasets 都从项目入口可达；每次运行可追溯到论文/方法、代码版本、数据派生版本和评价协议版本。模板及职责见 [`project-workflow`](references/project-workflow.md)。
 - 文档同步：统一通过 `research-doc-workflow` 按用户链接/说明选择 Feishu、Notion 或 Obsidian，并叠加对应适配器：`feishu-doc-workflow`、`notion-doc-workflow`、`obsidian-doc-workflow`
 
 ## 阶段门（大型任务前自检）
 
-1. Research question 是否明确？
+1. [关键节点三问](references/research-principles.md#关键节点的三问)中哪些已有证据、哪些未知？工程任务支撑哪个科学问题与长期目标？
 2. 问题是否重要、可泛化、且下一步足够简单？
 3. 用户自己的判断、导师/论文/趋势/AI 的输入是否已经区分清楚？
-4. Literature / source list 是否足够，且是否读到原文、附录、限制而不只读摘要？方案是否先用了项目已有资料和可信网上来源，并在已有工作上只多走一步？
+4. 本领域还剩什么困难，近领域提供了哪种不同看法，跨领域找到了什么原理或反例？经典方法的旧限制今天是否改变？迁移或不采用的依据是什么？
 5. 是否能画出从瓶颈、假设、设计到预期效果的因果链，而不只是复述模块？
 6. 关键 Claim 的决定性证据是什么，实验是否排除了相关替代解释？
 7. 作者声称、实验支持、我们的推断和尚未验证的内容是否已经分开？
@@ -183,7 +182,7 @@ baseline 复现为现象核验和诊断提供证据；Datasets 和 Evaluation �
 9. 统计/指标是否自洽？指标衡量的量是不是这次要判断的现象？原始输出和失败样本与分数不一致时，去留是否按现象和指标并排决定，而不是只跟分数走？
 10. 实验是否可复现（commit、config、command）？
 11. 是否已经写下反事实预测：删除、替换或简化关键设计后应发生什么？
-12. 是否说明假设在何种数据、场景或监督变化下失效，以及下一个区分性实验是什么？
+12. 哪个结果会改变认识或行动？下一项区分实验是否比继续当前路线更有信息价值，何时应停止？
 
 ## 详细调研摘要
 

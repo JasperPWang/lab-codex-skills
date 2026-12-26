@@ -1,8 +1,8 @@
 {
   "version": "2.1.4",
   "approved_on": "2026-10-21",
-  "default_scheme": "chois-v1",
-  "selection_model": "reference family plus representation-specific encoding; no universal LUT for every modality",
+  "default_scheme": null,
+  "selection_model": "Select per figure and encoding. Reserve chois-v1 for multi-person identity only. Never theme a paper, grant, diagram or chart with it.",
   "reuse_color_space": "sRGB",
   "pdf_rgb_policy": "8-bit rounded extraction; local sRGB reuse convention, not verification of author ICC workflow",
   "schemes": {
@@ -124,15 +124,15 @@
     }
   },
   "representation_defaults": {
-    "diagram": {"family": "chois-v1", "encoding": "stable-role-map"},
-    "chart_categorical": {"family": "chois-v1", "variant": "contrast", "encoding": "stable-method-map"},
-    "mesh_identity": {"family": "chois-v1", "variant": "soft", "encoding": "stable-entity-map", "candidate_set": "chois-omomo-entities-v1", "policy": "CHOIS is a starting default, not a three-color limit; select and freeze a project-specific entity map"},
+    "diagram": {"family": null, "encoding": "stable-role-map"},
+    "chart_categorical": {"family": null, "encoding": "stable-method-map"},
+    "mesh_identity": {"family": null, "encoding": "stable-entity-map", "candidate_set": "chois-omomo-entities-v1", "policy": "Use chois-v1 only to distinguish multiple people. Keep person IDs stable across views."},
     "rgb_texture_gaussian": {"encoding": "preserve-original-appearance"},
     "depth": {"encoding": "seeclear-depth-v1", "visual_candidate_set": "depth-screenshot-candidates-v1", "purpose": "qualitative; shared physical range for direct comparisons; screenshot candidates do not override this encoding"},
     "normal": {"encoding": "normal-rgb-v1", "preferred_reference": "gaussian-garments-v1", "reference_encoding": "gaussian-garments-normal-reference-v1", "condition": "Gaussian Garments normal appearance is preferred, but exact paper visualization is unverified; retain explicit project mapping, confirm frame/axes, never label the generic normal sphere an exact paper reproduction"},
-    "point_cloud": {"encoding": "preserve-rgb-or-explicit-physical-attribute", "family_for_ids": "chois-v1"},
+    "point_cloud": {"encoding": "preserve-rgb-or-explicit-physical-attribute", "family_for_ids": null},
     "pointmap": {"encoding": "pointmap-xyz-v1", "condition": "shared frame, transform and coordinate bounds"},
-    "segmentation": {"family": "chois-v1", "encoding": "stable-class-or-instance-map"},
+    "segmentation": {"family": null, "encoding": "stable-class-or-instance-map"},
     "optical_flow_2d": {"preferred_reference": null, "encoding_status": "project-renderer-required; any4d-uv-colorwheel-unverified", "policy": "use and attribute a verified project UV renderer; the user's Any4D teaser reference is 3D point tracks, not UV flow; never label RAFT, 3D XZ arrows or rainbow tracks as Any4D 2D reproduction"},
     "scene_flow_3d": {"preferred_reference": "any4d-v1", "encoding": "any4d-motion-identity-v1", "optional_diagnostic_encoding": "any4d-scene-flow-xz-v1", "evidence_scope": "local shared track/arrow identity colors; not the official demo's direction/magnitude HSV encoding"},
     "point_tracks": {"preferred_reference": "any4d-v1", "encoding": "any4d-motion-identity-v1", "evidence_scope": "based on confirmed official track function; shared arrow use is local adaptation; exact teaser export pipeline unverified"},

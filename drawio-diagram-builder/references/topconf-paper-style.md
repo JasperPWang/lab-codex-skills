@@ -4,7 +4,7 @@ Use this guide when the user asks for a figure suitable for a computer-science p
 
 ## Fallback Style References
 
-Palette selection follows the [shared four-scheme standard](../../research-dev-standards/references/research-color-standard.md): CHOIS by default, Terra/Any4D when explicitly selected for the communication task. Source/vector colors with opacity take priority over old screenshot samples. Explicit replication requests and project styles still take priority; reference composition does not automatically select its palette.
+Palette selection follows the [shared four-scheme standard](../../research-dev-standards/references/research-color-standard.md): Reserve CHOIS for distinguishing multiple people within a visualization. Choose paper and grant figure colors by content, source imagery and contrast. No universal palette. Source/vector colors with opacity take priority over old screenshot samples. Explicit replication requests and project styles still take priority; reference composition does not automatically select its palette.
 
 For the user's preferred 3D/4D teaser and layered model-overview style, read
 [the Any4D case](../../sivia/references/any4d/style-reference.md) and inspect its

@@ -11,6 +11,8 @@ Treat an experiment report as a decision artifact, not a diary. It must help the
 
 Never invent results, metrics, hyperparameters, commands, environments, datasets, checkpoints, or qualitative observations. If logs or artifacts are missing, write the report as incomplete and list the exact missing evidence. If the experiment has not been run yet, write an experiment plan / pre-registration report, not a completed experiment report.
 
+For a new design, consequential result, stalled direction or stage review, apply the [shared research principles](../ai-research-workflow/references/research-principles.md). Reuse verified evidence; routine runs under unchanged assumptions need only a traceable delta, prediction, criterion, observation and decision. The full structure below is for reports, not every run.
+
 The leading conclusion callout is user-owned and has one fixed purpose: record the first question and its answer before the experiment runs. It must state what the minimum experiment is intended to verify and the precommitted success standard. Preserve the user's answer, or help make supplied intent falsifiable and measurable without inventing it. Do not rewrite this callout after seeing results; if the verification target or success standard changes, create a new experiment entry. Do not write final conclusions, decisions, or causal judgments for the user unless explicitly asked to draft them from inspected evidence.
 
 Default language is Chinese. Keep method names, dataset names, model names, config keys, file paths, command lines, metric names, and paper/system names in their original form when needed.
@@ -43,7 +45,7 @@ If evidence is too large, sample deterministically and say what was inspected. P
 
 Use this structure for a full completed experiment report:
 
-```markdown
+````markdown
 # 实验标题
 
 > [!结论]
@@ -89,8 +91,8 @@ Use this structure for a full completed experiment report:
 - 与预测、指标不一致的样本及证据（如有）：
 
 ## 5. Next
-1. 实测相对预测有哪些吻合、偏离或仍无法判定的地方？
-2. 哪项最小对照能区分剩余解释？涉及方向取舍时，列出待用户判断的事项。
+1. 哪些预测得到支持、被反驳或仍无法判断？哪些反例、负结果改变了对机制与适用条件的理解？
+2. 最有信息价值的下一项对照是什么？不同结果将怎样改变决定？阶段复盘时引用原假设和相关工作判断，简述贡献边界、证据强弱和仍需用户取舍的事项。
 
 ## 6. Pause
 - 暂停或停止日期：
@@ -106,7 +108,7 @@ Use this structure for a full completed experiment report:
 - 原始日志 / 指标文件 / 产物路径：
 - 机器 / 环境 / commit 等 provenance（不宜塞进 Settings 的长清单）
 - 需要写回的文档：
-```
+````
 
 `1. Settings` is a short method card, not a provenance dump. Follow the lean style of pages like Var. Geometry Prior:
 
@@ -143,7 +145,9 @@ Use this compact entry only for an already authorized short Notion page or datab
 - 暂停记录（失败 / 已暂停时必填）：日期、决策、原因、证据、重启条件
 ```
 
-For an experiment that has not run yet, use a pre-registration form:
+## 实验预登记
+
+这是[最小实验卡](../research-dev-standards/SKILL.md#探索性实验先过最小可行性门)的填写模板，不另建第二份计划。用于重要实验或新假设，第一问题在运行前冻结。阶段复盘使用[共享提纲](../ai-research-workflow/references/research-principles.md#阶段复盘与取舍)，结论与建议放在已有分析和 Next 中，保持 Settings 简短。
 
 ```markdown
 # 实验计划｜实验标题
@@ -153,15 +157,16 @@ For an experiment that has not run yet, use a pre-registration form:
 > - 验证目标：<一句可证伪的陈述>
 > - 成功标准：<预先确定的指标、阈值或明确的可观察条件>
 
-- 背景问题：
-- 假设：
-- 运行前预测：
-- 最小实验设置：
-- 对照 / baseline：
-- 失败时如何解释：
-- 命令草案：
-- 预计产物：
-- 复盘时间：
+- 背景问题与决策：<长期目标下哪项未知；弄清后改变什么决定>
+- 核心假设与竞争解释：<最可能导致方向失效的前提；可区分的替代解释>
+- 运行前预测及依据：<同一干预下，各解释预期出现什么不同现象>
+- 最小实验设置：<控制条件、唯一关键变化、保留的真实困难、样本与反例、评价口径>
+- 对照与基线：<简单有效对照或最接近的强基线；固定预算和输入>
+  - 参考依据与缺口：<引用本领域 → 近领域 → 跨领域的检索记录。指出经典与前沿依据怎样改变一个具体设计选择；若迁移，哪项前提最值得先证伪>
+- 判据与决策：<支持 / 反驳 / 无法判定各自的条件与行动；区分执行失败和假设被否定>
+- 预算、停止条件与扩展：<上限、何时停止、何时引入哪项真实复杂因素>
+- 命令、配置、数据版本与预计产物：<链接已有运行入口及证据位置>
+- 复盘节点：<何时对照原预测，调整假设、路线或问题>
 ```
 
 ## Writing Rules
@@ -177,7 +182,7 @@ For an experiment that has not run yet, use a pre-registration form:
 - If an experiment failed before producing metrics, report failure stage, error snippet, likely cause, and the next diagnostic command.
 - Keep `1. Settings` lean: method deltas + compact `实验metadata` only. Do not turn Settings into an audit checklist of owner/GPU/commands/hypotheses/metrics.
 - If the run or research route is failed, aborted, or deferred, put a one-line `状态：失败` / `已暂停` in Settings and keep the dedicated `6. Pause` section for decision, evidence-backed reason, and restart conditions or an explicit “暂不重开”. Do not bury the only pause note after a success-looking metric/render section without declaring status.
-- When explicitly asked to draft conclusions, keep them decision-oriented: `继续扩大`, `保留但复跑`, `需要 ablation`, `回滚`, `停止该路线`, or `只作为分析材料`.
+- Proactively recommend the most informative next step or a stop, clearly separate from a user decision. When explicitly asked to draft conclusions, keep them decision-oriented: `继续扩大`, `保留但复跑`, `需要 ablation`, `回滚`, `停止该路线`, or `只作为分析材料`.
 - For generation, avatar, reconstruction, simulation, embodied, or graphics experiments, include visual artifact paths and inspect geometry/rendering/failure samples before concluding.
 - For qualitative figures or videos used to judge experimental quality, provide original-resolution source files by default. Scaled display in a document is acceptable, but thumbnails, compressed previews, cropped exports, or re-encoded low-resolution videos are not substitutes unless explicitly labeled as previews and linked to the original-resolution artifact.
 - For experiments relevant to simulation-ready / physical plausibility / deployment, explicitly state whether the run improves simulation-capable assets, geometry, dynamics, controllability, or evaluation readiness.
@@ -257,7 +262,7 @@ Before calling a report complete, verify:
 - actual project convention, dedicated skill, or repo guide was checked when the user names a specific project;
 - command, config, environment, data, and output path are present or explicitly missing;
 - branch/commit, dirty state, project path, and output root are recorded when relevant;
-- hypothesis and run-before prediction are recorded;
+- hypothesis, pre-run prediction, alternative explanations and decision criteria are recorded; if historical records are missing, flag them rather than invent them;
 - baseline / previous-run comparison is present or its absence is stated;
 - metrics and qualitative/raw output observations are both included when available;
 - metric table comparability, direction, precision, and mask/split口径 are explicit;
@@ -269,6 +274,6 @@ Before calling a report complete, verify:
 - if status is `失败` or `已暂停`, Settings metadata declares that status and a `6. Pause` section exists with decision, reason, evidence, and restart conditions;
 - section headings use the short numbered English labels (`1. Settings` … `7. Appendix`), not Chinese titles;
 - the user-provided first-question callout is preserved without post-hoc rewriting, and no final judgment was invented for the user;
-- next step is the smallest useful action, not a vague research direction;
+- the next test can change a decision, or stopping has a reason and restart condition; significant reviews revisit the original question, evidence and claim boundary;
 - reusable assets and document writeback targets are listed;
-- no invented result, placeholder, unresolved `待核验`, or unsupported causal claim remains.
+- no invented result, placeholder or unsupported causal claim remains. State unresolved scientific unknowns and the next check; mark missing required evidence as incomplete.
