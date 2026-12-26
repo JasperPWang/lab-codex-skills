@@ -166,7 +166,8 @@ Use this compact entry only for an already authorized short Notion page or datab
 - 运行前预测及依据：<同一干预下，各解释预期出现什么不同现象>
 - 最小实验设置：<控制条件、唯一关键变化、保留的真实困难、样本与反例、评价口径>
 - 对照与基线：<简单有效对照或最接近的强基线；固定预算和输入>
-  - 参考依据与缺口：<引用本领域 → 近领域 → 跨领域的检索记录。经典限制今天是否仍在？外部思想怎样改变问题、观测或对照，哪项前提最值得先证伪？>
+  - 参考依据与缺口：<引用具体子领域 → 相关各级上位问题 → 近领域 → 跨领域的检索记录。放回特殊约束后，通用解仍适用、失效还是待核？经典限制今天是否仍在？外部思想怎样改变问题、观测或对照，哪项前提最值得先证伪？>
+  - 父领域迁移时：<子领域基线、仅必要适配的通用方法及可比条件。预测何处仍有效、何处失效，如何定位原因；已有证据支持改造时才加与原方法的单因素对照>
   - 若新增复杂度：<简单替代、移除后的预测、值得付出的额外成本及同口径测法>
 - 判据与决策：<支持 / 反驳 / 无法判定各自的条件与行动；分开执行失败、收益未达标和机制被反驳>
 - 预算、停止条件与扩展：<上限、何时停止、何时引入哪项真实复杂因素>
@@ -281,5 +282,6 @@ Before calling a report complete, verify:
 - user-provided wording is preserved, Agent-proposed criteria are attributed and justified, and neither approval nor a user decision was invented;
 - the next test can change a decision, or stopping has a reason and restart condition; significant reviews revisit the original question, evidence and claim boundary;
 - for repeated attempts, the [cross-run check](../ai-research-workflow/references/research-principles.md#跨轮次检查) explains what changed beyond configuration; extra complexity is justified against a simpler alternative with benefit and cost evidence, or the claim is limited;
+- for [parent-to-subfield transfer](../ai-research-workflow/references/research-principles.md#优先路线父领域通用方法向子领域迁移), separate inherited capability, transfer conditions and the incremental effect of adaptation; if the unmodified control is unavailable, explicitly limit attribution;
 - reusable assets and document writeback targets are listed;
 - no invented result, placeholder or unsupported causal claim remains. State unresolved scientific unknowns and the next check; mark missing required evidence as incomplete.
