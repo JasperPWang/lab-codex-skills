@@ -102,7 +102,7 @@ For any creation, substantive update, or content-completeness audit of `GPT Week
 6. **关键方法与具体实现**, including training/inference flow and compute.
 7. **关键实验证据**, including relevant baselines, decisive results/ablations, source figure/table anchors, and evidence boundaries.
 8. **原文声称的局限性**.
-9. **为什么值得读**.
+9. **阅读价值**.
 10. **对我的启发**.
 11. **最小验证与我的判断**: a concrete proposed check and a source-grounded assessment, clearly distinguished from reported results.
 

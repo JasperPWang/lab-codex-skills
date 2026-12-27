@@ -9,6 +9,8 @@ description: Route creation, editing, migration, and verification of research do
 
 For new or substantially rewritten prose, use the [shared editorial checks](../anti-ai-slop/SKILL.md) once before delivery. Leave faithful transcription, archiving, migration and platform conversion unchanged.
 
+For newly authored page titles, subtitles and section headings, apply the [shared title guidance](../anti-ai-slop/SKILL.md#自拟标题) across platforms. Read the outline on its own, then verify heading levels and wording in the saved document. Preserve source titles and user-specified labels.
+
 Keep research content standards independent from storage platforms. Use one canonical Markdown-first document for the shared body: headings, paragraphs, lists, block quotes, links, tables, code blocks, and LaTeX formulas should remain the same unless the target demonstrably requires a small conversion. The task-specific skill owns what the document means and which sections are required; this skill selects the destination backend, loads the matching platform adapter, applies only the necessary platform deltas, performs the write, and verifies the durable result.
 
 Do not create separate Feishu, Notion, and Obsidian versions of the same **content** skill or template. Maintain one Markdown structure and three thin delivery adapters (`feishu-doc-workflow`, `notion-doc-workflow`, `obsidian-doc-workflow`) so field definitions, evidence standards, wording, and acceptance gates cannot drift.
