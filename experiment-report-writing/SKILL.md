@@ -11,7 +11,7 @@ Treat an experiment report as a decision artifact, not a diary. It must help the
 
 Never invent results, metrics, hyperparameters, commands, environments, datasets, checkpoints, or qualitative observations. If logs or artifacts are missing, write the report as incomplete and list the exact missing evidence. If the experiment has not been run yet, write an experiment plan / pre-registration report, not a completed experiment report.
 
-运行前记录（含对话中的简版）先用[实验预登记](#实验预登记)，不套用完结报告。交付前核对：目标与可测标准由谁提出、预测和竞争解释如何区分、数据与测量是否可得、最小对照、资源上限、停止条件及不同结果的去向。可合并成几句话，不能因篇幅省掉边界。没有预算或素材信息时，标为草案并写明缺口；可提出有界的检查范围，不虚构可用资源、已获授权或已具备开跑条件。沿用冻结方案的常规复跑只引用原约束并记差异。
+运行前记录（含对话中的简版）先用[实验预登记](#实验预登记)，不套用完结报告。交付前核对：目标与可测标准由谁提出、预测和竞争解释如何区分、数据与测量是否可得、最小对照、资源上限、停止条件及不同结果的去向。可合并成几句话，不能因篇幅省掉边界。没有预算或素材信息时，标为草案并写明缺口；可提出有界的检查范围，不虚构可用资源、已获授权或已具备开跑条件。沿用冻结方案的常规复跑只引用原约束并记差异。 单项和成套计划均按[预判与整套推演](../research-dev-standards/SKILL.md#实验前预判与整套推演)复核；成套推演只在总计划中写一次，各次运行引用即可。
 
 For a new design, consequential result, stalled direction or stage review, apply the [shared research principles](../ai-research-workflow/references/research-principles.md). Reuse verified evidence; routine runs under unchanged assumptions need only a traceable delta, prediction, criterion, observation and decision. The full structure below is for reports, not every run.
 
@@ -94,7 +94,7 @@ Use this structure for a full completed experiment report:
 - 与预测、指标不一致的样本及证据（如有）：
 
 ## 5. Next
-1. 哪些预测得到支持、被反驳或仍无法判断？哪些反例、负结果改变了对机制与适用条件的理解？
+1. 哪些预测得到支持、被反驳或仍无法判断？哪些反例、负结果改变了对机制与适用条件的理解？ 若为整套汇总，将联合实测与原推演对应，直接回答最初问题并标出未解部分。
 2. 最有信息价值的下一步（读文献、推导、反例、对照或暂停）是什么？不同结果将怎样改变决定？阶段复盘时引用原假设和相关工作判断，简述贡献边界、证据强弱和仍需用户取舍的事项。
 3. 同一问题连续迭代时：相较上次判断，累计排除了什么？只是换配置时，暂停或继续的依据和重启条件是什么？
 
@@ -163,16 +163,17 @@ Use this compact entry only for an already authorized short Notion page or datab
 
 - 背景问题与决策：<长期目标下哪项未知；弄清后改变什么决定。区分用户确认与 Agent 拟定的假设、判据及依据>
 - 核心假设与竞争解释：<最可能导致方向失效的前提；可区分的替代解释>
-- 运行前预测及依据：<同一干预下，各解释预期出现什么不同现象>
-- 最小实验设置：<控制条件、唯一关键变化、保留的真实困难、样本与反例、评价口径>
+- 运行前预测及依据：<我预计相对对照最可能发生什么、为什么、什么会推翻判断；各解释及不同数据条件的预测有何差别>
+- 最小实验设置：<本轮唯一核心方案及优先理由、控制条件、保留的真实困难、可并行的多数据集/序列/样本、评价口径>
 - 对照与基线：<简单有效对照或最接近的强基线；固定预算和输入>
-  - 参考依据与缺口：<引用具体子领域 → 相关各级上位问题 → 近领域 → 跨领域的检索记录。放回特殊约束后，通用解仍适用、失效还是待核？经典限制今天是否仍在？外部思想怎样改变问题、观测或对照，哪项前提最值得先证伪？>
+  - 参考依据与缺口：<引用本领域 → 近领域 → 跨领域的检索记录。哪些证据改变了问题、观测或对照？哪项前提最值得先证伪？>
   - 父领域迁移时：<子领域基线、仅必要适配的通用方法及可比条件。预测何处仍有效、何处失效，如何定位原因；已有证据支持改造时才加与原方法的单因素对照>
   - 若新增复杂度：<简单替代、移除后的预测、值得付出的额外成本及同口径测法>
 - 判据与决策：<支持 / 反驳 / 无法判定各自的条件与行动；分开执行失败、收益未达标和机制被反驳>
 - 预算、停止条件与扩展：<上限、何时停止、何时引入哪项真实复杂因素>
 - 命令、配置、数据版本与预计产物：<链接已有运行入口及证据位置>
-- 复盘节点：<何时对照原预测，调整假设、路线或问题>
+- 整套推演（仅成套设计，假想非实测）：<原科学问题 → 所需证据与对应实验；若全部如预期 / 关键预测落空 / 结果分化或不确定，分别能回答什么、还排除不了什么、如何行动？若不足，先如何改设计？>
+- 复盘节点：<何时回看本轮预判，什么证据才触发下一步。其他候选暂不启动>
 ```
 
 ## Writing Rules
@@ -282,6 +283,6 @@ Before calling a report complete, verify:
 - user-provided wording is preserved, Agent-proposed criteria are attributed and justified, and neither approval nor a user decision was invented;
 - the next test can change a decision, or stopping has a reason and restart condition; significant reviews revisit the original question, evidence and claim boundary;
 - for repeated attempts, the [cross-run check](../ai-research-workflow/references/research-principles.md#跨轮次检查) explains what changed beyond configuration; extra complexity is justified against a simpler alternative with benefit and cost evidence, or the claim is limited;
-- for [parent-to-subfield transfer](../ai-research-workflow/references/research-principles.md#优先路线父领域通用方法向子领域迁移), separate inherited capability, transfer conditions and the incremental effect of adaptation; if the unmodified control is unavailable, explicitly limit attribution;
+- for [parent-to-subfield transfer](../ai-research-workflow/references/research-principles.md#父领域通用方法向子领域迁移), separate inherited capability, transfer conditions and the incremental effect of adaptation; if the unmodified control is unavailable, explicitly limit attribution;
 - reusable assets and document writeback targets are listed;
 - no invented result, placeholder or unsupported causal claim remains. State unresolved scientific unknowns and the next check; mark missing required evidence as incomplete.
