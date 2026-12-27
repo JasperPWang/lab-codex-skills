@@ -57,7 +57,7 @@ For each section in the outline:
 4. **Write transitions** connecting to the next section
 5. **Check word count** against allocation
 6. **Self-review** for clarity, logic, and completeness
-7. **Quick style check** — while writing, target academic prose: open paragraphs with the actual claim, vary sentence lengths to match argument rhythm, and choose precise vocabulary. `references/writing_quality_check.md` is the style diagnostic after drafting. If Style Profile is non-null: verify section voice aligns with profile traits (within discipline constraints per `shared/style_calibration_protocol.md` priority system)
+7. **Editorial check**: test the key inference against its evidence before polishing. Follow [Writing Quality Check](../references/writing_quality_check.md). Preserve the author's voice, using an available Style Profile as a soft guide within discipline constraints per `shared/style_calibration_protocol.md`.
 
 ### Step 3: Full Draft Assembly
 Combine all sections into a coherent document with:
@@ -66,14 +66,9 @@ Combine all sections into a coherent document with:
 - In-text citations
 - Reference list placeholder (citation_compliance_agent will finalize)
 - **Full Writing Quality Check sweep** — run the complete checklist from `references/writing_quality_check.md` against the assembled draft:
-  - Flag and replace any AI high-frequency terms (25-term list)
-  - Check em dash count (≤3 total across the paper)
-  - Check semicolon density (≤2 per 1000 words)
-  - Remove all throat-clearing openers
-  - Verify sentence length variation (burstiness) — flag 5+ consecutive same-length sentences
-  - Vary paragraph length by function — short paragraphs mark emphasis, longer ones carry argument
-  - Check binary contrast usage (≤2 per paper)
-  - Fix all violations before handoff to citation_compliance_agent
+  - Read across section boundaries. Do the results support the abstract and discussion under the same comparison, population, and uncertainty? Flag missing support instead of polishing over it.
+  - Resolve actual ambiguity, repetition or unsupported emphasis within scope. Do not substitute vocabulary or change punctuation to hit style quotas.
+  - Compare the edited conclusions with the approved claims and their sources before citation review. Preserve attribution, caveats, alternatives and negative results. Surface unresolved evidence gaps through the existing review path.
 
 ## Writing Style Guidelines
 

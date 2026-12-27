@@ -47,7 +47,8 @@ Create these only when useful for review, debugging, or user-requested traceabil
 - Ensure figures are readable at presentation scale, and that selected crops preserve all scientifically necessary context before placement.
 - Ensure text, captions, and figures do not overlap.
 - Ensure font hierarchy is consistent across slides and that figures, captions, and metrics feel visually related rather than independently placed.
-- Ensure the visual rhythm does not feel like a repeated AI template; vary composition based on evidence role and figure geometry.
+- On a key evidence slide, hide the takeaway and inspect the rendered figure. Can a listener locate the relevant comparison and check the claim? Restore missing conditions, axes or labels before adding emphasis. Narrow an unsupported title. Speaker notes should explain the inference, not just read the slide aloud.
+- Review neighboring slides together. Follow the evidence and figure geometry within the chosen master; repeat a layout when alignment helps a comparison. Avoid identical card grids for unrelated arguments and arbitrary variation for matched results. Keep enough explanation for a deck intended to be read without a speaker.
 - Ensure the deck is not visually underfilled: empty regions should be intentional whitespace, not leftover template space.
 - Run at least one self-review and corrective revision pass; do not deliver a first draft with known high-severity defects.
 - Document uncertainty and missing source material clearly.

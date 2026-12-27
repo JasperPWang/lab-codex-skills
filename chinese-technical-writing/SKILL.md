@@ -1,6 +1,6 @@
 ---
 name: chinese-technical-writing
-description: Chinese-first writing standard for academic manuscripts, research notes, paper cards, deep dives, and technical documents. Use when writing, translating, or reviewing Chinese research prose, especially first-use terminology definitions, abbreviations, and Chinese-English typography. Preserve official names, formulas, identifiers, and original source text.
+description: Chinese-first writing standard for academic manuscripts, research notes, paper cards, deep dives, and technical documents. Use when writing, translating, or reviewing Chinese research prose, including 去 AI 味、保留作者判断、术语定义、中英文混排. Preserve official names, formulas, identifiers, and original source text.
 ---
 
 # Chinese Technical Writing
@@ -10,6 +10,10 @@ description: Chinese-first writing standard for academic manuscripts, research n
 Reader-facing Chinese research documents must use Chinese as the default technical language. English is a precision tool for names, acronyms, symbols, searchability, and source fidelity; it is not a substitute for writing clear Chinese prose.
 
 Use this skill for Chinese academic manuscripts, Feishu/Lark pages, Notion pages/databases, Obsidian/LLM Wiki notes, paper cards, daily reviews, meeting notes, paper deep dives, source translations, summaries, figure captions, tables, and TODO/review documents. Use [`research-doc-workflow`](../research-doc-workflow/SKILL.md) when the prose will be written into a durable research document.
+
+## Editing Original Prose
+
+写作或润色中文正文时，先用[内容取舍](../personal-design-taste/references/editorial-judgment.md)区分信息缺口和措辞问题。句子可以概括，但判断要有依据。保留作者的取舍、语气和确信程度，不把“可能相关”润色成“证明导致”。用上下文确定谁做了什么、比较条件有何区别，不为变化而给同一术语换同义词。原文翻译、引文和归档不套用删改试验。
 
 ## Allowed English
 
@@ -125,6 +129,7 @@ Before delivering a Chinese document, check:
 - Method/model/dataset/code names, acronyms, formulas, and source quotes are preserved.
 - Repeated generic English words such as `baseline`, `ablation`, `metric`, `benchmark`, `pipeline`, and `framework` have been replaced with clear Chinese unless they are official names. Named architectures and models such as `Transformer` and `DINO` remain in English.
 - Captions, bullets, summaries, TODOs, and interpretation sections read naturally in Chinese.
+- For original or revised prose, compare key claims with the source after editing. Preserve attribution, negation, units, scope, uncertainty and counterexamples. Flag missing evidence separately; a clean terminology lint cannot verify meaning.
 
 ## Validation Script
 

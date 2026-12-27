@@ -8,11 +8,17 @@ A set of writing quality rules extracted from common patterns in AI-generated te
 
 Reference this checklist during the self-review step of drafting (draft_writer_agent Step 2.7, report_compiler_agent final check).
 
+## Before editing language
+
+Use the [shared editorial tests](../../personal-design-taste/references/editorial-judgment.md) on substantive claims. Reuse the existing claim and evidence links. What specific observation, comparison or derivation supports the inference? If a paragraph could move unchanged to a neighboring paper, recover the choice or limitation that matters here. A definition or a useful transition need not carry a new result.
+
+When revising, distinguish a wording change from an evidentiary change. A lower mean error alone cannot establish fewer failures. Identify the missing comparison rather than upgrading "lower mean" to "more reliable". For language-only edits, flag unsupported claims outside the manuscript instead of silently changing the author's position.
+
 ---
 
 ## A. High-Frequency Term Warnings
 
-The following terms appear disproportionately in AI-generated text. They are not banned — but when you encounter one, ask: **"Is this really the most precise word here, or am I defaulting to it?"**
+Treat the examples as questions about precision, not evidence of authorship or a replacement dictionary. If the issue is a missing justification, substituting a synonym does not fix it.
 
 ### Flagged Terms
 
@@ -56,27 +62,13 @@ If a flagged term is **standard terminology in the target discipline**, it is ex
 
 ## B. Punctuation Pattern Control
 
-### Em Dash (—)
-- **Limit**: ≤ 3 per paper total, recommend 0-1
-- **Why**: AI text overuses em dashes for parenthetical asides. Academic writing typically uses commas, parentheses, or separate sentences instead
-- **Fix**: Replace with commas, parentheses, or restructure into separate sentences
-- **Exception**: Direct quotes from sources retain their original punctuation
-
-### Semicolons
-- **Limit**: ≤ 2 per 1000 words
-- **Why**: AI text chains independent clauses with semicolons where a period would be clearer
-- **Fix**: Use a period and start a new sentence. Reserve semicolons for closely related parallel structures
-
-### Colon-List Sequences
-- **Rule**: Avoid 2+ consecutive paragraphs that each open with a colon followed by a list
-- **Why**: Creates a monotonous enumerate-everything pattern
-- **Fix**: Integrate list items into prose, or use a single consolidated list
+If an aside interrupts the link between subject and action, put the qualification next to the claim it limits. Split chained clauses when the relationship is hard to follow. Preserve parallel lists when they clarify matched conditions. Respect venue rules, citation punctuation and quotations; do not count punctuation as a style score.
 
 ---
 
 ## C. Throat-Clearing Openers
 
-Delete the following sentence starters. Cut to the point.
+Try removing the following starters. Keep necessary transitions and qualifications, especially where deletion would overstate the evidence.
 
 | Throat-clearing phrase | What to do |
 |-----------------------|-----------|
@@ -114,7 +106,7 @@ Exception: Roadmap sentences in the Introduction ("Section 2 reviews the literat
 ### Uniform Paragraph Length
 - **Pattern**: All paragraphs are approximately the same length (150-200 words each)
 - **Why**: Natural writing has paragraph length variation. Short paragraphs for emphasis, longer ones for complex arguments
-- **Fix**: Vary paragraph length. A 2-sentence paragraph after a 10-sentence paragraph creates rhythm
+- **Fix**: Separate distinct inferences or join fragments of one argument. Leave comparable paragraphs parallel when that helps comparison.
 
 ### Synonym Cycling
 - **Pattern**: Using 3+ different synonyms for the same concept within one paragraph to avoid repetition
@@ -122,9 +114,7 @@ Exception: Roadmap sentences in the Introduction ("Section 2 reviews the literat
 - **Fix**: Pick one term per concept per section. Repeat it. Technical repetition is clarity, not weakness
 
 ### Binary Contrast Overuse
-- **Pattern**: "Not X. Y." or "It's not about X — it's about Y." used more than twice per paper
-- **Why**: This rhetorical device is effective once. Repeated, it becomes a tic
-- **Limit**: ≤ 2 per paper
+- **Check**: Does the evidence actually exclude the alternative? Preserve real distinctions. If both explanations remain plausible, say so rather than staging a false opposition.
 
 ### Mirror Structure
 - **Pattern**: Every section has the same internal structure (topic sentence → 3 evidence points → synthesis sentence)
@@ -133,26 +123,9 @@ Exception: Roadmap sentences in the Introduction ("Section 2 reviews the literat
 
 ---
 
-## E. Burstiness (Sentence Length Variation)
+## E. Read for meaning
 
-### What to Check
-Good writing has **natural variation in sentence length**. Short sentences create impact. Longer sentences develop complex ideas. The alternation creates rhythm.
-
-### Detection Rule
-If 5+ consecutive sentences all fall within a narrow word-count range (e.g., all between 20-25 words): **flag for review**.
-
-### How to Fix
-- Insert a short sentence (≤ 10 words) to break the pattern
-- Combine two short sentences into one complex one if the pattern is monotonously short
-- Read the paragraph aloud — if it feels metronomic, vary it
-
-### Burstiness Targets (by section)
-- **Abstract**: Moderate variation (factual, steady pace)
-- **Introduction**: High variation (hook with short sentences, build with long ones)
-- **Literature Review**: Moderate (steady analytical pace, occasional short synthesis)
-- **Methods**: Low variation acceptable (procedural sections naturally have uniform length)
-- **Results**: Moderate (short for key findings, longer for detailed descriptions)
-- **Discussion**: Highest variation (short for emphasis, long for interpretation, very short for conclusions)
+Read a difficult passage in context. If readers lose the comparison or misattach a condition, revise that boundary. Do not insert short sentences, vary structure or add hooks merely for rhythm. In methods and matched results, repetition can make the design easier to inspect.
 
 ---
 
@@ -164,10 +137,6 @@ Apply rules **while writing each section** in the self-review sub-step (Step 2.7
 ### During Final Review (Fallback)
 If not applied during drafting, run a full-paper sweep before handoff to citation_compliance_agent.
 
-### Scoring (Internal, Not Reported to User)
-For each rule category, track violations:
-- 0 violations: Clean
-- 1-3 violations: Minor — fix in self-review
-- 4+ violations: Pattern issue — review the section's writing approach
+### Acceptance
 
-Do NOT report scores to the user. Just fix the issues silently during drafting.
+Compare the affected passages against the evidence and the original intent. Prioritize changed meaning or missing support over style. Keep venue requirements and existing integrity checks; style counts are not acceptance criteria.
