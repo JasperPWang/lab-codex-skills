@@ -13,7 +13,7 @@ Use this skill for Chinese academic manuscripts, Feishu/Lark pages, Notion pages
 
 ## Editing Original Prose
 
-写作或润色中文正文时，先用[内容取舍](../personal-design-taste/references/editorial-judgment.md)区分信息缺口和措辞问题。句子可以概括，但判断要有依据。保留作者的取舍、语气和确信程度，不把“可能相关”润色成“证明导致”。用上下文确定谁做了什么、比较条件有何区别，不为变化而给同一术语换同义词。原文翻译、引文和归档不套用删改试验。
+写作或润色中文正文时，先用[去 AI 味与内容取舍](../anti-ai-slop/SKILL.md)区分信息缺口和措辞问题。句子可以概括，但判断要有依据。保留作者的取舍、语气和确信程度，不把“可能相关”润色成“证明导致”。用上下文确定谁做了什么、比较条件有何区别，不为变化而给同一术语换同义词。原文翻译、引文和归档不套用删改试验。
 
 ## Allowed English
 

@@ -18,7 +18,7 @@ Check content and structure:
 
 - slide order follows the paper's argument, not merely the paper section order,
 - each slide has one dominant claim,
-- slide titles are conclusion-style where possible,
+- check all newly written titles and subtitles for interrogative wording even without a question mark; use a specific topic or a supported finding instead, without rewriting original paper titles,
 - no invented numbers, mechanisms, datasets, claims, or unsupported implications,
 - result slides include source labels and do not remove original scientific labels,
 - speaker notes exist when planned and are useful for oral explanation.

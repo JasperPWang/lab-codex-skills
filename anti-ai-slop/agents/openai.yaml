@@ -1,0 +1,4 @@
+interface:
+  display_name: "去 AI 味"
+  short_description: "从真实材料和读者的判断出发，改进文稿、讲解、幻灯、视频与网页"
+  default_prompt: "请用 $anti-ai-slop 检查这份内容，保留事实和作者的表达习惯，修改会让人误解或觉得空泛的地方。"

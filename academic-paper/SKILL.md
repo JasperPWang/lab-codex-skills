@@ -19,7 +19,7 @@ A general-purpose academic paper writing tool — 12-agent pipeline covering all
 
 **v2.5** adds two writing quality features:
 - **Style Calibration** (intake Step 10, optional) — Provide 3+ past papers and the pipeline learns your writing voice (sentence rhythm, vocabulary preferences, citation integration style). Applied as a soft guide during drafting; discipline conventions always take priority. See `shared/style_calibration_protocol.md`.
-- **Writing Quality Check** ([review guide](references/writing_quality_check.md)): check what the evidence supports before editing style. Preserve author judgment, disciplinary terms and warranted uncertainty. Use the same test for revisions and final review.
+- **Writing Quality Check** ([review guide](references/writing_quality_check.md)): use the [shared editorial checks](../anti-ai-slop/SKILL.md) on authored prose before polishing. Check what the evidence supports. Preserve author judgment, disciplinary terms and warranted uncertainty. Use the same test for revisions and final review.
 
 > **Routing discipline (v3.9.2):** see `.claude/CLAUDE.md` "Routing Discipline (v3.9.2)" + `shared/references/intent_clarification_protocol.md` for cross-skill routing rules. This skill assumes routing has already settled — ambiguous cross-phase materials should have been clarified upstream.
 

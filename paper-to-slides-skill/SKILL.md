@@ -10,6 +10,10 @@ Short description: 论文 PDF → Marp（零额外交互 API）。Do not invoke 
 
 ## 目标与硬约束
 
+自写幻灯与讲稿按[去 AI 味](../anti-ai-slop/SKILL.md)分清图、标题与口播各自提供的信息。纯转换保持原件。
+
+编写或审校口头讲稿、演讲者备注时，按[科研口播文风](../anti-ai-slop/references/speaking.md)连读相邻页，留出解释关键推导和比较条件的篇幅。完整讲稿走[多智能体审查的文字阶段](../anti-ai-slop/references/talk-review.md)。纯课件任务不触发录音或视频制作。
+
 制作前区分论文讲解、本人实验和用户明确要求的 Marp 稿。遵循[成品交付与验收](../personal-design-taste/references/delivery.md)，交付前检查真实导出件；已从该入口进入则不重新加载。
 
 - **产出**：新建 PPTX 遵循[默认 PPT 模板](../ai-research-workflow/SKILL.md#默认-ppt-模板)。可以用 Marp 起草分页，但普通 Marp 导出的 PPTX 不等于套用了 PowerPoint 母版。用户明确要 Marp 源文件或 Marp 导出时沿用下述路径。

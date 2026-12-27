@@ -7,6 +7,8 @@ description: Write source-grounded research experiment reports and experiment-lo
 
 ## Core Contract
 
+For authored prose, apply the [shared editorial checks](../anti-ai-slop/SKILL.md) to comparisons and uncertainty. Preserve exact log excerpts, denominator definitions and failed runs.
+
 Treat an experiment report as a decision artifact, not a diary. It must help the reader decide whether to trust the run, what changed relative to baseline, what the evidence says, and what the next smallest action should be.
 
 Never invent results, metrics, hyperparameters, commands, environments, datasets, checkpoints, or qualitative observations. If logs or artifacts are missing, write the report as incomplete and list the exact missing evidence. If the experiment has not been run yet, write an experiment plan / pre-registration report, not a completed experiment report.

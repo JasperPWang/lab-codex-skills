@@ -1,11 +1,27 @@
 ---
 name: video-en-to-zh
-description: Process English-speaking YouTube or SlidesLive videos with local models, Chinese dubbing, Bilibili publication, and verified English/Chinese subtitles. Use for processing, resuming, repairing, or auditing videos, including a bare video link under this user's saved VideoEng2Ch defaults. Do not publish links merely cited as research references.
+description: Select the official English presentation for a requested paper video. Process English-speaking YouTube or SlidesLive videos with local models, Chinese dubbing, Bilibili publication, and verified English/Chinese subtitles. Use for processing, resuming, repairing, or auditing videos, including a bare video link under this user's saved VideoEng2Ch defaults. Research links and sources found during a search do not authorize publication.
 metadata:
   short-description: Local video dubbing, upload, repair and subtitle verification
 ---
 
 # 本地英转中视频工作流
+
+## 指定论文先查官方视频
+
+用户点名一篇论文要做讲解时，先从项目页、作者或实验室主页、会议日程与官方频道找同题视频，覆盖 YouTube、SlidesLive 和作者自托管的报告。核对题名、作者、版本和发布来源。读转录或听原声，查看方法段和实验段，记录能定位的时间与内容。标题、时长、有字幕或有人说英语都不能单独决定做法。
+
+- **有正式英文讲解**。讲者解释研究问题、核心方法或推导，并用实验、证明或实例交代依据，内容覆盖任务范围，优先英转中。保留原讲者人称、原意、章节、页序和演示时点。含演示的完整报告也走这一条。
+- **只有 Demo**。即使作者配了英文旁白，逐个介绍场景、性能或对比效果，仍属于演示。继续查找完整报告。只有演示或预告时，按[论文讲解](../ppt-lecture-video/SKILL.md)独立制作一条有章节的中文视频，依据原论文、补充材料和可用课件组织方法与证据。把可用的官方片段放到它能说明的地方，标出处与条件。区分原作者原话、屏幕文字和自写解释。不得把整段演示译配后当成完整论文讲解交付，也不额外发布一条 Demo。
+- **证据不足**。区分未找到、无法访问和内容待核。保留候选链接与依据，不能凭首页缩略图给视频定性。用户明确指定翻译某条原片时，遵从该范围。
+
+完整报告和单独演示都在时，优先选完整报告。遇到短讲或带方法概览的项目片，试着只凭原讲复述关键一步怎样完成、为什么这么做、作者怎样检验。原讲能满足这次的讲解深度，短也可以译配。只报方法名或用几句话概括就切到逐场展示，关键一步仍需回论文补讲，按演示处理。举例见[讲解与演示的复核边界](../ppt-lecture-video/references/presentation-structure.md#复核边界)。
+
+确定译配前回听关键原声，核对图例、论文版本和演示条件。字幕与图页不合时先查上下文，自动转写不足以认定讲者说错。有确证的更正另标编者注。使用原片前核对素材可用范围及署名，区分公开观看与获准再发布。
+
+检索所得、文献引用和研究样本中的链接只作来源。仅在制作已获授权且未暂停时启动对应处理，沿用该任务的发布范围和原稿去重要求。已发同题稿先查原 BV 和分 P，原位替换不得直接走默认新投稿入口。
+
+## 用户直接提交视频链接
 
 用户已设定：在此工作流中只给视频链接即处理完整视频、上传 B 站并核验英中字幕；明确要求仅下载/不上传时遵从该限制。其他文档中作为参考引用的视频链接不构成投稿请求。
 
@@ -39,6 +55,10 @@ python3 /home/wangpu/.codex/skills/video-en-to-zh/scripts/run_video.py 'VIDEO_UR
 - `needs_attention`：读 failed_stage、reason 和 resume_command。常规网络/转码等待由 worker 有界重试。真实凭据过期、未知投稿结果或反复验收失败要明确说明，不能放宽门槛假装完成。
 
 ## 可复用制作与验收要求
+
+校听中文译配时用[科研口播文风](../anti-ai-slop/references/speaking.md)中的原讲规则，处理译腔、指代、断句与同步。分清主持人、讲者与提问者，保留各自的人称、问候、判断强度、限定、原顺序和时间约束。原讲重复重点、改变看法或在问答里才交代条件，按原位置保留。禁止套用自写稿的删改办法。
+
+获准复审时按[多智能体审查](../anti-ai-slop/references/talk-review.md)分开记录听者理解、原讲保真与音画同步。只在本地处理和既有权限允许的范围分发。不得把原声或逐句稿交给外部审稿服务，不让 Codex/GPT 逐句改译。保留本地双模型流程与全部验收条件。模型双审不能冒充独立复听。只审稿、查来源或暂停制作时不启动后台任务。
 
 以下为跨视频通用门槛。个案（某片特别模糊、某次上传失败、某会议布局例外等）只记在对应 `jobs/<源ID>/` 或 evaluations，不升格为通用规则。
 

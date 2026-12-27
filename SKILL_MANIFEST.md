@@ -28,6 +28,7 @@ Content skills are Markdown-first. Route durable writes with `research-doc-workf
 - `scientific-problem-discovery`: research direction, observation-driven questions, visual evidence and metric blind spots.
 - `skill-audit`: evidence-based rule review, offline checks and controlled instruction ablations.
 - `bilingual-source-archive`
+- `anti-ai-slop`
 - `chinese-technical-writing`
 - `daily-research-review`
 - `weekly-research-summary`

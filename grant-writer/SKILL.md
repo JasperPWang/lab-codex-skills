@@ -5,6 +5,8 @@ description: Draft, revise, or audit research grant proposals, project narrative
 
 # Grant Writer
 
+When drafting or revising prose, use the [shared editorial checks](../anti-ai-slop/SKILL.md) to distinguish prior findings, hypotheses and planned work. Keep sponsor language and required sections intact.
+
 Use this for research proposal strategy and drafting.
 
 Workflow:

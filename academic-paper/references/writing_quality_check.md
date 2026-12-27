@@ -10,7 +10,7 @@ Reference this checklist during the self-review step of drafting (draft_writer_a
 
 ## Before editing language
 
-Use the [shared editorial tests](../../personal-design-taste/references/editorial-judgment.md) on substantive claims. Reuse the existing claim and evidence links. What specific observation, comparison or derivation supports the inference? If a paragraph could move unchanged to a neighboring paper, recover the choice or limitation that matters here. A definition or a useful transition need not carry a new result.
+Use the [shared editorial tests](../../anti-ai-slop/SKILL.md) on substantive claims. Reuse the existing claim and evidence links. What specific observation, comparison or derivation supports the inference? If a paragraph could move unchanged to a neighboring paper, recover the choice or limitation that matters here. A definition or a useful transition need not carry a new result.
 
 When revising, distinguish a wording change from an evidentiary change. A lower mean error alone cannot establish fewer failures. Identify the missing comparison rather than upgrading "lower mean" to "more reliable". For language-only edits, flag unsupported claims outside the manuscript instead of silently changing the author's position.
 

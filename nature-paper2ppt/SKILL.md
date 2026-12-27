@@ -8,6 +8,8 @@ metadata:
 
 # Paper-to-PPTX — Router
 
+For authored slides, apply the [shared editorial checks](../anti-ai-slop/SKILL.md) to what the audience needs to read, see and hear. Preserve the selected master and credits.
+
 Use the [personal delivery checks](../personal-design-taste/references/delivery.md) before creation and after export. The selected master takes precedence over generic style suggestions. Do not transfer the experimental meeting structure to a paper talk.
 
 For a new PPTX, use the user's [default PowerPoint template](../ai-research-workflow/SKILL.md#默认-ppt-模板) unless another template is requested. Apply the paper-specific narrative within that master. For a group meeting on the user's own experimental improvements, use the [experiment presentation workflow](../group-meeting-poster/SKILL.md#实验改进组会汇报) instead of a single-paper talk.

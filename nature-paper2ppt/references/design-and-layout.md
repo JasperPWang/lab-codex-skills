@@ -68,7 +68,7 @@ Use these defaults unless the source strongly suggests otherwise:
 
 ## Title writing rule
 
-Use conclusion-style titles whenever possible. A good title states the slide's point, not just its topic. Prefer "PathAgent 主动识别信息不足并补充证据" over labels like "Case Study" or "Figure 3".
+Default to a precise topic noun phrase, such as "PathAgent 的证据补充机制", rather than "Case Study" or "Figure 3". Use a finding only when the displayed evidence supports it. Ask questions in body text or narration, not in original titles or subtitles. See [slide title guidance](../../anti-ai-slop/references/visual.md#科研汇报页标题).
 
 ## Visual density rule
 
