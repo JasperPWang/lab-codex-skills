@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页细节评审与精修"
+  short_description: "从一次真实操作查出网页中的冗余、误导、跳动和交互障碍"
+  default_prompt: "使用 $ui-detail-review 评审当前网页，按影响列出具体问题、最小修正和可复验的操作。"
